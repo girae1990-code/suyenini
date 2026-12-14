@@ -917,7 +917,7 @@ function card(i){
   var copyBtn=groups?'<button type="button" id="copy">재료 복사</button>'
     :(steps?'<button type="button" id="copy">만드는 법 복사</button>':'');
   var favBtn='<button type="button" id="favToggle" aria-pressed="'+isFav(i)+'">'+(isFav(i)?'♥ 즐겨찾기 됨':'♡ 즐겨찾기')+'</button>';
-  var cartAddBtn=groups?'<button type="button" id="cartAdd">장보기 목록에 담기</button>':'';
+  var cartAddBtn=groups?'<button type="button" id="cartAdd">장바구니 담기</button>':'';
   var note=r.note?'<p class="note">'+esc(r.note)+'</p>':'';
   var body;
   if(groups&&steps){
@@ -1246,7 +1246,7 @@ function cartText(){
 }
 function openCart(){
   if(!CART.recipes.length){
-    openModal('<h3>장보기 목록</h3><p class="sub">아직 담은 레시피가 없어요. 레시피를 열고 \'장보기 목록에 담기\'를 눌러보세요.</p>'
+    openModal('<h3>장보기 목록</h3><p class="sub">아직 담은 레시피가 없어요. 레시피를 열고 \'장바구니 담기\'를 눌러보세요.</p>'
       +'<div class="sheet-btns"><button type="button" class="primary" id="cartClose">닫기</button></div>');
     $('cartClose').addEventListener('click',closeModal);
     return;

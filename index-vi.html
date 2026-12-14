@@ -676,7 +676,7 @@ function card(i){
   var copyBtn=groups?'<button type="button" id="copy">Sao chép nguyên liệu</button>'
     :(steps?'<button type="button" id="copy">Sao chép cách làm</button>':'');
   var favBtn='<button type="button" id="favToggle" aria-pressed="'+isFav(i)+'">'+(isFav(i)?'♥ Đã lưu':'♡ Lưu')+'</button>';
-  var cartAddBtn=groups?'<button type="button" id="cartAdd">Thêm vào danh sách mua sắm</button>':'';
+  var cartAddBtn=groups?'<button type="button" id="cartAdd">Thêm vào giỏ hàng</button>':'';
   var note=r.note?'<p class="note">'+esc(r.note)+'</p>':'';
   var body;
   if(groups&&steps){
@@ -942,7 +942,7 @@ function cartText(){
 }
 function openCart(){
   if(!CART.recipes.length){
-    openModal('<h3>Danh sách mua sắm</h3><p class="sub">Nothing here yet. Open a recipe and tap \'Thêm vào danh sách mua sắm\'.</p>'
+    openModal('<h3>Danh sách mua sắm</h3><p class="sub">Nothing here yet. Open a recipe and tap \'Thêm vào giỏ hàng\'.</p>'
       +'<div class="sheet-btns"><button type="button" class="primary" id="cartClose">Đóng</button></div>');
     $('cartClose').addEventListener('click',closeModal);
     return;

@@ -676,7 +676,7 @@ function card(i){
   var copyBtn=groups?'<button type="button" id="copy">Copy ingredients</button>'
     :(steps?'<button type="button" id="copy">Copy instructions</button>':'');
   var favBtn='<button type="button" id="favToggle" aria-pressed="'+isFav(i)+'">'+(isFav(i)?'♥ Saved':'♡ Save')+'</button>';
-  var cartAddBtn=groups?'<button type="button" id="cartAdd">Add to shopping list</button>':'';
+  var cartAddBtn=groups?'<button type="button" id="cartAdd">Add to cart</button>':'';
   var note=r.note?'<p class="note">'+esc(r.note)+'</p>':'';
   var body;
   if(groups&&steps){
@@ -942,7 +942,7 @@ function cartText(){
 }
 function openCart(){
   if(!CART.recipes.length){
-    openModal('<h3>Shopping list</h3><p class="sub">Nothing here yet. Open a recipe and tap \'Add to shopping list\'.</p>'
+    openModal('<h3>Shopping list</h3><p class="sub">Nothing here yet. Open a recipe and tap \'Add to cart\'.</p>'
       +'<div class="sheet-btns"><button type="button" class="primary" id="cartClose">Close</button></div>');
     $('cartClose').addEventListener('click',closeModal);
     return;

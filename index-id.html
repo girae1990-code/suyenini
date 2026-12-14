@@ -676,7 +676,7 @@ function card(i){
   var copyBtn=groups?'<button type="button" id="copy">Salin bahan</button>'
     :(steps?'<button type="button" id="copy">Salin petunjuk</button>':'');
   var favBtn='<button type="button" id="favToggle" aria-pressed="'+isFav(i)+'">'+(isFav(i)?'♥ Tersimpan':'♡ Simpan')+'</button>';
-  var cartAddBtn=groups?'<button type="button" id="cartAdd">Tambah ke daftar belanja</button>':'';
+  var cartAddBtn=groups?'<button type="button" id="cartAdd">Tambah ke keranjang</button>':'';
   var note=r.note?'<p class="note">'+esc(r.note)+'</p>':'';
   var body;
   if(groups&&steps){
@@ -942,7 +942,7 @@ function cartText(){
 }
 function openCart(){
   if(!CART.recipes.length){
-    openModal('<h3>Daftar belanja</h3><p class="sub">Nothing here yet. Open a recipe and tap \'Tambah ke daftar belanja\'.</p>'
+    openModal('<h3>Daftar belanja</h3><p class="sub">Nothing here yet. Open a recipe and tap \'Tambah ke keranjang\'.</p>'
       +'<div class="sheet-btns"><button type="button" class="primary" id="cartClose">Tutup</button></div>');
     $('cartClose').addEventListener('click',closeModal);
     return;

@@ -676,7 +676,7 @@ function card(i){
   var copyBtn=groups?'<button type="button" id="copy">คัดลอกวัตถุดิบ</button>'
     :(steps?'<button type="button" id="copy">คัดลอกวิธีทำ</button>':'');
   var favBtn='<button type="button" id="favToggle" aria-pressed="'+isFav(i)+'">'+(isFav(i)?'♥ บันทึกแล้ว':'♡ บันทึก')+'</button>';
-  var cartAddBtn=groups?'<button type="button" id="cartAdd">เพิ่มในรายการช้อปปิ้ง</button>':'';
+  var cartAddBtn=groups?'<button type="button" id="cartAdd">เพิ่มลงตะกร้า</button>':'';
   var note=r.note?'<p class="note">'+esc(r.note)+'</p>':'';
   var body;
   if(groups&&steps){
@@ -942,7 +942,7 @@ function cartText(){
 }
 function openCart(){
   if(!CART.recipes.length){
-    openModal('<h3>รายการช้อปปิ้ง</h3><p class="sub">Nothing here yet. Open a recipe and tap \'เพิ่มในรายการช้อปปิ้ง\'.</p>'
+    openModal('<h3>รายการช้อปปิ้ง</h3><p class="sub">Nothing here yet. Open a recipe and tap \'เพิ่มลงตะกร้า\'.</p>'
       +'<div class="sheet-btns"><button type="button" class="primary" id="cartClose">ปิด</button></div>');
     $('cartClose').addEventListener('click',closeModal);
     return;
@@ -1018,7 +1018,7 @@ document.addEventListener('click',function(e){
     CART.recipes.forEach(function(rc,idx){if(rc.id===entry.id)exist=idx;});
     if(exist===-1)CART.recipes.push(entry);else CART.recipes[exist]=entry;
     save('suyenini-cart-th',CART);drawCounts();
-    toast('เพิ่มในรายการช้อปปิ้งแล้ว ('+CART.recipes.length+' recipes)');
+    toast('เพิ่มลงตะกร้าแล้ว ('+CART.recipes.length+' recipes)');
   }
 });
 $('fabSearch').addEventListener('click',function(){

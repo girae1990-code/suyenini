@@ -676,7 +676,7 @@ function card(i){
   var copyBtn=groups?'<button type="button" id="copy">Copiar ingredientes</button>'
     :(steps?'<button type="button" id="copy">Copiar instrucciones</button>':'');
   var favBtn='<button type="button" id="favToggle" aria-pressed="'+isFav(i)+'">'+(isFav(i)?'♥ Guardado':'♡ Guardar')+'</button>';
-  var cartAddBtn=groups?'<button type="button" id="cartAdd">Añadir a la lista de compras</button>':'';
+  var cartAddBtn=groups?'<button type="button" id="cartAdd">Añadir al carrito</button>':'';
   var note=r.note?'<p class="note">'+esc(r.note)+'</p>':'';
   var body;
   if(groups&&steps){
@@ -942,7 +942,7 @@ function cartText(){
 }
 function openCart(){
   if(!CART.recipes.length){
-    openModal('<h3>Lista de compras</h3><p class="sub">Nothing here yet. Open a recipe and tap \'Añadir a la lista de compras\'.</p>'
+    openModal('<h3>Lista de compras</h3><p class="sub">Nothing here yet. Open a recipe and tap \'Añadir al carrito\'.</p>'
       +'<div class="sheet-btns"><button type="button" class="primary" id="cartClose">Cerrar</button></div>');
     $('cartClose').addEventListener('click',closeModal);
     return;

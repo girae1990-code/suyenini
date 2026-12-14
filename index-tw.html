@@ -676,7 +676,7 @@ function card(i){
   var copyBtn=groups?'<button type="button" id="copy">複製食材</button>'
     :(steps?'<button type="button" id="copy">複製做法</button>':'');
   var favBtn='<button type="button" id="favToggle" aria-pressed="'+isFav(i)+'">'+(isFav(i)?'♥ 已收藏':'♡ 收藏')+'</button>';
-  var cartAddBtn=groups?'<button type="button" id="cartAdd">加入購物清單</button>':'';
+  var cartAddBtn=groups?'<button type="button" id="cartAdd">加入購物車</button>':'';
   var note=r.note?'<p class="note">'+esc(r.note)+'</p>':'';
   var body;
   if(groups&&steps){
@@ -942,7 +942,7 @@ function cartText(){
 }
 function openCart(){
   if(!CART.recipes.length){
-    openModal('<h3>購物清單</h3><p class="sub">Nothing here yet. Open a recipe and tap \'加入購物清單\'.</p>'
+    openModal('<h3>購物清單</h3><p class="sub">Nothing here yet. Open a recipe and tap \'加入購物車\'.</p>'
       +'<div class="sheet-btns"><button type="button" class="primary" id="cartClose">關閉</button></div>');
     $('cartClose').addEventListener('click',closeModal);
     return;
@@ -1018,7 +1018,7 @@ document.addEventListener('click',function(e){
     CART.recipes.forEach(function(rc,idx){if(rc.id===entry.id)exist=idx;});
     if(exist===-1)CART.recipes.push(entry);else CART.recipes[exist]=entry;
     save('suyenini-cart-tw',CART);drawCounts();
-    toast('已加入購物清單（'+CART.recipes.length+' recipes)');
+    toast('已加入購物車（'+CART.recipes.length+' recipes)');
   }
 });
 $('fabSearch').addEventListener('click',function(){

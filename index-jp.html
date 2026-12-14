@@ -693,7 +693,7 @@ function card(i){
   var copyBtn=groups?'<button type="button" id="copy">材料をコピー</button>'
     :(steps?'<button type="button" id="copy">作り方をコピー</button>':'');
   var favBtn='<button type="button" id="favToggle" aria-pressed="'+isFav(i)+'">'+(isFav(i)?'♥ お気に入り済み':'♡ お気に入り')+'</button>';
-  var cartAddBtn=groups?'<button type="button" id="cartAdd">買い物リストに入れる</button>':'';
+  var cartAddBtn=groups?'<button type="button" id="cartAdd">カートに入れる</button>':'';
   var note=r.note?'<p class="note">'+esc(r.note)+'</p>':'';
   var body;
   if(groups&&steps){
@@ -962,7 +962,7 @@ function cartText(){
 }
 function openCart(){
   if(!CART.recipes.length){
-    openModal('<h3>買い物リスト</h3><p class="sub">まだ何も入っていません。レシピを開いて「買い物リストに入れる」を押してみてください。</p>'
+    openModal('<h3>買い物リスト</h3><p class="sub">まだ何も入っていません。レシピを開いて「カートに入れる」を押してみてください。</p>'
       +'<div class="sheet-btns"><button type="button" class="primary" id="cartClose">閉じる</button></div>');
     $('cartClose').addEventListener('click',closeModal);
     return;
