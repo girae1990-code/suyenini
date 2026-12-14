@@ -1,0 +1,5 @@
+site/
+__pycache__/
+*.backup-*
+*.log
+deployed-manifest.json
