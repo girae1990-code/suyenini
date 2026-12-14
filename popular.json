@@ -1,1 +1,52 @@
-{"date": "2026-12-14", "note": "Umami recipe_view 최근 24시간 기준. 시간별 통계 크론(suyenini-hourly-stats)이 매시간 TOP10으로 갱신하고 재배포합니다. code는 인스타그램 코드(언어별 이름 매칭용).", "top": [{"code": "Dgd1XIRMJJy", "name": "항정국밥", "views": 75}, {"code": "Dgyb3HkophS", "name": "황태묵은지지짐", "views": 67}, {"code": "Dg1A6ppopUU", "name": "포슬포슬감자", "views": 50}, {"code": "Dd7nr0JBj8p", "name": "바쿠테", "views": 48}, {"code": "DgBhmOBoRhs", "name": "누룽닭", "views": 39}, {"code": "DgtQvQbspfA", "name": "돼지고기연근조림", "views": 29}, {"code": "DcPdQzNhMa9", "name": "소고기양념구이", "views": 23}, {"code": "DgJNZNdoRML", "name": "명란미역솥밥", "views": 22}, {"code": "DgbQ3WxMrzd", "name": "버터멸치밥", "views": 21}, {"code": "DcSBjXwBMKI", "name": "감자덮밥", "views": 18}], "updated": "2026-12-14T17:40:51+09:00"}
+{
+  "updated": "2026-12-14T22:39:00+09:00",
+  "date": "2026-12-14",
+  "note": "Umami recipe_view 최근 24시간 기준. 시간별 통계 크론(suyenini-hourly-stats)이 매시간 TOP10으로 갱신하고 재배포합니다. code는 인스타그램 코드(언어별 이름 매칭용).",
+  "top": [
+    {
+      "code": "DDDsXMOyeFT",
+      "name": "항정국밥",
+      "views": 65
+    },
+    {
+      "code": "Dgyb3HkophS",
+      "name": "황태묵은지지짐",
+      "views": 57
+    },
+    {
+      "code": "C5Hs9qwv0yR",
+      "name": "바쿠테",
+      "views": 45
+    },
+    {
+      "code": "Dg1A6ppopUU",
+      "name": "포슬포슬감자",
+      "views": 36
+    },
+    {
+      "code": "DgtQvQbspfA",
+      "name": "돼지고기연근조림",
+      "views": 28
+    },
+    {
+      "code": "DCiM_jsStAC",
+      "name": "누룽닭",
+      "views": 27
+    },
+    {
+      "code": "DgbQ3WxMrzd",
+      "name": "버터멸치밥",
+      "views": 21
+    },
+    {
+      "code": "DgJNZNdoRML",
+      "name": "명란미역솥밥",
+      "views": 18
+    },
+    {
+      "code": "De-iiD9BIyt",
+      "name": "버터카레",
+      "views": 18
+    }
+  ]
+}

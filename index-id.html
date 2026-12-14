@@ -111,7 +111,7 @@ main{padding-block:20px 44px}
 }
 .list{display:grid;gap:8px;margin:0;padding:0;list-style:none}
 .row{
-  width:100%;text-align:left;display:grid;grid-template-columns:minmax(0,1fr) auto;
+  width:100%;text-align:left;display:grid;grid-template-columns:56px minmax(0,1fr) auto;
   gap:2px 12px;padding:13px 15px;border:1.5px solid var(--line);border-radius:16px;
   background:var(--card);color:var(--ink);cursor:pointer;
 }
@@ -121,7 +121,8 @@ main{padding-block:20px 44px}
 .rn{font:400 21px/1.25 "Black Han Sans",sans-serif;letter-spacing:.01em}
 .ri{font-size:13px;color:var(--soft);white-space:nowrap;align-self:center;font-weight:500}
 .ri.dup{background:var(--pale);color:var(--accent-deep);border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-weight:700}
-.rs{grid-column:1/-1;font-size:14px;color:var(--soft);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rt{grid-row:1/3;width:56px;height:56px;border-radius:12px;object-fit:cover;align-self:center;background:var(--pale)}
+.rs{grid-column:2/-1;font-size:14px;color:var(--soft);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .rs b{font-weight:500;color:var(--ink)}
 .empty{padding:30px 18px;border:1.5px dashed var(--line);border-radius:16px;color:var(--soft);background:var(--card);text-align:center}
 .card{background:var(--pale);border-radius:20px;padding:clamp(18px,2.6vw,30px)}
@@ -138,6 +139,10 @@ main{padding-block:20px 44px}
   text-decoration:none;cursor:pointer;border:1.5px solid var(--accent-deep);
 }
 .acts a{background:var(--accent-solid);color:#fff}
+.acts a.ig-btn{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:9px 18px;border-radius:999px;background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);color:#fff;font-weight:700;font-size:14.5px;text-decoration:none;box-shadow:0 6px 18px rgba(220,39,67,.35)}
+.acts a.ig-btn svg{flex:none;display:block}
+.acts a.ig-btn:hover{filter:brightness(1.08)}
+.acts a.ig-btn:active{transform:scale(.97)}
 .acts button{background:transparent;color:var(--accent-deep);font-weight:500}
 .acts a:focus-visible,.acts button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 .body{display:grid;gap:18px;margin-top:16px}
@@ -667,7 +672,7 @@ function card(i){
   var steps=r.steps.map(function(s){return '<li>'+hl(scaleStep(s.replace(/^-\s*/,''),S.serv))+'</li>';}).join('');
   var tips=(r.tip&&r.tip.length)?'<div class="tips"><b>TIP</b><ul>'+r.tip.map(function(t){return '<li>'+esc(t.replace(/^-\s*/,''))+'</li>';}).join('')+'</ul></div>':'';
   var link=/^https:\/\/www\.instagram\.com\/(reel|p)\/[\w-]+\/$/.test(r.link)
-    ?'<a href="'+esc(r.link)+'" target="_blank" rel="noopener">Tonton reel Instagram</a>':'';
+    ?'<a class="ig-btn" href="'+esc(r.link)+'" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1.2" fill="#fff" stroke="none"/></svg>Tonton reel</a>':'';
   var copyBtn=groups?'<button type="button" id="copy">Salin bahan</button>'
     :(steps?'<button type="button" id="copy">Salin petunjuk</button>':'');
   var favBtn='<button type="button" id="favToggle" aria-pressed="'+isFav(i)+'">'+(isFav(i)?'♥ Tersimpan':'♡ Simpan')+'</button>';
@@ -741,7 +746,9 @@ function draw(){
       : esc(r.sub||(r.steps[0]||''));
     var dup=nameCounts[norm(r.name)]>1;
     var when='<span class="ri'+(dup?' dup':'')+'">'+(dup&&r.date?fmtDate(r.date,true):(fmtDate(r.date)||String(r.year)))+'</span>';
-    return '<li><button class="row" type="button" data-i="'+i+'" aria-current="'+(i===S.sel)+'">'
+    var code=(r.link||'').match(/instagram\.com\/(?:reel|p)\/([\w-]+)/);
+    var th=code?'<img class="rt" src="/thumbs/'+code[1]+'.jpg" alt="" loading="lazy" onerror="this.remove()">':'';
+    return '<li><button class="row" type="button" data-i="'+i+'" aria-current="'+(i===S.sel)+'">'+th
       +'<span class="rn">'+(isFav(i)?'<span class="favmark">♥</span> ':'')+esc(r.name)+'</span>'
       +when
       +'<span class="rs">'+sub+'</span></button></li>';

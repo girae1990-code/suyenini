@@ -100,7 +100,11 @@ def copy_page(src_html, out_html, names):
 def build():
     os.makedirs(SITE, exist_ok=True)
     for f in os.listdir(SITE):
-        os.remove(os.path.join(SITE, f))
+        p = os.path.join(SITE, f)
+        if os.path.isdir(p):
+            shutil.rmtree(p)
+        else:
+            os.remove(p)
     names = []
     for template, data_path, out_html, prefix, pat, fmt in PAGES:
         if not os.path.exists(data_path):
@@ -132,6 +136,17 @@ def build():
         shutil.copy(os.path.join(pwa_src, f), os.path.join(SITE, f))
         names.append(f)
     print("built PWA files")
+    # 레시피 썸네일: thumbs/<인스타코드>.jpg (인스타 릴스 대표 이미지, 160x160)
+    # fetch_thumbs.py로 수집. fetch-log.json은 배포에 넣지 않는다.
+    thumbs_src = f"{BASE}/thumbs"
+    if os.path.isdir(thumbs_src):
+        os.makedirs(os.path.join(SITE, "thumbs"), exist_ok=True)
+        for f in sorted(os.listdir(thumbs_src)):
+            if f.lower().endswith(".jpg"):
+                shutil.copy(os.path.join(thumbs_src, f),
+                            os.path.join(SITE, "thumbs", f))
+                names.append(f"thumbs/{f}")
+        print("built thumbs:", sum(1 for n in names if n.startswith("thumbs/")))
     # 인기 메뉴 순위: 시간별 통계 크론이 갱신하는 popular.json (없으면 생략)
     pop_src = f"{BASE}/popular.json"
     if os.path.exists(pop_src):
