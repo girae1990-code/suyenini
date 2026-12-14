@@ -121,7 +121,7 @@ main{padding-block:20px 44px}
 .rn{font:400 21px/1.25 "Black Han Sans",sans-serif;letter-spacing:.01em}
 .ri{font-size:13px;color:var(--soft);white-space:nowrap;align-self:center;font-weight:500}
 .ri.dup{background:var(--pale);color:var(--accent-deep);border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-weight:700}
-.rt{grid-row:1/3;width:56px;height:56px;border-radius:12px;object-fit:cover;align-self:center;background:var(--pale)}
+.rt{grid-row:1/3;width:56px;height:56px;border-radius:12px;object-fit:cover;align-self:center;background:var(--pale);cursor:pointer}
 .rs{grid-column:2/-1;font-size:14px;color:var(--soft);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .rs b{font-weight:500;color:var(--ink)}
 .empty{padding:30px 18px;border:1.5px dashed var(--line);border-radius:16px;color:var(--soft);background:var(--card);text-align:center}
@@ -747,7 +747,7 @@ function draw(){
     var dup=nameCounts[norm(r.name)]>1;
     var when='<span class="ri'+(dup?' dup':'')+'">'+(dup&&r.date?fmtDate(r.date,true):(fmtDate(r.date)||String(r.year)))+'</span>';
     var code=(r.link||'').match(/instagram\.com\/(?:reel|p)\/([\w-]+)/);
-    var th=code?'<img class="rt" src="/thumbs/'+code[1]+'.jpg" alt="" loading="lazy" onerror="this.remove()">':'';
+    var th=code?'<img class="rt" src="/thumbs/'+code[1]+'.jpg" title="View reel" alt="" loading="lazy" onerror="this.remove()">':'';
     return '<li><button class="row" type="button" data-i="'+i+'" aria-current="'+(i===S.sel)+'">'+th
       +'<span class="rn">'+(isFav(i)?'<span class="favmark">♥</span> ':'')+esc(r.name)+'</span>'
       +when
@@ -822,6 +822,16 @@ document.addEventListener('click',function(e){
   }
   if(e.target.closest&&e.target.closest('#moreList')){
     S.limit+=PAGE;draw();return;
+  }
+  var thm=e.target.closest?e.target.closest('.rt'):null;
+  if(thm){
+    var trw=thm.closest('.row');
+    if(trw){
+      var ti=parseInt(trw.getAttribute('data-i'),10);
+      var tr=R[ti];
+      if(tr&&tr.link)window.open(tr.link,'_blank','noopener');
+    }
+    return;
   }
   var row=e.target.closest?e.target.closest('.row'):null;
   if(row){
@@ -1091,6 +1101,12 @@ window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};
   function detailRecipe(){return txt(document.querySelector('#detail h3')).slice(0,80);}
   document.addEventListener('click',function(e){
     if(!e.target.closest)return;
+    var thm=e.target.closest('.rt');
+    if(thm){
+      var trw=thm.closest('.row');
+      if(trw){var ti=parseInt(trw.getAttribute('data-i'),10);var tr=R[ti];if(tr)track('instagram_click',{recipe:(tr.name||'').slice(0,80),where:'thumb'});}
+      return;
+    }
     var row=e.target.closest('.row');
     if(row){track('recipe_view',{recipe:txt(row.querySelector('.rn')).replace(/^♥\s*/,'').slice(0,80)});return;}
     if(e.target.closest('.coupang-btn')){track(SHOP+'_click',{recipe:detailRecipe(),where:'detail'});return;}
