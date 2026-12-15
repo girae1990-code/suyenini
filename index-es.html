@@ -19,9 +19,12 @@
 <meta property="og:title" content="Buscador de recetas Suyeonine">
 <meta property="og:description" content="883 recetas familiares coreanas de Suyeonine desde el 2023.11.23. Busca por plato o ingrediente.">
 <meta property="og:locale" content="es_ES">
+<meta property="og:image" content="https://suyenini.co.kr/icon-512.png">
+<meta property="og:url" content="https://suyenini.co.kr/es/">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Buscador de recetas Suyeonine">
 <meta name="twitter:description" content="883 recetas familiares coreanas de Suyeonine desde el 2023.11.23. Busca por plato o ingrediente.">
+<meta name="twitter:image" content="https://suyenini.co.kr/icon-512.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Gowun+Dodum&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
@@ -1019,8 +1022,9 @@ document.addEventListener('click',function(e){
   }
   if(e.target.closest&&e.target.closest('#shareBtn')){
     var r3=R[S.sel];if(!r3)return;
-    var st=r3.name+' - https://suyenini.co.kr/';
-    if(navigator.share){navigator.share({title:r3.name,text:st,url:'https://suyenini.co.kr/'}).catch(function(){});}
+    var rlink='https://suyenini.co.kr/'+(r3.code?'#'+r3.code:'');
+    var st=r3.name+' - '+rlink;
+    if(navigator.share){navigator.share({title:r3.name,text:st,url:rlink}).catch(function(){});}
     else{copyText(st,'Receta');}
     return;
   }

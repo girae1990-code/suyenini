@@ -19,9 +19,12 @@
 <meta property="og:title" content="수연이네 레시피 검색기">
 <meta property="og:description" content="2023.11.23부터 시작된 수연이네 레시피 883개, 재료로 바로 찾아보세요">
 <meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://suyenini.co.kr/icon-512.png">
+<meta property="og:url" content="https://suyenini.co.kr/">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="수연이네 레시피 검색기">
 <meta name="twitter:description" content="2023.11.23부터 시작된 수연이네 레시피 883개, 재료로 바로 찾아보세요">
+<meta name="twitter:image" content="https://suyenini.co.kr/icon-512.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Gowun+Dodum&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
@@ -1338,8 +1341,9 @@ document.addEventListener('click',function(e){
   }
   if(e.target.closest&&e.target.closest('#shareBtn')){
     var r3=R[S.sel];if(!r3)return;
-    var st=r3.name+' - https://suyenini.co.kr/';
-    if(navigator.share){navigator.share({title:r3.name,text:st,url:'https://suyenini.co.kr/'}).catch(function(){});}
+    var rlink='https://suyenini.co.kr/'+(r3.code?'#'+r3.code:'');
+    var st=r3.name+' - '+rlink;
+    if(navigator.share){navigator.share({title:r3.name,text:st,url:rlink}).catch(function(){});}
     else{copyText(st,'레시피');}
     return;
   }
