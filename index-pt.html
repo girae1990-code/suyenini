@@ -852,6 +852,7 @@ document.addEventListener('click',function(e){
   if(e.target.closest&&e.target.closest('#copy')){
     var r=R[S.sel];
     if(!r)return;
+    track('copy_click',{recipe:r.name.slice(0,80),what:r.groups.length?'ingredients':'steps'});
     if(r.groups.length){
       copyText(r.name+' ('+S.serv+' porções'+(S.serv===6?', original':', dividido do original de 6 porções como guia. 1 colher = 15 ml')+')\n'+r.groups.map(function(g){return '['+g.label+']\n'+g.items.map(function(t){return scaleItem(t,S.serv);}).join('\n');}).join('\n'),'Ingredientes');
     }else{
