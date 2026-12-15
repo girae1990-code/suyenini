@@ -208,19 +208,6 @@ mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 1px}
 .sheet-btns button{flex:1 1 auto;min-height:52px;padding:0 16px;border-radius:14px;border:1.5px solid var(--accent-deep);background:transparent;color:var(--accent-deep);font:700 15.5px "Noto Sans KR",sans-serif;cursor:pointer}
 .sheet-btns button.primary{background:var(--accent-solid);color:#fff}
 .sheet-btns button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
-.shop-card{background:#fff;color:#292524;border-radius:18px;padding:22px 20px;box-shadow:var(--shadow)}
-.shop-card h4{font:400 27px/1.15 "Black Han Sans",sans-serif;margin:0;color:#9a3412}
-.shop-date{font-size:13.5px;color:#78716c;margin:4px 0 2px}
-.shop-recipes{font-size:14px;color:#78716c;margin:0 0 12px;line-height:1.55}
-.shop-list{list-style:none;margin:0;padding:0}
-.shop-list li{border-bottom:1px solid #ffd9bd}
-.shop-list label{display:flex;gap:11px;align-items:flex-start;padding:10px 2px;cursor:pointer;font-size:16.5px;line-height:1.45}
-.shop-list input{width:23px;height:23px;margin-top:1px;accent-color:#c2410c;flex:0 0 auto}
-.shop-list .done span{text-decoration:line-through;color:#a8a29e}
-.shop-foot{font-size:12.5px;color:#a8a29e;margin:14px 0 0;text-align:right}
-.cart-recipes{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
-.cart-recipes span{display:inline-flex;align-items:center;gap:6px;background:var(--pale);border:1px solid var(--line);border-radius:999px;padding:6px 8px 6px 13px;font-size:14px;font-weight:500}
-.cart-recipes button{border:0;background:transparent;color:var(--accent-deep);font-size:17px;line-height:1;cursor:pointer;width:28px;height:28px;border-radius:50%}
 .fab-wrap{position:fixed;right:max(12px,env(safe-area-inset-right,0px));bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:25;display:flex;flex-direction:column;gap:10px}
 .fab{position:relative;width:48px;height:48px;border-radius:50%;border:1.5px solid rgba(255,255,255,.65);background:rgba(194,65,12,.82);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(234,88,12,.35);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);opacity:.92}
 .fab:hover{opacity:1;background:rgba(234,88,12,.95)}
@@ -237,9 +224,6 @@ mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 1px}
 .coupang-note{font-size:12px;color:var(--soft);margin:8px 0 0;line-height:1.5}
 .sheet-btns a{flex:1 1 auto;min-height:52px;padding:0 16px;border-radius:14px;border:1.5px solid var(--accent-deep);background:transparent;color:var(--accent-deep);font:700 15.5px "Noto Sans KR",sans-serif;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
 .sheet-btns a:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
-.shop-list .cp-link{flex:0 0 auto;align-self:center;font-size:12.5px;font-weight:700;color:#c2410c;text-decoration:none;border:1px solid #ffd9bd;border-radius:999px;padding:3px 9px;margin-left:auto;white-space:nowrap}
-.shop-list li{display:flex;align-items:center;gap:8px}
-.shop-list label{flex:1 1 auto}
 .years-foot{margin:26px 0 90px;padding-top:20px;border-top:1.5px solid var(--line)}
 .years-title{font:700 15px "Noto Sans KR",sans-serif;color:var(--soft);margin:0 0 10px}
 .years-foot .months{margin-bottom:0}
@@ -366,11 +350,6 @@ main{padding-block:24px 52px}
 .sheet-btns button,.sheet-btns a{min-height:54px;border-radius:16px;transition:transform .15s var(--ease),background .15s var(--ease)}
 .sheet-btns button:active,.sheet-btns a:active{transform:scale(.97)}
 .sheet-btns button.primary{box-shadow:0 10px 24px rgba(194,65,12,.28)}
-.shop-card{border-radius:22px;padding:24px 22px}
-.shop-list label{padding:12px 2px}
-.shop-list .cp-link{min-height:34px;display:inline-flex;align-items:center;padding:5px 12px}
-.cart-recipes span{padding:7px 9px 7px 14px}
-.cart-recipes button{width:32px;height:32px}
 .coupang-btn{min-height:52px;border-radius:16px;padding:0 26px;box-shadow:var(--shadow-sm);transition:transform .15s var(--ease),background .15s var(--ease)}
 .coupang-btn:active{transform:scale(.97)}
 .fab-wrap{gap:12px}
@@ -473,15 +452,10 @@ function store(key,fallback){
 }
 function save(key,v){try{localStorage.setItem(key,JSON.stringify(v));}catch(e){}}
 var FAVS=store('suyenini-favs',[]);
-var CART=store('suyenini-cart-zh',{recipes:[],checked:{}});
-if(!CART.recipes)CART={recipes:[],checked:{}};
 function rid(r){return r.code||r.link||r.name;}
 function isFav(i){return FAVS.indexOf(rid(R[i]))!==-1;}
 function drawCounts(){
   $('favCnt').textContent=FAVS.length;
-  var cc=$('cartCnt');if(cc)cc.textContent=CART.recipes.length;
-  var fc=$('fabCartCnt');
-  if(fc){fc.textContent=CART.recipes.length;fc.hidden=!CART.recipes.length;}
   $('favBtn').setAttribute('aria-pressed',String(S.favOnly));
 }
 var mq=window.matchMedia('(min-width:900px)');
@@ -871,7 +845,7 @@ if(hCode){
   }
 }
 
-/* ---- 랜덤 뽑기 / 즐겨찾기 / 장보기 ---- */
+/* ---- 랜덤 뽑기 / 즐겨찾기 ---- */
 function openModal(html){$('sheet').innerHTML=html;$('modal').hidden=false;}
 function closeModal(){$('modal').hidden=true;$('sheet').innerHTML='';}
 $('modal').addEventListener('click',function(e){if(e.target===$('modal'))closeModal();});
@@ -919,97 +893,6 @@ function parseQty(t){
   var m=String(t).match(/^(.*?)\s*(?:约\s*)?(\d+(?:\.\d+)?)(?:\s*~\s*(\d+(?:\.\d+)?))?\s*(kg|ml|L|l|g|汤匙|汤匙|杯|勺|份|个|张|根|颗|块|只|瓣|包|罐|根|把|块|把|片|瓶)?$/i);
   if(!m||!m[1].trim())return null;
   return {name:m[1].trim(),lo:parseFloat(m[2]),hi:m[3]?parseFloat(m[3]):parseFloat(m[2]),unit:m[4]?' '+m[4]:''};
-}
-function fmtQty(v){var r=Math.round(v*10)/10;return (r%1===0)?String(r):r.toFixed(1);}
-function mergedItems(){
-  var order=[],map={};
-  CART.recipes.forEach(function(rc){
-    rc.items.forEach(function(t){
-      var q=parseQty(t);
-      if(q){
-        var key=q.name+'|'+q.unit;
-        if(!map[key]){map[key]={name:q.name,lo:0,hi:0,unit:q.unit};order.push(key);}
-        map[key].lo+=q.lo;map[key].hi+=q.hi;
-      }else{
-        var k2='raw|'+t;
-        if(!map[k2]){map[k2]={raw:t};order.push(k2);}
-      }
-    });
-  });
-  return order.map(function(k){
-    var v=map[k];
-    if(v.raw)return v.raw;
-    return v.name+' 约 '+(v.lo===v.hi?fmtQty(v.lo):fmtQty(v.lo)+'~'+fmtQty(v.hi))+v.unit;
-  });
-}
-function cartText(){
-  var today=new Date();
-  var date=today.toLocaleDateString('zh-CN',{year:'numeric',month:'long',day:'numeric'});
-  var lines=['Suyeonine shopping list ('+date+')',''];
-  CART.recipes.forEach(function(rc){lines.push('· '+rc.name+' ('+rc.serv+' servings)');});
-  lines.push('');
-  mergedItems().forEach(function(t){lines.push('☐ '+t);});
-  lines.push('','1 汤匙 = 15 毫升.','Suyeonine 食谱搜索: https://suyenini.vercel.app/zh.html');
-  return lines.join('\n');
-}
-function openCart(){
-  if(!CART.recipes.length){
-    openModal('<h3>购物清单</h3><p class="sub">Nothing here yet.</p>'
-      +'<div class="sheet-btns"><button type="button" class="primary" id="cartClose">关闭</button></div>');
-    $('cartClose').addEventListener('click',closeModal);
-    return;
-  }
-  var today=new Date();
-  var date=today.toLocaleDateString('zh-CN',{year:'numeric',month:'long',day:'numeric'});
-  var chips=CART.recipes.map(function(rc,idx){
-    return '<span>'+esc(rc.name)+' '+rc.serv+' servings<button type="button" data-cart-del="'+idx+'" aria-label="移除 '+esc(rc.name)+'">×</button></span>';
-  }).join('');
-  var items=mergedItems().map(function(t){
-    var done=!!CART.checked[t];
-    var nm=ingName(t);
-    var cp=(nm&&amazonQuery(nm))?'<a class="cp-link" href="'+esc(amazonUrl(nm))+'" target="_blank" rel="noopener sponsored" aria-label="Shop '+esc(nm)+' on Amazon">Amazon ↗</a>':'';
-    return '<li><label class="'+(done?'done':'')+'"><input type="checkbox" data-check="'+esc(t)+'"'+(done?' checked':'')+'><span>'+esc(t)+'</span></label>'+cp+'</li>';
-  }).join('');
-  openModal('<h3>购物清单</h3><p class="sub">截图保存，或用分享按钮发送。</p>'
-    +'<div class="cart-recipes">'+chips+'</div>'
-    +'<div class="shop-card"><h4>Suyeonine 购物清单</h4>'
-    +'<p class="shop-date">'+date+'</p>'
-    +'<p class="shop-recipes">'+CART.recipes.map(function(rc){return esc(rc.name)+' ('+rc.serv+' servings)';}).join(' · ')+'</p>'
-    +'<ul class="shop-list">'+items+'</ul>'
-    +'<p class="shop-foot">1 汤匙 = 15 毫升 · suyenini.vercel.app/zh.html</p></div>'
-    +'<div class="sheet-btns"><button type="button" class="primary" id="cartShare">分享</button>'
-    +'<button type="button" id="cartCopy">复制食材</button>'
-    +'<button type="button" id="cartClear">清空清单</button>'
-    +'<button type="button" id="cartClose">关闭</button></div>'
-    +'<p class="coupang-note" style="text-align:center">点食材旁的 Amazon 购买。作为 Amazon Associate，我们从符合条件的购买中获得收益。</p>');
-  $('cartClose').addEventListener('click',closeModal);
-  $('cartCopy').addEventListener('click',function(){copyText(cartText(),'购物清单');});
-  $('cartShare').addEventListener('click',function(){
-    var text=cartText();
-    if(navigator.share){
-      navigator.share({title:'Suyeonine 购物清单',text:text}).catch(function(){});
-    }else{
-      copyText(text,'购物清单');
-    }
-  });
-  $('cartClear').addEventListener('click',function(){
-    CART={recipes:[],checked:{}};save('suyenini-cart-zh',CART);drawCounts();openCart();
-    toast('购物清单 cleared');
-  });
-  $('sheet').querySelectorAll('[data-cart-del]').forEach(function(b){
-    b.addEventListener('click',function(){
-      CART.recipes.splice(parseInt(b.getAttribute('data-cart-del'),10),1);
-      save('suyenini-cart-zh',CART);drawCounts();openCart();
-    });
-  });
-  $('sheet').querySelectorAll('[data-check]').forEach(function(cb){
-    cb.addEventListener('change',function(){
-      var k=cb.getAttribute('data-check');
-      if(cb.checked)CART.checked[k]=true;else delete CART.checked[k];
-      save('suyenini-cart-zh',CART);
-      cb.closest('label').classList.toggle('done',cb.checked);
-    });
-  });
 }
 document.addEventListener('click',function(e){
   if(e.target.closest&&e.target.closest('#favToggle')){
@@ -1107,12 +990,9 @@ window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};
     var row=e.target.closest('.row');
     if(row){track('recipe_view',{recipe:txt(row.querySelector('.rn')).replace(/^♥\s*/,'').slice(0,80)});return;}
     if(e.target.closest('.coupang-btn')){track(SHOP+'_click',{recipe:detailRecipe(),where:'detail'});return;}
-    var cp=e.target.closest('.cp-link');
-    if(cp){track(SHOP+'_click',{ingredient:(cp.getAttribute('aria-label')||'').replace(/ 쿠팡에서 보기$/,'').replace(/^Shop /,'').replace(/ on Amazon$/,'').slice(0,60),where:'cart'});return;}
     if(e.target.closest('#shareBtn')){track('recipe_share',{recipe:detailRecipe()});return;}
     if(e.target.closest('#randomBtn')||e.target.closest('#slotAgain')){track('random_pick',{});return;}
     if(e.target.closest('#favToggle')){track('favorite_toggle',{recipe:detailRecipe()});return;}
-    if(e.target.closest('#cartShare')){track('cart_share',{});return;}
     var a=e.target.closest('a[href*="instagram.com"]');
     if(a){track('instagram_click',{recipe:detailRecipe()});return;}
   },true);
