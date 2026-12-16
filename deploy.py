@@ -12,6 +12,7 @@ Usage: python3 deploy.py [--dry-run]
   name=suyenini target=production. Production URL: https://suyenini.vercel.app
 """
 import base64, hashlib, json, os, re, shutil, subprocess, sys
+from build_seo import build_seo
 
 HOME = os.path.expanduser("~")
 TEAM_ID = "team_cq6YL8UgiSA4P7xAsfeJyGJ6"  # suyeninj team; required so uploads land in the team's scope (without it create_deployment fails with missing_files)
@@ -153,6 +154,12 @@ def build():
         shutil.copy(pop_src, os.path.join(SITE, "popular.json"))
         names.append("popular.json")
         print("built popular.json")
+    # Build canonical metadata, public recipe pages and crawler files on every deploy.
+    korean_data = PAGES[0][1]
+    if not os.path.isfile(korean_data):
+        raise RuntimeError('Korean recipe data missing; refusing incomplete production deployment')
+    with open(korean_data, encoding='utf-8') as f:
+        names += build_seo(SITE, json.load(f))
     # clean URLs so /en serves en.html
     open(f"{SITE}/vercel.json", "w").write(json.dumps({"cleanUrls": True}))
     names.append("vercel.json")
@@ -185,7 +192,7 @@ def _create_deployment(files):
         "name": "suyenini", "target": "production", "files": files,
         "projectSettings": {"framework": None}}}
     r = subprocess.run(["/opt/hatch/bin/vercel", "call-tool", "--name", "create_deployment",
-                        "--arguments-json", json.dumps(args)],
+                        "--arguments-json", json.dumps(args, separators=(",", ":"))],
                        capture_output=True, text=True, timeout=300)
     out = r.stdout or ""
     try:
