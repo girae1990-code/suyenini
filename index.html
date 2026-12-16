@@ -2098,6 +2098,7 @@ window.showRecipes=function(){
   if(r){r.classList.add('active');r.setAttribute('aria-current','page');}
   window.scrollTo(0,0);
 };
+if(window.location.hash==='#youtube'){window.showYT();}
 drawCounts();
 drawYears();drawChips();draw();
 })();
