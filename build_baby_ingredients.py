@@ -62,9 +62,9 @@ HEAD_EXTRA = """<link rel="icon" href="/icon-192.png" type="image/png">
 
 STAGE_ORDER = ["early", "mid", "late"]
 STAGE_KO = {"early": "초기", "mid": "중기", "late": "후기"}
-STAGE_SUB = {"early": "1~60일차 · 생후 180~239일",
-             "mid": "61~120일차 · 생후 240~299일",
-             "late": "121~180일차 · 생후 300~359일"}
+STAGE_SUB = {"early": "1~60일차 · 180~239일",
+             "mid": "61~120일차 · 240~299일",
+             "late": "121~180일차 · 300~359일"}
 
 # related-ingredient cross-links (same family, separate introductions in the book)
 RELATED = {
@@ -87,7 +87,7 @@ def block_card(ing_name, occ):
         f'<a class="ing-thumb" href="{href}"><img src="{thumb}" alt="" loading="lazy" onerror="this.remove()"></a>'
         f'<div class="ing-body">'
         f'<div class="ing-days"><a href="{href}">{frm}~{to}일차</a>'
-        f' <span class="ing-age">생후 {esc(occ["ageFrom"])}~{esc(occ["ageTo"])}</span></div>'
+        f' <span class="ing-age">{esc(occ["ageFrom"])}~{esc(occ["ageTo"])}</span></div>'
         f'<p class="ing-amt">{esc(occ["label"])} · {esc(amt_txt)}</p>'
         + (f'<p class="ing-how">{esc(how)}</p>' if how else '')
         + (f'<p class="ing-serv">{esc(serv)}</p>' if serv else '')
