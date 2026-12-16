@@ -7,7 +7,16 @@ Sources (extracted 2026-12-13 from the family's own PDFs):
 - 노트 요약은 baby-note-source.pdf 앞부분(특징·타이밍·중요 포인트)에서 옮김
 Output: baby.html next to this script. Deploy with deploy.py.
 """
-import html, json, os, re
+import html, json, os, re, sys
+
+# 2026-12-16: baby.html was restructured directly (cafe banner + PDF downloads,
+# huimini section removed per user). This generator still builds the OLD page
+# with the huimini section, so running it would revert the live restructure.
+# Refuse unless explicitly overridden after updating the generator to match.
+if os.environ.get("ALLOW_OLD_BABY_BUILD") != "1":
+    sys.exit("build_baby.py builds the pre-2026-12-16 baby page (with huimini). "
+             "baby.html is the current source of truth; update this generator "
+             "to match it first, or set ALLOW_OLD_BABY_BUILD=1 to override.")
 
 BASE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(BASE, "baby-data")
@@ -397,7 +406,7 @@ PAGE = """<!DOCTYPE html>
 <meta property="og:locale" content="ko_KR">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Gowun+Dodum&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <script defer src="https://cloud.umami.is/script.js" data-website-id="85879019-70d1-4060-9a85-f8c87bfe7c5d"></script>
 <style>
 :root{
@@ -612,13 +621,64 @@ main{padding:14px max(4vw,16px) 48px}
 .finder a{min-height:50px;display:inline-flex;align-items:center;padding:13px 28px;transition:transform .15s var(--ease),background .15s var(--ease)}
 .finder a:active{transform:scale(.97)}
 .dl-small a{display:inline-block;padding:8px 6px}
+/* ---- 새 첫 화면과 같은 상단 (2026-12-15) ---- */
+.top{background:var(--bg);color:var(--ink);padding:14px max(4vw,16px) 10px;border-radius:0;box-shadow:none;text-align:left}
+.top .wrap{max-width:760px;margin:0 auto}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:2px}
+.logo{display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink);font:700 24px/1 "Noto Sans KR",sans-serif}
+.logo img{width:34px;height:34px;border-radius:9px;object-fit:cover;display:block}
+.ptabs{display:flex;gap:26px;border-bottom:1.5px solid var(--line);margin:6px 0 18px}
+.ptab{padding:10px 2px 12px;font:700 17px "Noto Sans KR",sans-serif;color:var(--soft);text-decoration:none;border-bottom:3px solid transparent;margin-bottom:-1.5px}
+.ptab.active{color:var(--ink);border-bottom-color:var(--accent)}
+.hero{font:400 clamp(34px,9vw,46px)/1.15 "Black Han Sans",sans-serif;letter-spacing:-.01em;margin:0 0 6px;text-shadow:none}
+.hero-sub{margin:0 0 16px;font-size:16px;color:var(--soft)}
+/* ---- 휴이미니 계정 이식 (2026-12-15) ---- */
+.huimini{max-width:760px;margin:0 auto;padding:18px max(4vw,16px) 4px}
+.hm-profile{display:flex;align-items:center;gap:12px;background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:14px 16px}
+.hm-profile img{width:56px;height:56px;border-radius:50%;object-fit:cover;flex:none}
+.hm-id{flex:1;min-width:0}
+.hm-id strong{display:block;font-size:17px}
+.hm-id span{display:block;font-size:13.5px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hm-follow{flex:none;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;font-size:14px;padding:9px 16px;border-radius:999px}
+.hm-title{display:flex;align-items:baseline;justify-content:space-between;gap:10px;font-size:19px;margin:22px 0 12px}
+.hm-title a{font-size:13.5px;color:var(--accent);text-decoration:none;font-weight:700}
+.hm-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.hm-card{display:block;text-decoration:none;color:var(--ink)}
+.hm-card img{width:100%;aspect-ratio:8/5;object-fit:cover;border-radius:14px;display:block;background:var(--pale)}
+.hm-name{display:block;font-weight:700;font-size:14.5px;margin-top:7px}
+.hm-date{display:block;font-size:12.5px;color:var(--soft)}
 </style>
 </head>
 <body>
 <header class="top"><div class="wrap">
-<h1>수연이네 이유식 자료실</h1>
-<p class="lede">오남매를 키우며 만든 이유식 식단표 180일과 노트, Q&amp;A예요.<br>다운로드 없이 바로 한눈에 보세요.</p>
+<div class="topbar">
+<a class="logo" href="/" aria-label="수연이네"><img src="/icon-192.png" alt="" width="34" height="34"><span>수연이네</span></a>
+</div>
+<nav class="ptabs" aria-label="수연이네 페이지">
+<a href="/" class="ptab">레시피</a>
+<a href="/baby" class="ptab active" aria-current="page">이유식</a>
+<a href="/book" class="ptab">책</a>
+<a href="https://www.youtube.com/@su_ye_nini" class="ptab" target="_blank" rel="noopener" data-track="youtube_click" data-name="youtube">유튜브</a>
+</nav>
+<h1 class="hero">수연이네 이유식 자료실</h1>
+<p class="hero-sub">오남매를 키우며 만든 이유식 식단표 180일과 노트, Q&amp;A예요.<br>다운로드 없이 바로 한눈에 보세요.</p>
 </div></header>
+
+<section class="huimini">
+<div class="hm-profile">
+<img src="/huimini-avatar.jpg" alt="휴이미니 프로필 사진" width="56" height="56">
+<div class="hm-id">
+<strong>휴이미니</strong>
+<span>한 입 한 입, 세상과 맛있게 친해지는 중</span>
+<span class="hm-fol">팔로워 10만 · @hu_ee_mini</span>
+</div>
+<a class="hm-follow" href="https://www.instagram.com/hu_ee_mini" target="_blank" rel="noopener" data-track="huimini_click" data-name="profile">팔로우하기</a>
+</div>
+<h2 class="hm-title">휴이미니 최신 글 <a href="https://www.instagram.com/hu_ee_mini" target="_blank" rel="noopener" data-track="huimini_click" data-name="more">인스타그램에서 보기 ›</a></h2>
+<div class="hm-grid">
+__HUIMINI_CARDS__
+</div>
+</section>
 
 <nav class="tabs"><div class="in" role="tablist">
 <button class="tab on" data-panel="early">초기</button>
@@ -919,12 +979,22 @@ renderPlan();
 """
 
 sections = {s[0]: stage_html(*s) for s in STAGES}
+# 휴이미니 최신 글: huimini-posts.json에서 읽어 카드로 렌더링 (최신 6개)
+HUIMINI_POSTS = json.load(open(os.path.join(BASE, "huimini-posts.json")))
+def _hm_card(p):
+    t = html.escape(p["title"], quote=True)
+    return (f'<a class="hm-card" href="https://www.instagram.com/{p["kind"]}/{p["code"]}/" target="_blank" rel="noopener" data-track="huimini_click" data-name="{t}">\n'
+            f'<img src="/thumbs-huimini/{p["code"]}.jpg" alt="{t}" loading="lazy">\n'
+            f'<span class="hm-name">{html.escape(p["title"])}</span>\n'
+            f'<span class="hm-date">{p["date"]}</span>\n</a>')
+HUIMINI_CARDS = "\n".join(_hm_card(p) for p in HUIMINI_POSTS[:6])
 page = (PAGE.replace("__EARLY__", sections["early"])
             .replace("__MID__", sections["mid"])
             .replace("__LATE__", sections["late"])
             .replace("__NOTE__", NOTE_HTML)
             .replace("__QA_COUNT__", str(QA_COUNT))
             .replace("__QA__", QA_HTML)
+            .replace("__HUIMINI_CARDS__", HUIMINI_CARDS)
             .replace("__PLAN_JSON__", PLAN_JSON))
 
 out = os.path.join(BASE, "baby.html")

@@ -1,5 +1,10 @@
-site/
 __pycache__/
 *.backup-*
 *.log
+fetch-log.json
 deployed-manifest.json
+*-work/
+baby-note-source.pdf
+baby-qa-source.pdf
+pwa/backup-*/
+pwa/candidates/

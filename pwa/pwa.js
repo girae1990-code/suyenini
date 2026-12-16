@@ -8,7 +8,8 @@
   }
 
   var KEY = "suyenini-pwa-banner-dismissed";
-  try { if (localStorage.getItem(KEY)) return; } catch (e) {}
+  var THREE_DAYS = 3*24*60*60*1000;
+  try { var _d = +localStorage.getItem(KEY); if (_d && (Date.now() - _d) < THREE_DAYS) return; } catch (e) {}
   // 이미 앱으로 실행 중이면 안내하지 않음
   if (window.matchMedia("(display-mode: standalone)").matches || navigator.standalone) return;
 
@@ -42,15 +43,27 @@
   function track(name) {
     try { if (window.umami) umami.track(name, { lang: lang }); } catch (e) {}
   }
+  function detailOpen() {
+    return !!document.getElementById("detail");
+  }
+  function syncBanner() {
+    var el = document.getElementById("pwa-banner");
+    if (el) el.style.display = detailOpen() ? "none" : "";
+  }
+  try {
+    new MutationObserver(function () { syncBanner(); }).observe(document.body, { childList: true, subtree: true });
+  } catch (e) {}
   function dismiss() {
-    try { localStorage.setItem(KEY, "1"); } catch (e) {}
+    try { localStorage.setItem(KEY, String(Date.now())); } catch (e) {}
     var el = document.getElementById("pwa-banner");
     if (el) el.remove();
+    document.body.style.paddingBottom = "";
   }
 
   var shown = false;
   function show() {
     if (shown || document.getElementById("pwa-banner")) return;
+    if (detailOpen()) { setTimeout(show, 1000); return; }
     shown = true;
     var isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
     var bar = document.createElement("div");
@@ -94,7 +107,10 @@
     x.addEventListener("click", function () { track("pwa_banner_dismiss"); dismiss(); });
     bar.appendChild(x);
     document.body.appendChild(bar);
+    // 배너가 아래 내용을 가리지 않도록 본문 아래 여백을 확보한다
+    document.body.style.paddingBottom = "100px";
     track("pwa_banner_show");
+    syncBanner();
   }
 
   // 설치 프롬프트가 없는 브라우저(iOS 등)에서도 안내가 보이도록 잠시 뒤 표시

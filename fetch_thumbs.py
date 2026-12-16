@@ -68,9 +68,12 @@ def get_og_image(body):
 
 
 def download_and_resize(img_url, code):
-    """Download the og:image as-is, resize to 160x160 center crop, save."""
+    """Download the og:image as-is, resize to 160x160 center crop, save.
+    Also saves a 640x400 landscape version to thumbs-lg/ for the big
+    photo cards (first screen redesign, 2026-12-15)."""
     tmp = os.path.join(THUMB_DIR, f".tmp-{code}.jpg")
     dest = os.path.join(THUMB_DIR, f"{code}.jpg")
+    lg_dir = os.path.join(os.path.dirname(THUMB_DIR), "thumbs-lg")
     r = run(["curl", "-sL", "--max-time", "25", "-A", UA, img_url, "-o", tmp])
     if not os.path.exists(tmp) or os.path.getsize(tmp) < 2000:
         return False, "image download too small/missing"
@@ -80,9 +83,23 @@ def download_and_resize(img_url, code):
         return False, f"bad image: {e}"
     w, h = im.size
     s = min(w, h)
-    im = im.crop(((w - s) // 2, (h - s) // 2, (w + s) // 2, (h + s) // 2))
-    im = im.resize((160, 160), Image.LANCZOS)
-    im.save(dest, quality=82)
+    im160 = im.crop(((w - s) // 2, (h - s) // 2, (w + s) // 2, (h + s) // 2))
+    im160 = im160.resize((160, 160), Image.LANCZOS)
+    im160.save(dest, quality=82)
+    try:
+        os.makedirs(lg_dir, exist_ok=True)
+        ch = int(w * 400 / 640)
+        if ch > h:
+            cw = int(h * 640 / 400)
+            x0 = (w - cw) // 2
+            im_lg = im.crop((x0, 0, x0 + cw, h))
+        else:
+            y0 = (h - ch) // 2
+            im_lg = im.crop((0, y0, w, y0 + ch))
+        im_lg = im_lg.resize((640, 400), Image.LANCZOS)
+        im_lg.save(os.path.join(lg_dir, f"{code}.jpg"), quality=80)
+    except Exception as e:
+        print(f"  (large thumb failed for {code}: {e})")
     os.remove(tmp)
     return True, os.path.getsize(dest)
 

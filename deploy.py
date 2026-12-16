@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Rebuild suyenini site files and deploy to Vercel.
 
-Usage: python3 deploy.py [--dry-run]
+Usage: python3 deploy.py [--dry-run] [--build-only]
+- --build-only: site/만 빌드하고 업로드·배포는 하지 않는다 (Git 연동 배포용).
+  --dry-run과 동일하게 배포를 건너뛴다.
 - Korean: template index.html + ~/workspace/recipe-all/recipes-cleaned.json
   -> site/index.html + site/data*.js
 - English: template index-en.html + recipes-en.json (same folder)
@@ -38,6 +40,39 @@ PAGES = [
     (f"{BASE}/index-de.html", f"{BASE}/recipes-de.json", "de.html", "dedata", r"882", "{count}"),
 ]
 
+def extract_large_inline(html, stem, names):
+    """Extract large inline <script>/<style> blocks to separate files in SITE/.
+
+    Keeps the HTML file itself small enough that its base64 upload fits the
+    CLI single-argument limit (~128KB). `names` gains the new file names
+    (for upload + deployment manifest). Returns the modified HTML.
+    (2026-12-15: v5 design made index.html 122KB — its 82KB inline app
+    script alone base64-encodes to ~163KB, so upload_file failed with
+    'Argument list too long'. Extracting it (and the 30KB style) leaves
+    index.html at ~10KB.)"""
+    n = 0
+    def repl(m):
+        nonlocal n
+        body = m.group(1)
+        if len(body.encode()) < 20000:
+            return m.group(0)
+        n += 1
+        js_name = f"{stem}-inline{n}.js"
+        open(f"{SITE}/{js_name}", "w").write(body)
+        names.append(js_name)
+        return f'<script src="{js_name}"></script>'
+    html = re.sub(r'<script>(.*?)</script>', repl, html, flags=re.S)
+    # also extract a large <style> block to a .css file if still big
+    if len(html.encode()) > 70000:
+        m = re.search(r'<style>(.*?)</style>', html, re.S)
+        if m and len(m.group(1).encode()) > 5000:
+            css_name = f"{stem}-inline.css"
+            open(f"{SITE}/{css_name}", "w").write(m.group(1))
+            names.append(css_name)
+            html = html[:m.start()] + f'<link rel="stylesheet" href="{css_name}">' + html[m.end():]
+    return html
+
+
 def build_page(template, data_path, out_html, prefix, count_pat, count_fmt):
     recipes = json.load(open(data_path))
     count = len(recipes)
@@ -60,11 +95,12 @@ def build_page(template, data_path, out_html, prefix, count_pat, count_fmt):
     scripts = "".join(f'<script src="{prefix}{i}.js"></script>' for i in range(len(chunks)))
     assembler = f'<script>document.getElementById("data").textContent=(window.{var}||[]).join("");</script>'
     index = head + '<script id="data" type="application/json"></script>' + scripts + assembler + rest
+    names = [out_html] + [f"{prefix}{i}.js" for i in range(len(chunks))]
+    index = extract_large_inline(index, out_html[:-5], names)
     open(f"{SITE}/{out_html}", "w").write(index)
     # also refresh single-file template version
     single = head + '<script id="data" type="application/json">' + data_text + "</script>" + rest
     open(template, "w").write(single)
-    names = [out_html] + [f"{prefix}{i}.js" for i in range(len(chunks))]
     print(f"built {out_html}: {count} recipes, {len(names)} files")
     return names
 
@@ -73,26 +109,7 @@ def copy_page(src_html, out_html, names):
     so no single upload exceeds the CLI argument limit (~128KB)."""
     html = open(src_html).read()
     stem = out_html[:-5]
-    n = 0
-    def repl(m):
-        nonlocal n
-        body = m.group(1)
-        if len(body.encode()) < 20000:
-            return m.group(0)
-        n += 1
-        js_name = f"{stem}-inline{n}.js"
-        open(f"{SITE}/{js_name}", "w").write(body)
-        names.append(js_name)
-        return f'<script src="{js_name}"></script>'
-    html = re.sub(r'<script>(.*?)</script>', repl, html, flags=re.S)
-    # also extract a large <style> block to a .css file if still big
-    if len(html.encode()) > 70000:
-        m = re.search(r'<style>(.*?)</style>', html, re.S)
-        if m and len(m.group(1).encode()) > 5000:
-            css_name = f"{stem}-inline.css"
-            open(f"{SITE}/{css_name}", "w").write(m.group(1))
-            names.append(css_name)
-            html = html[:m.start()] + f'<link rel="stylesheet" href="{css_name}">' + html[m.end():]
+    html = extract_large_inline(html, stem, names)
     open(f"{SITE}/{out_html}", "w").write(html)
     names.append(out_html)
 
@@ -138,21 +155,84 @@ def build():
     print("built PWA files")
     # 레시피 썸네일: thumbs/<인스타코드>.jpg (인스타 릴스 대표 이미지, 160x160)
     # fetch_thumbs.py로 수집. fetch-log.json은 배포에 넣지 않는다.
-    thumbs_src = f"{BASE}/thumbs"
-    if os.path.isdir(thumbs_src):
-        os.makedirs(os.path.join(SITE, "thumbs"), exist_ok=True)
-        for f in sorted(os.listdir(thumbs_src)):
+    # 2026-12-15: 배포에서 제외. 큰 사진 카드가 /thumbs-lg/를 쓰고 작은
+    # 썸네일은 cardImgErr의 대체용뿐인데, 파일 883개를 더하면
+    # create_deployment 인자 JSON이 리눅스 단일 인자 한도(131,072바이트)를
+    # 넘어 배포 자체가 실패한다('Argument list too long'). 큰 사진이
+    # 없으면 카드는 기존처럼 이미지를 숨긴다. 원본 thumbs/는 디스크에
+    # 그대로 두고, fetch_thumbs.py도 계속 두 크기를 함께 저장한다.
+    # (thumbs/ 배포 제외 시 파일 목록 JSON 약 103KB로 한도 안에 든다.)
+    print("skip thumbs: not deployed (see comment above)")
+    # 큰 사진 카드용 썸네일: thumbs-lg/<인스타코드>.jpg (640x400, 2026-12-15 첫 화면 개편)
+    # fetch_thumbs_lg.py로 수집 (fetch_thumbs.py도 새 레시피의 큰 썸네일을 함께 저장).
+    thumbs_lg_src = f"{BASE}/thumbs-lg"
+    if os.path.isdir(thumbs_lg_src):
+        os.makedirs(os.path.join(SITE, "thumbs-lg"), exist_ok=True)
+        for f in sorted(os.listdir(thumbs_lg_src)):
             if f.lower().endswith(".jpg"):
-                shutil.copy(os.path.join(thumbs_src, f),
-                            os.path.join(SITE, "thumbs", f))
-                names.append(f"thumbs/{f}")
-        print("built thumbs:", sum(1 for n in names if n.startswith("thumbs/")))
+                shutil.copy(os.path.join(thumbs_lg_src, f),
+                            os.path.join(SITE, "thumbs-lg", f))
+                names.append(f"thumbs-lg/{f}")
+        print("built thumbs-lg:", sum(1 for n in names if n.startswith("thumbs-lg/")))
+    # 이유식 식단표 썸네일: baby-thumbs/baby-thumb-<시작일차>.jpg (2026-12-16)
+    # 사용자가 구글 드라이브에 올릴 예정. 파일만 baby-thumbs/에 넣으면 배포에 포함됨.
+    # 사진이 없으면 카드에 주황 플레이스홀더가 보인다.
+    bt_src = f"{BASE}/baby-thumbs"
+    if os.path.isdir(bt_src):
+        os.makedirs(os.path.join(SITE, "baby-thumbs"), exist_ok=True)
+        for f in sorted(os.listdir(bt_src)):
+            if f.lower().endswith(".jpg"):
+                shutil.copy(os.path.join(bt_src, f),
+                            os.path.join(SITE, "baby-thumbs", f))
+                names.append(f"baby-thumbs/{f}")
+        print("built baby-thumbs:", sum(1 for n in names if n.startswith("baby-thumbs/")))
+    # 휴이미니 계정 썸네일/아바타: thumbs-huimini/<인스타코드>.jpg (640x400),
+    # huimini-avatar.jpg (프로필 사진). fetch_huimini.py로 수집.
+    hm_src = f"{BASE}/thumbs-huimini"
+    if os.path.isdir(hm_src):
+        os.makedirs(os.path.join(SITE, "thumbs-huimini"), exist_ok=True)
+        for f in sorted(os.listdir(hm_src)):
+            if f.lower().endswith(".jpg"):
+                shutil.copy(os.path.join(hm_src, f),
+                            os.path.join(SITE, "thumbs-huimini", f))
+                names.append(f"thumbs-huimini/{f}")
+        print("built thumbs-huimini:", sum(1 for n in names if n.startswith("thumbs-huimini/")))
+    avatar_src = f"{BASE}/huimini-avatar.jpg"
+    if os.path.exists(avatar_src):
+        shutil.copy(avatar_src, os.path.join(SITE, "huimini-avatar.jpg"))
+        names.append("huimini-avatar.jpg")
+        print("built huimini-avatar.jpg")
     # 인기 메뉴 순위: 시간별 통계 크론이 갱신하는 popular.json (없으면 생략)
     pop_src = f"{BASE}/popular.json"
     if os.path.exists(pop_src):
         shutil.copy(pop_src, os.path.join(SITE, "popular.json"))
         names.append("popular.json")
         print("built popular.json")
+    # SEO: sitemap + robots (2026-12-16 검색 노출 기본 세팅)
+    for f in ["sitemap.xml", "robots.txt"]:
+        src = os.path.join(BASE, f)
+        if os.path.exists(src):
+            shutil.copy(src, os.path.join(SITE, f))
+            names.append(f)
+    print("built sitemap.xml + robots.txt")
+    # --- 레시피 고유 URL 정적 페이지 (2026-12-16, build_recipes.py) ---
+    # recipes/<slug>-<인스타코드>.html -> /recipes/<slug>-<인스타코드>
+    # build_recipes.py가 생성. 새 레시피는 build_recipes.py를 다시 돌리면
+    # recipes/와 sitemap.xml이 함께 갱신된다. 이 블록은 그 파일들을 site/로
+    # 복사만 한다 (baby.html / baby-thumbs 등 다른 섹션과 무관).
+    # 주의: 파일 884개가 추가돼 create_deployment 인자 JSON이 약 197KB가 된다.
+    # deploy.py의 120000B 검사와 단일 인자 한도 131072B를 넘으므로, 이대로는
+    # 배포가 실패한다. 배포 전에 별도 대책이 필요하다 (예: Vercel CLI나
+    # git 연동 배포로 전환). 자세한 수치는 build_recipes.py 실행 보고 참조.
+    rec_src = f"{BASE}/recipes"
+    if os.path.isdir(rec_src):
+        os.makedirs(os.path.join(SITE, "recipes"), exist_ok=True)
+        for f in sorted(os.listdir(rec_src)):
+            if f.lower().endswith(".html"):
+                shutil.copy(os.path.join(rec_src, f),
+                            os.path.join(SITE, "recipes", f))
+                names.append(f"recipes/{f}")
+        print("built recipes:", sum(1 for n in names if n.startswith("recipes/")))
     # clean URLs so /en serves en.html
     open(f"{SITE}/vercel.json", "w").write(json.dumps({"cleanUrls": True}))
     names.append("vercel.json")
@@ -160,32 +240,60 @@ def build():
     return names
 
 def vercel(tool, args):
-    r = subprocess.run(["/opt/hatch/bin/vercel", "call-tool", "--name", tool,
-                        "--arguments-json", json.dumps(args)],
-                       capture_output=True, text=True, timeout=300)
-    if r.returncode != 0:
-        raise SystemExit(f"{tool} failed: {r.stdout[:500]} {r.stderr[:500]}")
-    # MCP 도구는 실패해도 rc 0으로 isError JSON을 돌려줄 수 있다. 놓치면
-    # create_deployment에서 missing_files(400)가 난다.
-    try:
-        payload = json.loads(r.stdout)
-        if isinstance(payload, dict) and payload.get("isError"):
-            raise SystemExit(f"{tool} isError: {r.stdout[:800]}")
-    except SystemExit:
-        raise
-    except Exception:
-        pass
-    return r.stdout
+    # compact separators: 인자 JSON을 최대한 줄여 단일 인자 한도(131,072B)에
+    # 여유를 둔다. 큰 파일 목록을 넘기는 create_deployment은 아래 별도 처리.
+    # 2026-12-15: MCP 연결이 간헐적으로 끊겨(19분 뒤 operation timed out)
+    # 배포가 중단된 적이 있어, 일시적 실패(타임아웃·연결 오류)는 3번까지
+    # 재시도한다. isError는 서버의 확정 실패라 재시도하지 않는다.
+    import time
+    last_err = ""
+    for attempt in range(3):
+        try:
+            r = subprocess.run(["/opt/hatch/bin/vercel", "call-tool", "--name", tool,
+                                "--arguments-json", json.dumps(args, separators=(",", ":"))],
+                               capture_output=True, text=True, timeout=300)
+        except subprocess.TimeoutExpired:
+            last_err = f"{tool} timed out (attempt {attempt+1}/3)"
+            print(last_err, "— retrying")
+            time.sleep(10)
+            continue
+        if r.returncode != 0:
+            last_err = f"{tool} failed: {r.stdout[:500]} {r.stderr[:500]}"
+            print(last_err[:200], "— retrying")
+            time.sleep(10)
+            continue
+        # MCP 도구는 실패해도 rc 0으로 isError JSON을 돌려줄 수 있다. 놓치면
+        # create_deployment에서 missing_files(400)가 난다.
+        try:
+            payload = json.loads(r.stdout)
+            if isinstance(payload, dict) and payload.get("isError"):
+                raise SystemExit(f"{tool} isError: {r.stdout[:800]}")
+        except SystemExit:
+            raise
+        except Exception:
+            pass
+        return r.stdout
+    raise SystemExit(last_err)
 
 def _create_deployment(files):
     """create_deployment를 시도하고 (성공여부, 원문출력)을 돌려준다.
     vercel()과 달리 isError여도 예외를 던지지 않는다 — missing_files를
     읽어 없는 파일만 올리고 재시도하기 위해서다."""
+    # 파일 목록은 {file, sha}만 넘긴다(size 불필요). compact separators로
+    # 최대한 줄이고, 그래도 단일 인자 한도(131,072B)를 넘으면 호출 전에
+    # 명확히 실패한다 — subprocess의 'Argument list too long'은 원인
+    # 파악이 어렵기 때문이다. (2026-12-15: 파일 2,134개일 때 약 176KB로
+    # 실패했고, thumbs/ 883개 제외 후 약 103KB로 한도 안에 든다.)
     args = {"teamId": TEAM_ID, "requestBody": {
-        "name": "suyenini", "target": "production", "files": files,
+        "name": "suyenini", "target": "production",
+        "files": [{"file": f["file"], "sha": f["sha"]} for f in files],
         "projectSettings": {"framework": None}}}
+    args_json = json.dumps(args, separators=(",", ":"))
+    if len(args_json.encode()) > 120000:
+        return False, (f"arguments JSON too large: {len(args_json.encode())} bytes "
+                       f"for {len(files)} files (limit 131072)")
     r = subprocess.run(["/opt/hatch/bin/vercel", "call-tool", "--name", "create_deployment",
-                        "--arguments-json", json.dumps(args)],
+                        "--arguments-json", args_json],
                        capture_output=True, text=True, timeout=300)
     out = r.stdout or ""
     try:
@@ -243,5 +351,7 @@ def deploy(names):
 
 if __name__ == "__main__":
     names = build()
-    if "--dry-run" not in sys.argv:
+    if "--build-only" in sys.argv:
+        print("build-only: site/ built, skipping upload/deploy")
+    elif "--dry-run" not in sys.argv:
         deploy(names)
