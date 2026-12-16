@@ -42,16 +42,16 @@
   "blocks": 11
  },
  {
+  "name": "양파",
+  "slug": "yangpa",
+  "url": "https://suyenini.co.kr/baby/ingredients/yangpa",
+  "blocks": 11
+ },
+ {
   "name": "오트밀",
   "slug": "oteumil",
   "url": "https://suyenini.co.kr/baby/ingredients/oteumil",
   "blocks": 11
- },
- {
-  "name": "감자",
-  "slug": "gamja",
-  "url": "https://suyenini.co.kr/baby/ingredients/gamja",
-  "blocks": 10
  },
  {
   "name": "브로콜리",
@@ -72,10 +72,10 @@
   "blocks": 10
  },
  {
-  "name": "양파",
-  "slug": "yangpa",
-  "url": "https://suyenini.co.kr/baby/ingredients/yangpa",
-  "blocks": 10
+  "name": "감자",
+  "slug": "gamja",
+  "url": "https://suyenini.co.kr/baby/ingredients/gamja",
+  "blocks": 9
  },
  {
   "name": "무",
@@ -108,12 +108,6 @@
   "blocks": 8
  },
  {
-  "name": "비타민",
-  "slug": "bitamin",
-  "url": "https://suyenini.co.kr/baby/ingredients/bitamin",
-  "blocks": 8
- },
- {
   "name": "콩나물",
   "slug": "kongnamul",
   "url": "https://suyenini.co.kr/baby/ingredients/kongnamul",
@@ -138,16 +132,16 @@
   "blocks": 7
  },
  {
+  "name": "비타민",
+  "slug": "bitamin",
+  "url": "https://suyenini.co.kr/baby/ingredients/bitamin",
+  "blocks": 7
+ },
+ {
   "name": "콜리플라워",
   "slug": "kolripeulrawo",
   "url": "https://suyenini.co.kr/baby/ingredients/kolripeulrawo",
   "blocks": 7
- },
- {
-  "name": "바나나",
-  "slug": "banana",
-  "url": "https://suyenini.co.kr/baby/ingredients/banana",
-  "blocks": 6
  },
  {
   "name": "배",
@@ -174,15 +168,21 @@
   "blocks": 5
  },
  {
-  "name": "미역",
-  "slug": "miyeok",
-  "url": "https://suyenini.co.kr/baby/ingredients/miyeok",
+  "name": "바나나",
+  "slug": "banana",
+  "url": "https://suyenini.co.kr/baby/ingredients/banana",
   "blocks": 5
  },
  {
   "name": "숙주",
   "slug": "sukju",
   "url": "https://suyenini.co.kr/baby/ingredients/sukju",
+  "blocks": 5
+ },
+ {
+  "name": "시금치",
+  "slug": "sigeumchi",
+  "url": "https://suyenini.co.kr/baby/ingredients/sigeumchi",
   "blocks": 5
  },
  {
@@ -210,9 +210,9 @@
   "blocks": 5
  },
  {
-  "name": "시금치",
-  "slug": "sigeumchi",
-  "url": "https://suyenini.co.kr/baby/ingredients/sigeumchi",
+  "name": "미역",
+  "slug": "miyeok",
+  "url": "https://suyenini.co.kr/baby/ingredients/miyeok",
   "blocks": 4
  },
  {
@@ -228,12 +228,6 @@
   "blocks": 4
  },
  {
-  "name": "완두콩",
-  "slug": "wandukong",
-  "url": "https://suyenini.co.kr/baby/ingredients/wandukong",
-  "blocks": 4
- },
- {
   "name": "계란",
   "slug": "gyeran",
   "url": "https://suyenini.co.kr/baby/ingredients/gyeran",
@@ -246,6 +240,12 @@
   "blocks": 3
  },
  {
+  "name": "완두콩",
+  "slug": "wandukong",
+  "url": "https://suyenini.co.kr/baby/ingredients/wandukong",
+  "blocks": 3
+ },
+ {
   "name": "우엉",
   "slug": "ueong",
   "url": "https://suyenini.co.kr/baby/ingredients/ueong",
@@ -255,12 +255,6 @@
   "name": "치즈",
   "slug": "chijeu",
   "url": "https://suyenini.co.kr/baby/ingredients/chijeu",
-  "blocks": 3
- },
- {
-  "name": "표고버섯",
-  "slug": "pyogobeoseot",
-  "url": "https://suyenini.co.kr/baby/ingredients/pyogobeoseot",
   "blocks": 3
  },
  {
@@ -303,6 +297,12 @@
   "name": "잔멸치",
   "slug": "janmyeolchi",
   "url": "https://suyenini.co.kr/baby/ingredients/janmyeolchi",
+  "blocks": 2
+ },
+ {
+  "name": "표고버섯",
+  "slug": "pyogobeoseot",
+  "url": "https://suyenini.co.kr/baby/ingredients/pyogobeoseot",
   "blocks": 2
  },
  {
@@ -354,9 +354,21 @@
   "blocks": 1
  },
  {
+  "name": "전복",
+  "slug": "jeonbok",
+  "url": "https://suyenini.co.kr/baby/ingredients/jeonbok",
+  "blocks": 1
+ },
+ {
   "name": "참나물",
   "slug": "chamnamul",
   "url": "https://suyenini.co.kr/baby/ingredients/chamnamul",
+  "blocks": 1
+ },
+ {
+  "name": "팽이버섯",
+  "slug": "paengibeoseot",
+  "url": "https://suyenini.co.kr/baby/ingredients/paengibeoseot",
   "blocks": 1
  },
  {

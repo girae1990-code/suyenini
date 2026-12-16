@@ -65,7 +65,9 @@ main{max-width:760px;margin:0 auto;padding:10px max(4vw,16px) 40px}
 .huimini-reel-btn{display:flex;align-items:center;justify-content:center;gap:7px;background:var(--accent-solid);color:#fff;font-weight:700;font-size:15px;padding:13px 16px;border-radius:999px;text-decoration:none;margin-top:14px;box-shadow:0 8px 18px rgba(194,65,12,.25);word-break:keep-all}
 .huimini-reel-btn:active{transform:scale(.97)}
 .huimini-reel-btn svg{flex:none}
-.cal-thumb{position:relative;display:block;aspect-ratio:16/10;border-radius:12px 12px 10px 10px;overflow:hidden;background:linear-gradient(135deg,#fb923c,#ea580c);margin:-9px -8px 5px;flex:none}
+.cal-thumb{position:relative;display:block;aspect-ratio:16/10;border-radius:12px 12px 10px 10px;overflow:hidden;background:linear-gradient(135deg,#fb923c,#ea580c);margin:-9px -8px 5px;flex:none;border:2px solid var(--accent)}
+.modal-thumb{display:block;border-radius:14px;overflow:hidden;border:2px solid var(--accent);margin-bottom:12px}
+.modal-thumb img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
 .cal-thumb-ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:15px;line-height:1.3;text-align:center;padding:6px 8px;word-break:keep-all}
 .cal-thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .ing-sec{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
@@ -361,6 +363,51 @@ main{padding:14px max(4vw,16px) 48px}
 .ing-hub-chip b{color:var(--accent);font-weight:700}
 .ing-hub-chip:active{transform:scale(.97)}
 .chip a{color:inherit;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px}
+
+/* 단계 카드 (첫 화면) */
+.tabs .in.stage-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;overflow:visible}
+.tab.stage-card{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;padding:14px 14px 12px;border-radius:16px;border:2px solid var(--line)}
+.tab.stage-card strong{font-size:19px;font-weight:800;line-height:1.2}
+.tab.stage-card span{font-size:12.5px;font-weight:500;color:var(--soft);line-height:1.35}
+.tab.stage-card.on{border-color:var(--accent-solid);background:var(--pale);box-shadow:0 10px 24px rgba(194,65,12,.18)}
+.tab.stage-card.on strong{color:var(--accent)}
+.tab.stage-card.on span{color:var(--ink)}
+/* 두 번째 네비 (식단표 아래) */
+.tabs2{position:static;background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;padding:26px max(4vw,12px) 0}
+.tabs2 .in{justify-content:center;overflow:visible}
+.tabs2 .tab{min-height:44px}
+/* 재료 찾기: 상단 인기 칩 + 접기/펼치기 */
+.ing-hub{margin-top:6px}
+.ing-top{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.ing-top-chip{display:inline-flex;align-items:center;gap:6px;background:var(--pale);border:2px solid var(--accent-solid);border-radius:999px;padding:10px 18px;font-size:16px;font-weight:700;color:var(--ink);text-decoration:none}
+.ing-top-chip b{color:var(--accent);font-weight:800}
+.ing-top-chip:active{transform:scale(.97)}
+.ing-more{margin-top:12px}
+.ing-more-btn{font:inherit;font-weight:700;font-size:14.5px;padding:10px 18px;border-radius:999px;cursor:pointer;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+.ing-rest{margin-top:12px}
+.ing-rest[hidden]{display:none}
+/* 매니저 안 식단짜기 */
+.plan-sec .print-title{font-size:18px;font-weight:800;margin:0 0 8px;display:none}
+/* 인쇄: 내 식단표만 한 장에 가깝게 */
+@media print{
+  body{background:#fff}
+  header.top,nav.tabs,nav.ptabs,footer,.book-cta,.cafe,.cafe-posts,.ing-hub,.stage-pdf{display:none !important}
+  main{max-width:100%;padding:0}
+  .panel{display:none !important}
+  #panel-manager{display:block !important}
+  #panel-manager>.stage-head,#panel-manager .mgr-today,#panel-manager .mgr-progress,#panel-manager .mgr-sec:not(.plan-sec){display:none !important}
+  .plan-sec{margin:0}
+  .plan-sec .mgr-hint,.plan-sec .plan-stage,.plan-sec .plan-tools,.plan-sec .saved-msg,.plan-sec .edit-chip button,.plan-sec .add-row{display:none !important}
+  .plan-sec .print-title{display:block !important}
+  .plan-sec .blocks{display:block}
+  .plan-sec .block{break-inside:avoid;border:1px solid #999;border-radius:8px;padding:6px 9px;margin:0 0 6px;font-size:11px;box-shadow:none}
+  .plan-sec .block header{padding-bottom:4px;margin-bottom:5px}
+  .plan-sec .block header strong{font-size:12px}
+  .plan-sec .block header span{font-size:10.5px}
+  .plan-sec .row{display:flex;gap:6px;margin:2px 0}
+  .plan-sec .rlab{font-size:11px}
+  .plan-sec .edit-chip{font-size:11px;padding:1px 7px;border:1px solid #ccc;background:#fff;min-height:0}
+}
 </style>
 <style>
 .ing-page{max-width:860px;margin:0 auto;padding:0 16px 40px}
@@ -394,7 +441,7 @@ main{padding:14px max(4vw,16px) 48px}
 <div class="topbar">
 <a class="logo" href="/" aria-label="수연이네"><img src="/icon-192.png" alt="" width="34" height="34"><span>수연이네</span></a>
 <div class="top-actions">
-<div class="lang-menu-wrap"><button type="button" class="lang-btn" id="langBtn" aria-haspopup="menu" aria-expanded="false"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg> 언어</button><div class="lang-menu" id="langMenu" role="menu" hidden></div></div>
+<div class="lang-menu-wrap"><button type="button" class="lang-btn" id="langBtn" aria-haspopup="menu" aria-expanded="false"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg> Language</button><div class="lang-menu" id="langMenu" role="menu" hidden></div></div>
 <a class="bookmark" href="/" aria-label="찜한 레시피 보러 가기" id="favBtnTop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h11V21L12 16.6 6.5 21z"/></svg><span class="cnt" id="favCntTop" hidden>0</span></a>
 </div>
 </div>
@@ -408,14 +455,14 @@ main{padding:14px max(4vw,16px) 48px}
 <p class="hero-sub">만 6개월부터 돌 전까지, 3일마다 만드는 180일 식단표</p>
 </div></header>
 <main class="ing-page"><div class="ing-head"><p class="ing-crumb"><a href="/baby">이유식 자료실</a> &gt; 재료별 이유식</p><h1 class="ing-title">양송이버섯 이유식</h1><p class="ing-sub">양송이버섯이 들어간 이유식 식단표 5개 · 중기 1개 · 후기 4개</p><p class="ing-alias">별칭: 양송이</p></div>
-<section class="ing-stage"><div class="stage-head"><div class="stage-head-txt"><h2>중기 이유식</h2><p class="sub">61~120일차 · 생후 240~299일 · 양송이버섯 1개</p></div></div><div class="ing-list">
-<article class="ing-block"><a class="ing-thumb" href="/baby#cal-mid-16"><img src="/baby-thumbs/baby-thumb-109.jpg" alt="" loading="lazy" onerror="this.remove()"></a><div class="ing-body"><div class="ing-days"><a href="/baby#cal-mid-16">109~111일차</a> <span class="ing-age">생후 288일~290일</span></div><p class="ing-amt">오전 · 양송이버섯 30g</p><p class="ing-how">불린 백미·오트밀과 물 460ml를 끓여 죽을 만들어요. 양송이버섯은 잘게 썰어요. 찜기 2개에 나눠 쪄서 죽과 섞어 끓여요.</p><p class="ing-serv">오전·오후 2끼 × 3일(총 6회분) · 1회당 약 150~160g</p><a class="ing-more" href="/baby#cal-mid-16">세부 식단 보기 →</a></div></article>
+<section class="ing-stage"><div class="stage-head"><div class="stage-head-txt"><h2>중기 이유식</h2><p class="sub">61~120일차 · 240~299일 · 양송이버섯 1개</p></div></div><div class="ing-list">
+<article class="ing-block"><a class="ing-thumb" href="/baby#cal-mid-16"><img src="/baby-thumbs/baby-thumb-109.jpg" alt="" loading="lazy" onerror="this.remove()"></a><div class="ing-body"><div class="ing-days"><a href="/baby#cal-mid-16">109~111일차</a> <span class="ing-age">288일~290일</span></div><p class="ing-amt">오전 · 양송이버섯 30g</p><p class="ing-how">불린 백미·오트밀과 물 460ml를 끓여 죽을 만들어요. 양송이버섯은 잘게 썰어요. 찜기 2개에 나눠 쪄서 죽과 섞어 끓여요.</p><p class="ing-serv">오전·오후 2끼 × 3일(총 6회분) · 1회당 약 150~160g</p><a class="ing-more" href="/baby#cal-mid-16">세부 식단 보기 →</a></div></article>
 </div></section>
-<section class="ing-stage"><div class="stage-head"><div class="stage-head-txt"><h2>후기 이유식</h2><p class="sub">121~180일차 · 생후 300~359일 · 양송이버섯 4개</p></div></div><div class="ing-list">
-<article class="ing-block"><a class="ing-thumb" href="/baby#cal-late-3"><img src="/baby-thumbs/baby-thumb-130.jpg" alt="" loading="lazy" onerror="this.remove()"></a><div class="ing-body"><div class="ing-days"><a href="/baby#cal-late-3">130~132일차</a> <span class="ing-age">생후 309일~311일</span></div><p class="ing-amt">아침 · 양송이버섯 0g</p><p class="ing-how">불린 백미·흑미와 물 420ml로 진밥을 지어요. 새우는 껍질과 내장을 빼고 데쳐요. 양송이버섯은 잘게 썰어요. 3칸 칸막이에 나눠 담아 쪄서 진밥과 섞어요.</p><p class="ing-serv">아침·점심·저녁 3끼 × 3일(총 9회분) · 1회당 약 160~170g</p><a class="ing-more" href="/baby#cal-late-3">세부 식단 보기 →</a></div></article>
-<article class="ing-block"><a class="ing-thumb" href="/baby#cal-late-6"><img src="/baby-thumbs/baby-thumb-139.jpg" alt="" loading="lazy" onerror="this.remove()"></a><div class="ing-body"><div class="ing-days"><a href="/baby#cal-late-6">139~141일차</a> <span class="ing-age">생후 318일~320일</span></div><p class="ing-amt">아침 · 양송이버섯 0g</p><p class="ing-how">불린 백미·오트밀과 물 420ml로 진밥을 지어요. 재료는 손질해 3칸 칸막이에 나눠 담아 쪄서 진밥과 섞어요.</p><p class="ing-serv">아침·점심·저녁 3끼 × 3일(총 9회분) · 1회당 약 170~180g</p><a class="ing-more" href="/baby#cal-late-6">세부 식단 보기 →</a></div></article>
-<article class="ing-block"><a class="ing-thumb" href="/baby#cal-late-8"><img src="/baby-thumbs/baby-thumb-145.jpg" alt="" loading="lazy" onerror="this.remove()"></a><div class="ing-body"><div class="ing-days"><a href="/baby#cal-late-8">145~147일차</a> <span class="ing-age">생후 324일~326일</span></div><p class="ing-amt">저녁 · 양송이버섯 0g</p><p class="ing-how">불린 백미·현미와 물 420ml로 진밥을 지어요. 연근은 껍질을 벗겨 얇게 썰어요. 3칸 칸막이에 나눠 담아 쪄서 진밥과 섞어요.</p><p class="ing-serv">아침·점심·저녁 3끼 × 3일(총 9회분) · 1회당 약 170~180g</p><a class="ing-more" href="/baby#cal-late-8">세부 식단 보기 →</a></div></article>
-<article class="ing-block"><a class="ing-thumb" href="/baby#cal-late-17"><img src="/baby-thumbs/baby-thumb-172.jpg" alt="" loading="lazy" onerror="this.remove()"></a><div class="ing-body"><div class="ing-days"><a href="/baby#cal-late-17">172~174일차</a> <span class="ing-age">생후 351일~353일</span></div><p class="ing-amt">아침 · 양송이버섯 0g</p><p class="ing-how">불린 백미·보리와 물 420ml로 진밥을 지어요. 블루베리는 깨끗이 씻어 으깨서 써요. 3칸 칸막이에 나눠 담아 쪄서 진밥과 섞어요.</p><p class="ing-serv">아침·점심·저녁 3끼 × 3일(총 9회분) · 1회당 약 170~180g</p><a class="ing-more" href="/baby#cal-late-17">세부 식단 보기 →</a></div></article>
+<section class="ing-stage"><div class="stage-head"><div class="stage-head-txt"><h2>후기 이유식</h2><p class="sub">121~180일차 · 300~359일 · 양송이버섯 4개</p></div></div><div class="ing-list">
+<article class="ing-block"><a class="ing-thumb" href="/baby#cal-late-3"><img src="/baby-thumbs/baby-thumb-130.jpg" alt="" loading="lazy" onerror="this.remove()"></a><div class="ing-body"><div class="ing-days"><a href="/baby#cal-late-3">130~132일차</a> <span class="ing-age">309일~311일</span></div><p class="ing-amt">아침 · 양송이버섯 40g</p><p class="ing-how">불린 백미·흑미와 물 420ml로 진밥을 지어요. 새우는 껍질과 내장을 빼고 데쳐요. 양송이버섯은 잘게 썰어요. 3칸 칸막이에 나눠 담아 쪄서 진밥과 섞어요.</p><p class="ing-serv">아침·점심·저녁 3끼 × 3일(총 9회분) · 1회당 약 160~170g</p><a class="ing-more" href="/baby#cal-late-3">세부 식단 보기 →</a></div></article>
+<article class="ing-block"><a class="ing-thumb" href="/baby#cal-late-6"><img src="/baby-thumbs/baby-thumb-139.jpg" alt="" loading="lazy" onerror="this.remove()"></a><div class="ing-body"><div class="ing-days"><a href="/baby#cal-late-6">139~141일차</a> <span class="ing-age">318일~320일</span></div><p class="ing-amt">아침 · 양송이버섯 40g</p><p class="ing-how">불린 백미·오트밀과 물 420ml로 진밥을 지어요. 전복은 깨끗이 씻어 내장을 빼고 데쳐 다져요. 3칸 칸막이에 나눠 담아 쪄서 진밥과 섞어요.</p><p class="ing-serv">아침·점심·저녁 3끼 × 3일(총 9회분) · 1회당 약 170~180g</p><a class="ing-more" href="/baby#cal-late-6">세부 식단 보기 →</a></div></article>
+<article class="ing-block"><a class="ing-thumb" href="/baby#cal-late-8"><img src="/baby-thumbs/baby-thumb-145.jpg" alt="" loading="lazy" onerror="this.remove()"></a><div class="ing-body"><div class="ing-days"><a href="/baby#cal-late-8">145~147일차</a> <span class="ing-age">324일~326일</span></div><p class="ing-amt">저녁 · 양송이버섯 40g</p><p class="ing-how">불린 백미·현미와 물 420ml로 진밥을 지어요. 연근은 껍질을 벗겨 얇게 썰어요. 3칸 칸막이에 나눠 담아 쪄서 진밥과 섞어요.</p><p class="ing-serv">아침·점심·저녁 3끼 × 3일(총 9회분) · 1회당 약 170~180g</p><a class="ing-more" href="/baby#cal-late-8">세부 식단 보기 →</a></div></article>
+<article class="ing-block"><a class="ing-thumb" href="/baby#cal-late-17"><img src="/baby-thumbs/baby-thumb-172.jpg" alt="" loading="lazy" onerror="this.remove()"></a><div class="ing-body"><div class="ing-days"><a href="/baby#cal-late-17">172~174일차</a> <span class="ing-age">351일~353일</span></div><p class="ing-amt">아침 · 양송이버섯 40g</p><p class="ing-how">불린 백미·보리와 물 420ml로 진밥을 지어요. 블루베리는 깨끗이 씻어 으깨서 써요. 3칸 칸막이에 나눠 담아 쪄서 진밥과 섞어요.</p><p class="ing-serv">아침·점심·저녁 3끼 × 3일(총 9회분) · 1회당 약 170~180g</p><a class="ing-more" href="/baby#cal-late-17">세부 식단 보기 →</a></div></article>
 </div></section>
 
 <p class="ing-back"><a href="/baby">← 이유식 자료실로 돌아가기</a></p></main>
