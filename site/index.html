@@ -94,6 +94,19 @@ h1{font:400 clamp(32px,5vw,50px)/1.05 "Gowun Dodum",serif;letter-spacing:-.02em;
 .chip:hover{background:rgba(255,255,255,.13)}
 .chip[aria-pressed="true"]{background:#fff;color:#9a3412;border-color:#fff;font-weight:700}
 .chip:focus-visible{outline:3px solid #ffedd5;outline-offset:2px}
+.types{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:10px 0 2px;padding-bottom:4px;-webkit-overflow-scrolling:touch}
+.types::-webkit-scrollbar{display:none}
+.type{
+  font:500 14px/1 "Noto Sans KR",sans-serif;min-height:40px;padding:0 14px;
+  border-radius:999px;border:1.5px solid rgba(255,255,255,.55);
+  background:transparent;color:#fff;cursor:pointer;white-space:nowrap;flex:none;
+  display:inline-flex;align-items:center;
+}
+.type:hover{background:rgba(255,255,255,.13)}
+.type[aria-pressed="true"]{background:#fff;color:#9a3412;border-color:#fff;font-weight:700}
+.type:focus-visible{outline:3px solid #ffedd5;outline-offset:2px}
+.rcard-part{display:inline-block;margin-top:5px;font-size:12px;font-weight:700;color:#9a3412;background:#ffedd5;border-radius:999px;padding:4px 10px;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+body.compact .rcard-part{font-size:11.5px}
 .more{
   background:transparent;border:0;color:#fff;text-decoration:underline;
   text-underline-offset:3px;font:500 15px "Noto Sans KR",sans-serif;
@@ -513,6 +526,7 @@ body.yt-mode .hero,body.yt-mode .hero-sub,body.yt-mode .sbox,body.yt-mode #chips
 <input id="q" type="search" placeholder="예: 감자 대파" autocomplete="off" enterkeyhint="search" aria-label="요리 이름이나 재료로 찾기">
 <button id="clr" type="button" aria-label="검색어 지우기" hidden>×</button>
 </div>
+<div class="types" id="types" role="group" aria-label="요리 종류"></div>
 <div id="chips"></div>
 <div class="actions">
 <button type="button" id="favBtn" aria-pressed="false">❤️ 찜 <span class="cnt" id="favCnt">0</span></button>

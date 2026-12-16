@@ -65,7 +65,7 @@ CH.forEach(function(pair){
 });
 var QUICK=['소고기','돼지고기','오리','닭'];
 var PAGE=60;
-var S={q:'',y:0,on:{},sel:0,more:false,limit:PAGE,pin:false,serv:6,favOnly:false,detailOpen:false,compact:store('suyenini-compact',false)};
+var S={q:'',y:0,on:{},sel:0,more:false,limit:PAGE,pin:false,serv:6,favOnly:false,detailOpen:false,compact:store('suyenini-compact',false),type:'전체'};
 function $(id){return document.getElementById(id);}
 function store(key,fallback){
   try{var v=localStorage.getItem(key);return v?JSON.parse(v):fallback;}catch(e){return fallback;}
@@ -84,6 +84,89 @@ function drawCounts(){
 }
 var mq=window.matchMedia('(min-width:900px)');
 function terms(){return S.q.split(/[\s,]+/).map(norm).filter(Boolean);}
+/* 동의어 통합 (2026-12-16 검색 개선): 같은 재료의 다른 이름은 하나로 찾는다. */
+var SYN_GROUPS=[
+['달걀','계란'],
+['어묵','오뎅'],
+['소고기','쇠고기'],
+['돼지고기','돈육'],
+['닭고기','닭'],
+['다짐육','다진고기','다진소고기','다진돼지고기','간고기'],
+['파스타','스파게티'],
+['올리브유','올리브오일'],
+['고춧가루','고추가루'],
+['후추','후춧가루'],
+['맛술','미림'],
+['생크림','휘핑크림'],
+['쪽파','실파'],
+['우동','우동면'],
+['새송이','새송이버섯'],
+['방울토마토','방토'],
+['아보카도','아보가도'],
+['스팸','햄'],
+['소시지','소세지'],
+['떡볶이떡','떡볶이용떡'],
+['모짜렐라','모짜렐라치즈','모차렐라'],
+['베이컨','베이컨칩']
+];
+function synOf(t){
+  for(var i=0;i<SYN_GROUPS.length;i++){
+    if(SYN_GROUPS[i].indexOf(t)!==-1)return SYN_GROUPS[i];
+  }
+  return [t];
+}
+function chipFor(t){
+  for(var i=0;i<chips.length;i++){
+    if(chips[i].label===t)return chips[i];
+  }
+  return null;
+}
+function chipForGroup(t){
+  var g=synOf(t);
+  for(var k=0;k<g.length;k++){
+    var c=chipFor(g[k]);
+    if(c)return c;
+  }
+  return null;
+}
+function termHit(i,t){
+  var g=synOf(t);
+  for(var k=0;k<g.length;k++){
+    if(hay[i].txt.indexOf(g[k])!==-1)return true;
+  }
+  var c=chipForGroup(t);
+  return c?chipHit(i,c.re):false;
+}
+function termNameHit(i,t){
+  var g=synOf(t);
+  for(var k=0;k<g.length;k++){
+    if(hay[i].name.indexOf(g[k])!==-1)return true;
+  }
+  var c=chipForGroup(t);
+  return c?c.re.test(R[i].name):false;
+}
+/* 요리 종류 필터 (2026-12-16 검색 개선): 요리 이름 기준 정규식. */
+var TYPES=[
+['전체',null],
+['국·찌개',/국$|국밥|탕$|찌개|전골|스프|짜글이|샤브|나베|청국장|육개장|수제비|옹심이/],
+['덮밥·카레',/덮밥|돈부리|카레|마파|[^우]동$/],
+['솥밥·밥',/솥밥|볶음밥|김밥|초밥|리조또|밥$|누룽지/],
+['면·파스타',/면|국수|파스타|우동|짬뽕|잡채|라면|냉면|쫄면|소면|칼국수|수제비|스파게티/],
+['고기·생선',/볶음|조림|찜|구이|불고기|보쌈|스테이크|갈비|삼겹|돈까스|탕수육|깐풍기|제육|항정|닭갈비/],
+['토스트·빵',/토스트|샌드|빵|팬케이크|파이|버거|바게트|또띠아|핫도그|크로와상|와플|도넛|베이글/],
+['전·반찬',/전$|부침|오믈렛|무침|샐러드|샥슈카|나물|장아찌|젓갈|깍두기|겉절이/],
+['간식·죽',/죽$|떡$|떡볶이|약밥|배숙|모찌|인절미|경단|약과|식혜|푸딩|젤리|빙수|호떡/]
+];
+function typeHit(i){
+  if(!S.type||S.type==='전체')return true;
+  for(var k=0;k<TYPES.length;k++){
+    if(TYPES[k][0]===S.type){
+      var re=TYPES[k][1];
+      return re?re.test(norm(R[i].name)):true;
+    }
+  }
+  return true;
+}
 function match(i){
   var r=R[i];
   if(S.favOnly&&!isFav(i))return false;
@@ -91,18 +174,21 @@ function match(i){
   for(var k=0;k<chips.length;k++){
     if(S.on[chips[k].label]&&!chipHit(i,chips[k].re))return false;
   }
-  return terms().every(function(t){return hay[i].txt.indexOf(t)!==-1;});
+  return typeHit(i);
 }
 function score(i){
   var t=terms();
-  return (t.length&&t.every(function(x){return hay[i].name.indexOf(x)!==-1;}))?0:1;
+  return (t.length&&t.every(function(x){return termNameHit(i,x);}))?0:1;
 }
 function hl(s){
   var out=esc(s);
-  var raw=S.q.split(/[\s,]+/).filter(Boolean);
-  raw.forEach(function(w){
-    var pat=esc(w).replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
-    out=out.replace(new RegExp(pat,'gi'),function(m){return '<mark>'+m+'</mark>';});
+  var seen={};
+  terms().forEach(function(t){
+    synOf(t).forEach(function(w){
+      if(seen[w])return;seen[w]=1;
+      var pat=esc(w).replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+      out=out.replace(new RegExp(pat,'gi'),function(m){return '<mark>'+m+'</mark>';});
+    });
   });
   if(out.indexOf('<mark>')===-1){
     for(var k=0;k<chips.length;k++){
@@ -138,6 +224,18 @@ function drawChips(){
   }
   h+='<button class="more" type="button" id="more">'+(S.more?'재료 버튼 접기':'재료 전체 보기 ('+chips.length+'개)')+'</button>';
   $('chips').innerHTML=h;
+}
+function drawTypes(){
+  var h=TYPES.map(function(t){
+    return '<button type="button" class="type" data-t="'+esc(t[0])+'" aria-pressed="'+(S.type===t[0])+'">'+esc(t[0])+'</button>';
+  }).join('');
+  $('types').innerHTML=h;
+}
+function syncTypeBtns(){
+  var btns=$('types').querySelectorAll('.type');
+  for(var i=0;i<btns.length;i++){
+    btns[i].setAttribute('aria-pressed',String(btns[i].getAttribute('data-t')===S.type));
+  }
 }
 function fmtDate(d,long){
   if(!d)return '';
@@ -1140,19 +1238,58 @@ function place(){
   $('sheet').classList.add('detail-sheet');
   openModal(card(S.sel));
 }
-function filteredIds(){
-  return R.map(function(_,i){return i;}).filter(match).sort(function(a,b){
-    return score(a)-score(b)
-      ||(R[a].sort<R[b].sort?1:R[a].sort>R[b].sort?-1:0)
-      ||R[a].m-R[b].m
-      ||(parseInt(R[a].page,10)||0)-(parseInt(R[b].page,10)||0);
-  });
+/* 재료 개수 순위 검색 (2026-12-16 검색 개선): 검색어가 2개 이상이면 절반 이상(올림)
+   들어간 레시피까지 보여주고, 들어간 재료가 많은 순 → 이름에 다 들어간 것 우선 → 최신순.
+   검색어+필터 기준으로 결과를 캐시해 매 입력마다 다시 계산하지 않는다. */
+var hitsCache={};
+function hitsKey(){
+  return [S.q,S.y,Object.keys(S.on).sort().join(','),S.favOnly,S.type].join('|');
 }
+function hits(){
+  var k=hitsKey();
+  if(hitsCache[k])return hitsCache[k];
+  var ts=terms();
+  var need=ts.length?Math.ceil(ts.length/2):0;
+  var full=[],part=[];
+  var counts={},missing={};
+  for(var i=0;i<R.length;i++){
+    if(!match(i))continue;
+    var m=0,miss=[];
+    for(var j=0;j<ts.length;j++){
+      if(termHit(i,ts[j]))m++;
+      else miss.push(ts[j]);
+    }
+    if(ts.length===0||m>=need){
+      counts[i]=m;missing[i]=miss;
+      if(m===ts.length)full.push(i);
+      else part.push(i);
+    }
+  }
+  function cmp(a,b){
+    var d=counts[b]-counts[a];
+    if(d)return d;
+    var na=ts.every(function(t){return termNameHit(a,t);});
+    var nb=ts.every(function(t){return termNameHit(b,t);});
+    if(na!==nb)return na?-1:1;
+    if(R[a].sort<R[b].sort)return 1;
+    if(R[a].sort>R[b].sort)return -1;
+    return (R[a].m-R[b].m)||((parseInt(R[a].page,10)||0)-(parseInt(R[b].page,10)||0));
+  }
+  full.sort(cmp);part.sort(cmp);
+  var res={ids:full.concat(part),full:full.length,part:part.length,counts:counts,missing:missing,terms:ts};
+  if(Object.keys(hitsCache).length>60)hitsCache={};
+  hitsCache[k]=res;
+  return res;
+}
+function filteredIds(){return hits().ids;}
 function keyIng(i){
   var g=R[i].groups&&R[i].groups[0];
   if(!g||!g.items)return '';
   return g.items.slice(0,3).map(function(t){
-    return String(t).replace(/^\s*\*\s*/,'').replace(/\s*[\d½¼].*$/,'').replace(/\s*(약간|조금|취향껏).*$/,'').trim();
+    var s=String(t).replace(/^\s*\*\s*/,'').replace(/\s*[\d½¼].*$/,'').replace(/\s*(약간|조금|취향껏).*$/,'').trim();
+    if(s.indexOf(')')!==-1&&s.indexOf('(')===-1)return '';
+    s=s.replace(/:\s*$/,'').replace(/\s*\/개\s*$/,'').trim();
+    return s;
   }).filter(Boolean).join(' · ');
 }
 window.cardImgErr=function(el){
@@ -1160,16 +1297,17 @@ window.cardImgErr=function(el){
   else{el.style.display='none';}
 };
 function draw(){
-  var ids=filteredIds();
+  var hh=hits();
+  var ids=hh.ids;
   var pos=ids.indexOf(S.sel);
   if(pos===-1){S.sel=ids.length?ids[0]:-1;pos=0;}
   else if(pos>=S.limit){
     if(S.pin){S.limit=pos+1;}
     else{S.sel=ids[0];pos=0;}
   }
-  $('count').textContent=ids.length?('레시피 '+ids.length+'개'):'맞는 레시피가 없어요';
+  $('count').textContent=ids.length?((hh.terms.length>=2&&hh.part>0)?('다 들어간 '+hh.full+'개 · 일부 들어간 '+hh.part+'개'):('레시피 '+ids.length+'개')):'맞는 레시피가 없어요';
   var anyOn=Object.keys(S.on).length>0;
-  $('reset').hidden=!(S.q||S.y||anyOn||S.favOnly);
+  $('reset').hidden=!(S.q||S.y||anyOn||S.favOnly||(S.type&&S.type!=='전체'));
   $('clr').hidden=!S.q;
   if(!ids.length){
     $('list').innerHTML='<li class="empty">'+(S.favOnly?'아직 찜한 레시피가 없어요. 레시피를 열고 찜을 눌러보세요.':'다른 이름이나 재료로 찾아보거나, 고른 재료 버튼을 하나 풀어 보세요.')+'</li>';
@@ -1182,10 +1320,12 @@ function draw(){
     var code=(r.link||'').match(/instagram\.com\/(?:reel|p)\/([\w-]+)/);
     var img=code?'<img class="rcard-img" src="/thumbs-lg/'+code[1]+'.jpg" data-code="'+code[1]+'" alt="" loading="lazy" onerror="cardImgErr(this)">':'<span class="rcard-img none"></span>';
     var fav=isFav(i);
+    var isPart=hh.terms.length>=2&&hh.counts[i]<hh.terms.length;
+    var badge=isPart?'<span class="rcard-part">재료 '+hh.terms.length+'개 중 '+hh.counts[i]+'개'+(hh.missing[i].length?' · '+esc(hh.missing[i].join('·'))+' 없이':'')+'</span>':'';
     return '<li class="card-item"><div class="rcard" role="button" tabindex="0" data-i="'+i+'" aria-current="'+(i===S.sel)+'" aria-label="'+esc(r.name)+' 레시피 보기">'
       +img
       +'<span class="rcard-main"><span class="rcard-text"><span class="rn">'+esc(r.name)+'</span>'
-      +'<span class="rcard-ing">'+esc(keyIng(i))+'</span>'
+      +'<span class="rcard-ing">'+esc(keyIng(i))+'</span>'+badge
       +'<span class="rcard-meta"><span class="rcard-serv">6인분</span><span class="rcard-date">'+fmtDate(r.date)+'</span></span></span>'
       +'<button type="button" class="rcard-fav" data-i="'+i+'" aria-pressed="'+fav+'" aria-label="'+(fav?'찜 취소':'찜하기')+'">'+(fav?'♥':'♡')+'</button></span>'
       +'</div></li>';
@@ -1228,8 +1368,8 @@ $('clr').addEventListener('click',function(){
   S.q='';$('q').value='';$('q').focus();refilter();
 });
 $('reset').addEventListener('click',function(){
-  S.q='';$('q').value='';S.y=0;S.on={};S.favOnly=false;drawCounts();
-  drawYears();drawChips();refilter();
+  S.q='';$('q').value='';S.y=0;S.on={};S.favOnly=false;S.type='전체';drawCounts();
+  drawYears();drawChips();syncTypeBtns();refilter();
 });
 $('years').addEventListener('click',function(e){
   if(!e.target.closest)return;
@@ -1249,6 +1389,13 @@ $('chips').addEventListener('click',function(e){
   var c=b.getAttribute('data-c');
   if(S.on[c])delete S.on[c];else S.on[c]=true;
   drawChips();refilter();
+});
+$('types').addEventListener('click',function(e){
+  var b=e.target.closest?e.target.closest('[data-t]'):null;
+  if(!b)return;
+  S.type=b.getAttribute('data-t');
+  syncTypeBtns();
+  refilter();
 });
 document.addEventListener('click',function(e){
   if(e.target.closest&&e.target.closest('#detailClose')){
@@ -1553,6 +1700,6 @@ window.showRecipes=function(){
 };
 if(window.location.hash==='#youtube'){window.showYT();}
 drawCounts();
-drawYears();drawChips();draw();
+drawYears();drawChips();drawTypes();draw();
 })();
 
