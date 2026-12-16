@@ -57,10 +57,28 @@ document.querySelectorAll('.tab').forEach(function(t){
 
 // 달력 칸 클릭 -> 세부정보 모달
 var calStage = null, calBlock = 0;
+var ING_SLUGS={"백미": "baekmi", "소고기": "sogogi", "닭고기": "dalgogi", "현미": "hyeonmi", "보리": "bori", "고구마": "goguma", "당근": "danggeun", "오트밀": "oteumil", "감자": "gamja", "브로콜리": "beurokolri", "사과": "sagwa", "애호박": "aehobak", "양파": "yangpa", "무": "mu", "양배추": "yangbaechu", "단호박": "danhobak", "두부": "dubu", "배추": "baechu", "비타민": "bitamin", "콩나물": "kongnamul", "토마토": "tomato", "흑미": "heukmi", "가지": "gaji", "콜리플라워": "kolripeulrawo", "바나나": "banana", "배": "bae", "파프리카": "papeurika", "대구": "daegu", "들깨": "deulkkae", "미역": "miyeok", "숙주": "sukju", "아욱": "auk", "양송이버섯": "yangsongibeoseot", "연어": "yeoneo", "청경채": "cheonggyeongchae", "시금치": "sigeumchi", "연두부": "yeondubu", "오이": "oi", "완두콩": "wandukong", "계란": "gyeran", "근대": "geundae", "우엉": "ueong", "치즈": "chijeu", "표고버섯": "pyogobeoseot", "게살": "gesal", "돼지고기": "dwaejigogi", "분유": "bunyu", "비트": "biteu", "새우": "saeu", "연근": "yeongeun", "잔멸치": "janmyeolchi", "가자미": "gajami", "계란노른자": "gyerannoreunja", "대파": "daepa", "땅콩": "ttangkong", "밀가루": "milgaru", "블루베리": "beulruberi", "오징어": "ojingeo", "적채": "jeokchae", "참나물": "chamnamul", "흰자": "huinja"};
+function ingSlugOf(name){
+  var n=String(name||"").replace(/\([^)]*\)/g,"").trim();
+  var parts=n.split("+");
+  var out=[];
+  for(var i=0;i<parts.length;i++){
+    var p=parts[i].trim().replace(/\s*퓨레\s*$/,"").replace(/미음$/,"").trim();
+    if(p==="쌀")p="백미";
+    if(p==="컬리플라워")p="콜리플라워";
+    if(p==="대구살")p="대구";
+    if(p==="양송이")p="양송이버섯";
+    out.push({text:parts[i].trim(),slug:ING_SLUGS[p]||""});
+  }
+  return out;
+}
 function calChip(blk, label, item){
   var isNew = (blk.new || []).indexOf(label + '|' + item) >= 0;
   var alg = (typeof mgrAllergy === 'function') ? mgrAllergy(item) : null;
-  return '<span class="chip'+(isNew ? ' new' : '')+'">'+escHtml(item)+
+  var inner = ingSlugOf(item).map(function(p){
+    return p.slug ? '<a href="/baby/ingredients/'+p.slug+'">'+escHtml(p.text)+'</a>' : escHtml(p.text);
+  }).join('+');
+  return '<span class="chip'+(isNew ? ' new' : '')+'">'+inner+
     (isNew ? '<b class="newbadge">NEW</b>' : '')+
     (alg ? '<b class="algbadge" title="'+escHtml(alg.note+' · '+alg.date)+'">!</b>' : '')+'</span>';
 }
@@ -558,4 +576,18 @@ document.getElementById('panel-manager').addEventListener('change',function(e){
   }
 });
 mgrRenderAll();
+
+// 재료 페이지 딥링크: /baby#cal-early-4 -> 해당 블록 모달 열기
+(function(){
+  var m=window.location.hash.match(/^#cal-(early|mid|late)-(\d+)$/);
+  if(!m) return;
+  var st=m[1], bi=+m[2];
+  if(!PLAN[st] || !PLAN[st][bi]) return;
+  document.querySelectorAll('.tab').forEach(function(x){x.classList.remove('on');});
+  document.querySelectorAll('.panel').forEach(function(x){x.classList.remove('on');});
+  var tab=document.querySelector('.tab[data-panel="'+st+'"]');
+  if(tab) tab.classList.add('on');
+  document.getElementById('panel-'+st).classList.add('on');
+  openCal(st, bi);
+})();
 

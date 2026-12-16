@@ -137,6 +137,16 @@ def build():
                 shutil.copy(os.path.join(baby_src, f), os.path.join(SITE, f))
                 names.append(f)
         print("built baby.html +", len(names), "files so far")
+    # baby ingredient pages: baby/ingredients/*.html -> site/baby/ingredients/
+    ing_src = os.path.join(baby_src, "ingredients")
+    if os.path.isdir(ing_src):
+        ing_dst = os.path.join(SITE, "baby", "ingredients")
+        os.makedirs(ing_dst, exist_ok=True)
+        for f in sorted(os.listdir(ing_src)):
+            if f.endswith(".html"):
+                shutil.copy(os.path.join(ing_src, f), os.path.join(ing_dst, f))
+                names.append(f"baby/ingredients/{f}")
+        print("built baby ingredients:", sum(1 for n in names if n.startswith("baby/ingredients/")))
     # book page: book.html -> /book, plus cover images
     book_src = f"{BASE}/book"
     if os.path.exists(f"{BASE}/book.html") and os.path.isdir(book_src):
