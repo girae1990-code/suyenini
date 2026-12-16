@@ -225,6 +225,13 @@ def build():
             shutil.copy(src, os.path.join(SITE, f))
             names.append(f)
     print("built sitemap.xml + robots.txt")
+    # 검색 소유권 확인 파일 (2026-12-16, Google/Naver): 루트에 두면 site/에 복사돼 라이브에서 열림
+    import glob as _glob
+    for src in _glob.glob(os.path.join(BASE, "google*.html")) + _glob.glob(os.path.join(BASE, "naver*.html")):
+        f = os.path.basename(src)
+        shutil.copy(src, os.path.join(SITE, f))
+        names.append(f)
+        print("built verification file:", f)
     # --- 레시피 고유 URL 정적 페이지 (2026-12-16, build_recipes.py) ---
     # recipes/<slug>-<인스타코드>.html -> /recipes/<slug>-<인스타코드>
     # build_recipes.py가 생성. 새 레시피는 build_recipes.py를 다시 돌리면
