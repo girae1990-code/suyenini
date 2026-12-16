@@ -51,6 +51,7 @@
 
 
 <div id="topToday"></div>
+<div id="after180" hidden></div>
 <section class="month-pick" id="monthPick" aria-label="아기 개월 선택"></section>
 
 <nav class="tabs"><div class="in stage-cards" role="tablist">
@@ -255,6 +256,13 @@
     </div>
     <p class="saved-msg" id="savedMsg"></p>
     <div class="blocks" id="planBlocks"></div>
+  </section>
+
+  <section class="mgr-sec" aria-label="기록 백업">
+    <h3>기록 백업</h3>
+    <p class="mgr-hint">폰을 바꾸거나 브라우저 기록을 지워도 이어서 볼 수 있게, 기록을 링크로 만들어 두세요. 링크에는 생년월일이 들어 있어요. 공유하면 다른 사람이 볼 수 있어요.</p>
+    <button class="mgr-copy" id="mgrBackupCopy" type="button">기록 링크 복사하기</button>
+    <span class="saved-msg" id="mgrBackupMsg"></span>
   </section>
 </div>
 

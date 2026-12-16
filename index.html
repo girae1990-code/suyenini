@@ -2262,6 +2262,14 @@ window.showRecipes=function(){
   window.scrollTo(0,0);
 };
 if(window.location.hash==='#youtube'){window.showYT();}
+/* URL 쿼리 (?q=, ?type=) 읽기 — 이유식 180일 이후 안내 등에서 연결 (2026-12-17) */
+try{
+  var _qp=new URLSearchParams(window.location.search);
+  var _qq=_qp.get('q');
+  if(_qq){ S.q=_qq; var _qi=$('q'); if(_qi)_qi.value=_qq; }
+  var _qt=_qp.get('type');
+  if(_qt){ for(var _ti=0;_ti<TYPES.length;_ti++){ if(TYPES[_ti][0]===_qt){ S.type=_qt; break; } } }
+}catch(e){}
 drawCounts();
 drawYears();drawChips();drawTypes();draw();
 })();

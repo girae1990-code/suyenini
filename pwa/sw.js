@@ -1,6 +1,6 @@
 /* 수연이네 PWA service worker — network-first so new deploys show immediately,
    cache fallback keeps the finder usable offline. */
-const CACHE = "suyenini-v3";
+const CACHE = "suyenini-v4";
 const CORE = [
   "/", "/en", "/jp", "/baby", "/book",
   "/manifest.json", "/pwa.js",

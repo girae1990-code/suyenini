@@ -134,15 +134,22 @@ function babyCoupangBtn(item){
   if(!u)return '';
   return ' <a class="cp-link" href="'+u+'" target="_blank" rel="noopener sponsored" data-cp="'+escHtml(item)+'">쿠팡 ↗</a>';
 }
+/* ---- 알레르기 표시 대상 (식약처 표시 대상, NEW 칸에만) ---- */
+var BABY_ALG=['계란노른자','흰자','계란','분유','치즈','밀가루','땅콩','두부','연두부','새우','게살','고등어','토마토','돼지고기','닭고기','소고기','오징어','전복'];
+var BABY_ALG_SET={};
+BABY_ALG.forEach(function(x){ BABY_ALG_SET[x]=1; });
 function calChip(blk, label, item){
   var isNew = (blk.new || []).indexOf(label + '|' + item) >= 0;
   var alg = (typeof mgrAllergy === 'function') ? mgrAllergy(item) : null;
+  var algName = String(item||'').replace(/\([^)]*\)/g,'').trim();
+  var algWarn = (isNew && BABY_ALG_SET[algName]) ? '<button type="button" class="alg-warn" data-alg-goto="'+escHtml(algName)+'">주의</button>' : '';
   var inner = ingSlugOf(item).map(function(p){
     return p.slug ? '<a href="/baby/ingredients/'+p.slug+'">'+escHtml(p.text)+'</a>' : escHtml(p.text);
   }).join('+');
   return '<span class="chip'+(isNew ? ' new' : '')+'">'+inner+
     (isNew ? '<b class="newbadge">NEW</b>' : '')+
     (alg ? '<b class="algbadge" title="'+escHtml(alg.note+' · '+alg.date)+'">!</b>' : '')+
+    algWarn+
     babyCoupangBtn(item)+'</span>';
 }
 function calDetailHtml(blk, reel, muk){
@@ -177,7 +184,7 @@ function calDetailHtml(blk, reel, muk){
   }
   return '<article class="block">'+thumbHtml+'<header><strong>'+blk.from+'~'+blk.to+'일차</strong>'+
     '<span>'+escHtml(blk.ageFrom)+'~'+escHtml(blk.ageTo)+'</span></header>'+rows+ingHtml+howHtml+servHtml+
-    (blk.note ? '<p class="note"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="#c2410c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.8.7 1 1.5 1 2.5h6c0-1 .2-1.8 1-2.5A6 6 0 0 0 12 3z"/></svg> '+escHtml(blk.note)+'</p>' : '')+(function(){var out=[];(muk||[]).slice().sort(function(a,b){return (HUIMINI_DAY[a]||999)-(HUIMINI_DAY[b]||999);}).forEach(function(m){var day=HUIMINI_DAY[m]?' ('+HUIMINI_DAY[m]+'일차)':'';out.push('<a class="mukbang-btn" href="https://www.instagram.com/reel/'+m+'/" target="_blank" rel="noopener" data-reel="'+m+'"><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg> 휴이냠냠'+day+'</a>');});if(reel)out.push('<a class="huimini-reel-btn" href="https://www.instagram.com/reel/'+reel+'/" target="_blank" rel="noopener" data-reel="'+reel+'"><svg viewBox="0 0 24 24" width="15" height="15" fill="#fff" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg> 만드는법 릴스보기</a>');return out.join('');})()+(rows.indexOf('data-cp=')!==-1?'<p class="cp-note">이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>':'')+'</article>';
+    (blk.note ? '<p class="note"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="#c2410c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.8.7 1 1.5 1 2.5h6c0-1 .2-1.8 1-2.5A6 6 0 0 0 12 3z"/></svg> '+escHtml(blk.note)+'</p>' : '')+(function(){var out=[];(muk||[]).slice().sort(function(a,b){return (HUIMINI_DAY[a]||999)-(HUIMINI_DAY[b]||999);}).forEach(function(m){var day=HUIMINI_DAY[m]?' ('+HUIMINI_DAY[m]+'일차)':'';out.push('<a class="mukbang-btn" href="https://www.instagram.com/reel/'+m+'/" target="_blank" rel="noopener" data-reel="'+m+'"><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg> 휴이냠냠'+day+'</a>');});if(reel)out.push('<a class="huimini-reel-btn" href="https://www.instagram.com/reel/'+reel+'/" target="_blank" rel="noopener" data-reel="'+reel+'"><svg viewBox="0 0 24 24" width="15" height="15" fill="#fff" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg> 만드는법 릴스보기</a>');return out.join('');})()+(rows.indexOf('data-alg-goto')!==-1?'<p class="alg-note">‘주의’ 표시가 있는 재료는 알레르기 표시 대상 재료예요. 처음 줄 때 반응을 살펴보고, 걱정되면 소아청소년과에 물어보세요. (주의 표시를 누르면 매니저 반응 기록으로 이동해요.)</p>':'')+(rows.indexOf('data-cp=')!==-1?'<p class="cp-note">이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>':'')+'</article>';
 }
 function openCal(stage, block){
   var blk = PLAN[stage][block];
@@ -207,6 +214,10 @@ document.querySelectorAll('.cal-cell').forEach(function(cell){
   });
 });
 document.getElementById('calModalClose').addEventListener('click',closeCal);
+document.getElementById('calModalBody').addEventListener('click',function(e){
+  var g=e.target.closest('[data-alg-goto]');
+  if(g){ closeCal(); openManagerAllergy(g.dataset.algGoto); }
+});
 document.getElementById('calModal').addEventListener('click',function(e){
   if(e.target === this) closeCal();
 });
@@ -428,6 +439,21 @@ function mgrAllergy(item){
     return mgrState.allergy[item] || null;
   }catch(e){ return null; }
 }
+function openManagerAllergy(item){
+  switchPanel('manager');
+  setTimeout(function(){
+    var tried=document.getElementById('mgrTried');
+    if(!tried)return;
+    var btns=tried.querySelectorAll('[data-mgr-alg]');
+    for(var i=0;i<btns.length;i++){
+      if(btns[i].dataset.mgrAlg===item){
+        btns[i].scrollIntoView({behavior:'smooth',block:'center'});
+        btns[i].click();
+        return;
+      }
+    }
+  },120);
+}
 function mgrBlockItems(blk){
   var out = [];
   blk.rows.forEach(function(row){
@@ -466,7 +492,8 @@ function mgrRenderToday(){
   }
   if(nums.day > 180){
     el.innerHTML = '<p class="big">180일 식단을 모두 마쳤어요</p>'+
-      '<p class="sub2">오늘은 이유식 '+nums.day+'일차'+(nums.age!==null?' · '+nums.age+'일':'')+' · 완주를 축하해요!</p>';
+      '<p class="sub2">오늘은 이유식 '+nums.day+'일차'+(nums.age!==null?' · '+nums.age+'일':'')+' · 완주를 축하해요!</p>'+
+      '<p class="sub2">이제 가족 밥상으로 — <a href="/?q=솥밥">솥밥 보기</a> · <a href="/?type=국·찌개">국·찌개 보기</a> · <a href="https://cafe.naver.com/f-e/cafes/31753628/articles/2019" target="_blank" rel="noopener">카페 글: 유아식은 어떻게 해야할까?</a></p>';
     return;
   }
   var b = mgrBlockForDay(nums.day);
@@ -497,6 +524,7 @@ function renderMonthPick(){
   if(mgrState.baby.birth && nums.age!==null){
     wrap.hidden=true;
     switchPanel(ageStage(nums.age));
+    if(nums.age>=360)showAfter180();
     return;
   }
   wrap.hidden=false;
@@ -506,6 +534,7 @@ function renderMonthPick(){
     var st=monthStage(saved);
     wrap.innerHTML='<div class="month-saved">'+escHtml(monthLabel(saved))+' · '+STAGE_NAMES[st]+' <button type="button" id="monthChange">바꾸기</button></div>';
     switchPanel(st);
+    if(saved==='after')showAfter180();
     document.getElementById('monthChange').addEventListener('click',function(){
       try{ localStorage.removeItem(MONTH_KEY); }catch(e){}
       renderMonthPick();
@@ -554,6 +583,7 @@ function mgrRenderTopToday(){
   if(nums.day>180){
     el.innerHTML='<div class="top-today"><p class="big">180일 식단을 모두 마쳤어요</p>'+
       '<p class="sub2">오늘은 이유식 '+nums.day+'일차'+(nums.age!==null?' · '+nums.age+'일':'')+' · 완주를 축하해요!</p></div>';
+    showAfter180();
     return;
   }
   var b=mgrBlockForDay(nums.day);
@@ -577,6 +607,17 @@ function mgrRenderTopToday(){
   });
   var mb=el.querySelector('[data-muk]');
   if(mb)mb.addEventListener('click',function(){ track('huimini_mukbang_click',{reel:mb.dataset.muk}); });
+}
+/* ---- 이유식 탭 개선 2차 (2026-12-17): 180일 이후 가족 밥상 ---- */
+function showAfter180(){
+  var el=document.getElementById('after180');
+  if(!el)return;
+  el.hidden=false;
+  el.innerHTML='<div class="top-today"><p class="big">이제 가족 밥상으로</p>'+
+    '<p class="sub2">수연이네가 아이들이랑 같이 먹는 레시피예요.</p>'+
+    '<div class="top-today-btns"><a class="cta" href="/?q=솥밥">솥밥 보기</a>'+
+    '<a class="cta ghost" href="/?type=국·찌개">국·찌개 보기</a></div>'+
+    '<p class="after180-cafe"><a href="https://cafe.naver.com/f-e/cafes/31753628/articles/2019" target="_blank" rel="noopener">카페 글: 유아식은 어떻게 해야할까?</a></p></div>';
 }
 function mgrRenderProgress(){
   var el = document.getElementById('mgrProgress');
@@ -665,6 +706,25 @@ document.getElementById('mgrSaveBaby').addEventListener('click',function(){
   document.getElementById('mgrBabyMsg').textContent = '저장됐어요 ✓';
   setTimeout(function(){ var m=document.getElementById('mgrBabyMsg'); if(m) m.textContent=''; }, 2000);
   track('manager_save',{what:'baby'});
+});
+/* ---- 기록 백업 (2026-12-17): 링크로 기록 옮기기, 서버·로그인 없음 ---- */
+function mgrBackupUrl(){
+  var data={v:1, mgr:mgrState, plan:myPlan};
+  var json=JSON.stringify(data);
+  var b64=btoa(unescape(encodeURIComponent(json))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+  return location.origin+'/baby#restore='+b64;
+}
+document.getElementById('mgrBackupCopy').addEventListener('click',function(){
+  var url=mgrBackupUrl();
+  var msg=document.getElementById('mgrBackupMsg');
+  var done=function(){ if(msg){ msg.textContent='복사됐어요 ✓'; setTimeout(function(){ msg.textContent=''; },2000); } };
+  var fallback=function(){
+    var ta=document.createElement('textarea'); ta.value=url; document.body.appendChild(ta);
+    ta.select(); try{ document.execCommand('copy'); }catch(e){} ta.remove(); done();
+  };
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(url).then(function(){ done(); track('manager_save',{what:'backup_link'}); }).catch(function(){ fallback(); track('manager_save',{what:'backup_link'}); });
+  }else{ fallback(); track('manager_save',{what:'backup_link'}); }
 });
 document.getElementById('panel-manager').addEventListener('click',function(e){
   var open = e.target.closest('[data-mgr-open]');
@@ -776,5 +836,32 @@ document.addEventListener('click',function(e){
   if(tab) tab.classList.add('on');
   document.getElementById('panel-'+st).classList.add('on');
   openCal(st, bi);
+})();
+
+/* 기록 백업 링크로 들어온 경우: /baby#restore=... */
+(function(){
+  var m=window.location.hash.match(/^#restore=([A-Za-z0-9\-_]+)$/);
+  if(!m)return;
+  var data=null;
+  try{
+    var json=decodeURIComponent(escape(atob(m[1].replace(/-/g,'+').replace(/_/g,'/'))));
+    data=JSON.parse(json);
+  }catch(e){ return; }
+  if(!data||!data.mgr)return;
+  if(!confirm('이 기록을 불러올까요? 이 폰에 저장된 이유식 기록이 새 기록으로 바뀝니다.')){
+    history.replaceState(null,'',location.pathname);
+    return;
+  }
+  mgrState={baby:(data.mgr.baby||{birth:'',start:''}), tried:(data.mgr.tried||{}), allergy:(data.mgr.allergy||{}), done:(data.mgr.done||{})};
+  mgrSave();
+  if(data.plan&&data.plan.early&&data.plan.mid&&data.plan.late){
+    myPlan=data.plan;
+    savePlan();
+    renderPlan();
+  }
+  mgrRenderAll();
+  renderMonthPick();
+  history.replaceState(null,'',location.pathname);
+  alert('기록을 불러왔어요 ✓');
 })();
 
