@@ -44,12 +44,17 @@ document.querySelectorAll('[data-track]').forEach(function(a){
 })();
 
 // 탭
+function switchPanel(st){
+  document.querySelectorAll('.tab').forEach(function(x){x.classList.remove('on');});
+  document.querySelectorAll('.panel').forEach(function(x){x.classList.remove('on');});
+  var tab=document.querySelector('.tab[data-panel="'+st+'"]');
+  if(tab)tab.classList.add('on');
+  var p=document.getElementById('panel-'+st);
+  if(p)p.classList.add('on');
+}
 document.querySelectorAll('.tab').forEach(function(t){
   t.addEventListener('click',function(){
-    document.querySelectorAll('.tab').forEach(function(x){x.classList.remove('on');});
-    document.querySelectorAll('.panel').forEach(function(x){x.classList.remove('on');});
-    t.classList.add('on');
-    document.getElementById('panel-'+t.dataset.panel).classList.add('on');
+    switchPanel(t.dataset.panel);
     track('baby_tab',{name:t.dataset.panel});
     window.scrollTo({top:0,behavior:'smooth'});
   });
@@ -81,6 +86,54 @@ function ingSlugOf(name){
   }
   return out;
 }
+/* ---- 이유식 쿠팡 링크 (2026-12-17): 규칙은 레시피 검색기와 동일 ---- */
+var BABY_CP_PID='AF8202531';
+var BABY_CP_OFFICIAL={
+  '감자':'https://link.coupang.com/a/jsOELj6yaa','당근':'https://link.coupang.com/a/jsOGimPxL2',
+  '대파':'https://link.coupang.com/a/jsODilKTAW','무':'https://link.coupang.com/a/jsOWRISQyO',
+  '배추':'https://link.coupang.com/a/jsOY8d8atw','애호박':'https://link.coupang.com/a/jsOFxVqAjA',
+  '양파':'https://link.coupang.com/a/jsOD1zTTZQ','오이':'https://link.coupang.com/a/jsOYgL65hQ',
+  '콩나물':'https://link.coupang.com/a/jsO3tpajZY','토마토':'https://link.coupang.com/a/jsOWdoZz0C',
+  '가지':'https://link.coupang.com/a/jsO15U7sNE'
+};
+var BABY_CP_SEARCH={'소고기':'이유식 소고기 안심 다짐육','백미':'이유식 쌀가루','쌀':'이유식 쌀가루'};
+/* 레시피 검색기 COUPANG_EXCLUDED와 동일 (조미료·물 등 제외) */
+var BABY_CP_EXCLUDED=['간장','소금','물','참기름','들기름','올리브유','올리브오일','식용유','오일','기름','땅콩버터','참치액','매실액','액젓','새우젓','농축액','쯔유','육수','스톡','다시다','미원','된장','고추장','쌈장','춘장','두반장','장아찌','소스','케첩','마요네즈','머스터드','겨자','와사비','고추냉이','타바스코','스리라차','드레싱','잼','설탕','마스코바도','꿀','올리고당','물엿','조청','시럽','알룰로스','스테비아','식초','발사믹','레몬즙','생강즙','맛술','미림','청주','소주','맥주','와인','가루','분말','전분','후추','계피','시나몬','월계수','팔각','정향','큐민','카레','통깨','참깨','검은깨','들깨','깨소금','시즈닝','조미료','양념장'];
+function babyCpNorm(item){
+  var n=String(item||'').replace(/\([^)]*\)/g,'').trim();
+  n=n.replace(/\s*퓨레\s*$/,'').trim();
+  if(n==='쌀미음'||n==='쌀')n='백미';
+  if(n==='계란노른자'||n==='흰자')n='계란';
+  return n;
+}
+function babyCpExcluded(n){
+  n=String(n||'').replace(/\s+/g,'');
+  if(!n)return true;
+  if(n==='물')return true;
+  if(/(^|[\s,·])깨($|[\s,·])/.test(n))return true;
+  for(var i=0;i<BABY_CP_EXCLUDED.length;i++){
+    var w=BABY_CP_EXCLUDED[i];
+    if(w==='물')continue;
+    if(n.indexOf(w)!==-1)return true;
+  }
+  return false;
+}
+function babyCoupangUrl(item){
+  var n=babyCpNorm(item);
+  if(!n||babyCpExcluded(n))return null;
+  if(BABY_CP_OFFICIAL[n])return BABY_CP_OFFICIAL[n];
+  var q=BABY_CP_SEARCH[n]||('이유식 '+n);
+  return 'https://www.coupang.com/np/search?q='+encodeURIComponent(q)
+    +'&channel=user&component=&eventCategory=SRP&trcid=&traid=&sorter=saleCountDesc'
+    +'&minPrice=&maxPrice=&priceRange=&filterType=&listSize=36&filter=&isPriceRange=false'
+    +'&brand=&offerCondition=&rating=0&isChannel=false'
+    +'&lptag='+BABY_CP_PID+'&subchannel='+BABY_CP_PID;
+}
+function babyCoupangBtn(item){
+  var u=babyCoupangUrl(item);
+  if(!u)return '';
+  return ' <a class="cp-link" href="'+u+'" target="_blank" rel="noopener sponsored" data-cp="'+escHtml(item)+'">쿠팡 ↗</a>';
+}
 function calChip(blk, label, item){
   var isNew = (blk.new || []).indexOf(label + '|' + item) >= 0;
   var alg = (typeof mgrAllergy === 'function') ? mgrAllergy(item) : null;
@@ -89,7 +142,8 @@ function calChip(blk, label, item){
   }).join('+');
   return '<span class="chip'+(isNew ? ' new' : '')+'">'+inner+
     (isNew ? '<b class="newbadge">NEW</b>' : '')+
-    (alg ? '<b class="algbadge" title="'+escHtml(alg.note+' · '+alg.date)+'">!</b>' : '')+'</span>';
+    (alg ? '<b class="algbadge" title="'+escHtml(alg.note+' · '+alg.date)+'">!</b>' : '')+
+    babyCoupangBtn(item)+'</span>';
 }
 function calDetailHtml(blk, reel, muk){
   var rows = blk.rows.map(function(row){
@@ -123,7 +177,7 @@ function calDetailHtml(blk, reel, muk){
   }
   return '<article class="block">'+thumbHtml+'<header><strong>'+blk.from+'~'+blk.to+'일차</strong>'+
     '<span>'+escHtml(blk.ageFrom)+'~'+escHtml(blk.ageTo)+'</span></header>'+rows+ingHtml+howHtml+servHtml+
-    (blk.note ? '<p class="note"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="#c2410c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.8.7 1 1.5 1 2.5h6c0-1 .2-1.8 1-2.5A6 6 0 0 0 12 3z"/></svg> '+escHtml(blk.note)+'</p>' : '')+(function(){var out=[];(muk||[]).slice().sort(function(a,b){return (HUIMINI_DAY[a]||999)-(HUIMINI_DAY[b]||999);}).forEach(function(m){var day=HUIMINI_DAY[m]?' ('+HUIMINI_DAY[m]+'일차)':'';out.push('<a class="mukbang-btn" href="https://www.instagram.com/reel/'+m+'/" target="_blank" rel="noopener" data-reel="'+m+'"><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg> 휴이냠냠'+day+'</a>');});if(reel)out.push('<a class="huimini-reel-btn" href="https://www.instagram.com/reel/'+reel+'/" target="_blank" rel="noopener" data-reel="'+reel+'"><svg viewBox="0 0 24 24" width="15" height="15" fill="#fff" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg> 만드는법 릴스보기</a>');return out.join('');})()+'</article>';
+    (blk.note ? '<p class="note"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="#c2410c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.8.7 1 1.5 1 2.5h6c0-1 .2-1.8 1-2.5A6 6 0 0 0 12 3z"/></svg> '+escHtml(blk.note)+'</p>' : '')+(function(){var out=[];(muk||[]).slice().sort(function(a,b){return (HUIMINI_DAY[a]||999)-(HUIMINI_DAY[b]||999);}).forEach(function(m){var day=HUIMINI_DAY[m]?' ('+HUIMINI_DAY[m]+'일차)':'';out.push('<a class="mukbang-btn" href="https://www.instagram.com/reel/'+m+'/" target="_blank" rel="noopener" data-reel="'+m+'"><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg> 휴이냠냠'+day+'</a>');});if(reel)out.push('<a class="huimini-reel-btn" href="https://www.instagram.com/reel/'+reel+'/" target="_blank" rel="noopener" data-reel="'+reel+'"><svg viewBox="0 0 24 24" width="15" height="15" fill="#fff" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg> 만드는법 릴스보기</a>');return out.join('');})()+(rows.indexOf('data-cp=')!==-1?'<p class="cp-note">이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>':'')+'</article>';
 }
 function openCal(stage, block){
   var blk = PLAN[stage][block];
@@ -426,6 +480,104 @@ function mgrRenderToday(){
     '<div class="rows">'+rows+'</div>'+
     '<button type="button" class="cta" data-mgr-open="'+b.stage+':'+b.index+'">세부 식단 보기</button>';
 }
+/* ---- 이유식 탭 개선 1차 (2026-12-17): 개월 선택 + 오늘의 이유식 카드 ---- */
+var MONTH_KEY='suyenini-baby-month';
+var MONTH_STAGE={6:'early',7:'early',8:'mid',9:'mid',10:'late',11:'late'};
+function monthStage(m){ return m==='after' ? 'late' : (MONTH_STAGE[+m]||'early'); }
+function monthLabel(m){ return m==='after' ? '돌 이후' : (+m)+'개월'; }
+function ageStage(age){
+  if(age===null||age<240)return 'early';
+  if(age<300)return 'mid';
+  return 'late';
+}
+function renderMonthPick(){
+  var wrap=document.getElementById('monthPick');
+  if(!wrap)return;
+  var nums=mgrNums();
+  if(mgrState.baby.birth && nums.age!==null){
+    wrap.hidden=true;
+    switchPanel(ageStage(nums.age));
+    return;
+  }
+  wrap.hidden=false;
+  var saved=null;
+  try{ saved=localStorage.getItem(MONTH_KEY); }catch(e){}
+  if(saved){
+    var st=monthStage(saved);
+    wrap.innerHTML='<div class="month-saved">'+escHtml(monthLabel(saved))+' · '+STAGE_NAMES[st]+' <button type="button" id="monthChange">바꾸기</button></div>';
+    switchPanel(st);
+    document.getElementById('monthChange').addEventListener('click',function(){
+      try{ localStorage.removeItem(MONTH_KEY); }catch(e){}
+      renderMonthPick();
+    });
+    return;
+  }
+  var months=[6,7,8,9,10,11,'after'];
+  wrap.innerHTML='<p class="month-q">우리 아기 지금 몇 개월이에요?</p><div class="month-btns">'+
+    months.map(function(m){ return '<button type="button" class="month-btn" data-m="'+m+'">'+monthLabel(m)+'</button>'; }).join('')+'</div>';
+  wrap.querySelectorAll('.month-btn').forEach(function(b){
+    b.addEventListener('click',function(){
+      var m=b.dataset.m;
+      try{ localStorage.setItem(MONTH_KEY, m); }catch(e){}
+      track('baby_month_pick',{month: m==='after'?'after':+m});
+      renderMonthPick();
+      var inp=document.getElementById('topStartInput');
+      if(inp){
+        inp.classList.add('hl');
+        setTimeout(function(){ inp.classList.remove('hl'); }, 3000);
+      }
+    });
+  });
+}
+function mgrRenderTopToday(){
+  var el=document.getElementById('topToday');
+  if(!el)return;
+  var nums=mgrNums();
+  if(nums.day===null){
+    el.innerHTML='<div class="top-today"><p class="big">이유식 시작일을 넣으면 오늘 뭘 먹을지 알려드려요</p>'+
+      '<div class="top-start-row"><input type="date" id="topStartInput" aria-label="이유식 시작일"><button type="button" class="cta" id="topStartSave">저장</button></div>'+
+      '<p class="sub2">시작일만 넣으면 돼요. 생년월일은 매니저에서 나중에 넣어도 돼요.</p></div>';
+    document.getElementById('topStartSave').addEventListener('click',function(){
+      var v=document.getElementById('topStartInput').value;
+      if(!v){ document.getElementById('topStartInput').focus(); return; }
+      mgrState.baby.start=v;
+      mgrSave(); mgrRenderAll();
+      track('manager_save',{what:'start_top'});
+    });
+    return;
+  }
+  if(nums.day<1){
+    el.innerHTML='<div class="top-today"><p class="big">이유식 시작까지 D-'+(1-nums.day)+'일</p>'+
+      '<p class="sub2">시작일 '+escHtml(mgrState.baby.start)+(nums.age!==null?' · '+nums.age+'일':'')+'</p></div>';
+    return;
+  }
+  if(nums.day>180){
+    el.innerHTML='<div class="top-today"><p class="big">180일 식단을 모두 마쳤어요</p>'+
+      '<p class="sub2">오늘은 이유식 '+nums.day+'일차'+(nums.age!==null?' · '+nums.age+'일':'')+' · 완주를 축하해요!</p></div>';
+    return;
+  }
+  var b=mgrBlockForDay(nums.day);
+  if(!b){ el.innerHTML=''; return; }
+  var base=b.blk.rows[0];
+  var baseItems=base ? (base.items ? base.items.slice() : base.perDay.reduce(function(a,p){ return a.concat(p.items); },[])) : [];
+  baseItems=baseItems.filter(function(v,i){ return baseItems.indexOf(v)===i; });
+  var muk=((HUIMINI_MUKBANG[b.stage]||[])[b.index]||[]);
+  var mukToday=null;
+  for(var i=0;i<muk.length;i++){ if(HUIMINI_DAY[muk[i]]===nums.day){ mukToday=muk[i]; break; } }
+  if(!mukToday&&muk.length)mukToday=muk[0];
+  var mukBtn=mukToday?'<a class="mukbang-btn" href="https://www.instagram.com/reel/'+mukToday+'/" target="_blank" rel="noopener" data-muk="'+mukToday+'">휴이 먹는 릴스</a>':'';
+  el.innerHTML='<div class="top-today"><p class="big">오늘은 이유식 '+nums.day+'일차'+(baseItems.length?' · '+escHtml(baseItems.join('+')):'')+'</p>'+
+    '<p class="sub2">'+STAGE_NAMES[b.stage]+' · '+b.blk.from+'~'+b.blk.to+'일차 · '+escHtml(b.blk.ageFrom)+'~'+escHtml(b.blk.ageTo)+'</p>'+
+    '<div class="top-today-btns"><button type="button" class="cta" data-top-open="'+b.stage+':'+b.index+'">세부 식단 보기</button>'+mukBtn+'</div></div>';
+  var ob=el.querySelector('[data-top-open]');
+  if(ob)ob.addEventListener('click',function(){
+    var p=ob.dataset.topOpen.split(':');
+    track('baby_today_open',{stage:p[0], block:p[1]});
+    openCal(p[0], +p[1]);
+  });
+  var mb=el.querySelector('[data-muk]');
+  if(mb)mb.addEventListener('click',function(){ track('huimini_mukbang_click',{reel:mb.dataset.muk}); });
+}
 function mgrRenderProgress(){
   var el = document.getElementById('mgrProgress');
   if(!el) return;
@@ -485,11 +637,11 @@ function mgrRenderShop(){
   if(hint) hint.textContent = '오늘('+nums.day+'일차)부터 '+w.endDay+'일차까지 · 재료 '+w.items.length+'가지';
   el.innerHTML = w.items.map(function(it){
     var alg = mgrAllergy(it);
-    return '<label><input type="checkbox" data-mgr-shop="'+escHtml(it)+'"><span class="nm">'+escHtml(it)+'</span>'+(alg?'<b class="algbadge" title="'+escHtml(alg.note+' · '+alg.date)+'">!</b>':'')+'</label>';
+    return '<label><input type="checkbox" data-mgr-shop="'+escHtml(it)+'"><span class="nm">'+escHtml(it)+'</span>'+(alg?'<b class="algbadge" title="'+escHtml(alg.note+' · '+alg.date)+'">!</b>':'')+babyCoupangBtn(it)+'</label>';
   }).join('');
 }
 function mgrRenderAll(){
-  mgrRenderToday(); mgrRenderProgress(); mgrRenderDone(); mgrRenderTried(); mgrRenderShop();
+  mgrRenderToday(); mgrRenderTopToday(); mgrRenderProgress(); mgrRenderDone(); mgrRenderTried(); mgrRenderShop();
   var b = document.getElementById('mgrBirth'), s = document.getElementById('mgrStart');
   if(b) b.value = mgrState.baby.birth || '';
   if(s) s.value = mgrState.baby.start || '';
@@ -601,6 +753,16 @@ document.getElementById('panel-manager').addEventListener('change',function(e){
   }
 });
 mgrRenderAll();
+renderMonthPick();
+
+/* 가이드 카드 펼침 + 쿠팡 클릭 측정 */
+document.querySelectorAll('.guide-card').forEach(function(c){
+  c.addEventListener('toggle',function(){ if(c.open) track('baby_guide_click',{name:c.dataset.guide}); });
+});
+document.addEventListener('click',function(e){
+  var cp=e.target.closest('a[data-cp]');
+  if(cp){ track('coupang_click',{page:'baby',item:cp.dataset.cp}); }
+});
 
 // 재료 페이지 딥링크: /baby#cal-early-4 -> 해당 블록 모달 열기
 (function(){
