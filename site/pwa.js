@@ -44,7 +44,9 @@
     try { if (window.umami) umami.track(name, { lang: lang }); } catch (e) {}
   }
   function detailOpen() {
-    return !!document.getElementById("detail");
+    if (document.getElementById("detail")) return true;
+    var cm = document.getElementById("calModal");
+    return !!(cm && cm.classList.contains("on"));
   }
   function syncBanner() {
     var el = document.getElementById("pwa-banner");

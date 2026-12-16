@@ -362,7 +362,7 @@ main{padding:14px max(4vw,16px) 48px}
 /* 인쇄: 내 식단표만 한 장에 가깝게 */
 @media print{
   body{background:#fff}
-  header.top,nav.tabs,nav.ptabs,footer,.book-cta,.cafe,.cafe-posts,.ing-hub,.stage-pdf{display:none !important}
+  header.top,nav.tabs,nav.ptabs,footer,.book-cta,.cafe,.cafe-posts,.ing-hub,.stage-pdf,.month-pick,#topToday,.guide-sec{display:none !important}
   main{max-width:100%;padding:0}
   .panel{display:none !important}
   #panel-manager{display:block !important}
@@ -379,3 +379,41 @@ main{padding:14px max(4vw,16px) 48px}
   .plan-sec .rlab{font-size:11px}
   .plan-sec .edit-chip{font-size:11px;padding:1px 7px;border:1px solid #ccc;background:#fff;min-height:0}
 }
+/* ---- 이유식 탭 개선 1차 (2026-12-17): 개월 선택·오늘의 이유식·가이드·쿠팡 ---- */
+.month-pick{background:var(--pale);border:1.5px solid var(--line);border-radius:22px;padding:18px 20px;margin:0 0 14px}
+.month-q{margin:0 0 10px;font-size:18px;font-weight:800}
+.month-btns{display:flex;flex-wrap:wrap;gap:8px}
+.month-btn{flex:1 1 auto;min-width:64px;font:inherit;font-weight:700;font-size:15px;padding:11px 10px;border-radius:999px;cursor:pointer;border:1.5px solid var(--line);background:var(--card);color:var(--ink);min-height:46px}
+.month-btn:active{transform:scale(.97)}
+.month-saved{display:flex;align-items:center;gap:8px;font-size:16px;font-weight:800}
+.month-saved button{border:0;background:transparent;color:var(--accent);font:inherit;font-size:14px;font-weight:700;cursor:pointer;text-decoration:underline}
+.top-today{background:var(--card);border:1.5px solid var(--accent);border-radius:22px;padding:20px;margin:0 0 14px;box-shadow:var(--shadow-sm)}
+.top-today .big{font-size:20px;font-weight:800;line-height:1.4;margin:0 0 4px}
+.top-today .sub2{margin:0 0 10px;color:var(--soft);font-size:15px}
+.top-today .rows{margin:0 0 12px;font-size:15px;line-height:1.7}
+.top-today .rows b{color:var(--accent)}
+.top-start-row{display:flex;gap:8px;margin:10px 0 8px}
+.top-start-row input[type=date]{flex:1;min-width:0;font:inherit;font-size:16px;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);min-height:48px}
+.top-start-row input.hl{border-color:var(--accent);box-shadow:0 0 0 3px rgba(194,65,12,.25);outline:none}
+.top-today .cta{display:inline-block;background:var(--accent-solid);color:#fff;font-weight:700;font-size:15.5px;padding:12px 22px;border-radius:999px;border:0;cursor:pointer;min-height:48px;text-decoration:none}
+.top-today .cta:active{transform:scale(.97)}
+.top-today .cta.ghost{background:var(--card);color:var(--accent);border:1.5px solid var(--accent)}
+.top-today-btns{display:flex;flex-wrap:wrap;gap:8px}
+.top-today-btns .mukbang-btn{flex:1;margin-top:0}
+.guide-sec{margin-top:30px}
+.guide-row{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px;-webkit-overflow-scrolling:touch}
+.guide-row::-webkit-scrollbar{display:none}
+.guide-card{flex:none;width:250px;background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:16px;box-shadow:var(--shadow-sm)}
+.guide-card summary{cursor:pointer;font-weight:800;font-size:16.5px;line-height:1.4;list-style:none}
+.guide-card summary::-webkit-details-marker{display:none}
+.guide-card p{margin:10px 0 0;font-size:14.5px;line-height:1.65;color:var(--soft)}
+.guide-card p a{color:var(--accent);font-weight:700}
+.guide-foot{margin:12px 2px 0;font-size:13.5px;color:var(--soft)}
+.cp-link{font-size:11.5px;color:var(--accent);font-weight:700;white-space:nowrap;margin-left:4px}
+.mgr-shop .cp-link{margin-left:auto}
+.cp-note{margin:14px 0 0;font-size:12px;color:var(--soft);text-align:center}
+/* ---- 이유식 탭 개선 2차 (2026-12-17): 알레르기 표시·180일 이후 ---- */
+.alg-warn{font:inherit;font-size:11px;font-weight:800;color:#c0392b;border:1.5px solid #c0392b;background:#fff;border-radius:999px;padding:1px 7px;margin-left:4px;cursor:pointer;white-space:nowrap}
+.alg-note{margin:14px 0 0;font-size:13.5px;line-height:1.6;color:var(--soft);background:var(--pale);border-radius:12px;padding:10px 12px}
+.after180-cafe{margin:10px 0 0;font-size:14px}
+.after180-cafe a{color:var(--accent);font-weight:700}
