@@ -255,7 +255,7 @@
   document.querySelectorAll('a.stage-pdf').forEach(function(a){
     a.addEventListener('click',function(e){
       e.preventDefault();
-      openPdf(a.getAttribute('href'), a.getAttribute('data-name')+' 식단표', a.getAttribute('download'));
+      openPdf(a.getAttribute('href'), a.getAttribute('data-name'), a.getAttribute('download'));
     });
   });
   document.getElementById('pdfClose').addEventListener('click',closePdf);
