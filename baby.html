@@ -978,13 +978,13 @@ document.addEventListener('click',function(e){
 </script>
 
 <!-- PDF 뷰어: 식단표 페이지 안에서 PDF를 열고, 닫기 버튼으로 돌아감 (폰 PDF 뷰어에 갇히는 문제 방지) -->
-<div id="pdfViewer" style="display:none;position:fixed;top:0;left:0;right:0;bottom:0;z-index:9999;background:#fff;flex-direction:column;height:100%;height:100dvh">
+<div id="pdfViewer" style="display:none;position:fixed;top:0;left:0;right:0;bottom:0;z-index:9999;background:#fff;flex-direction:column">
   <div style="flex:none;display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid #eee;background:#fff">
     <button id="pdfClose" type="button" style="flex:none;font-size:16px;font-weight:700;color:#c2410c;background:#fff3ed;border:1px solid #c2410c;border-radius:999px;padding:9px 16px;cursor:pointer">&#10005; 닫기</button>
     <span id="pdfTitle" style="flex:1;text-align:center;font-size:15px;font-weight:700;color:#333;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">식단표</span>
     <button id="pdfSave" type="button" style="flex:none;font-size:15px;font-weight:700;color:#fff;background:#c2410c;border:0;border-radius:999px;padding:9px 16px;cursor:pointer">저장</button>
   </div>
-  <iframe id="pdfFrame" title="식단표 PDF" style="flex:1;width:100%;border:0;background:#fff"></iframe>
+  <iframe id="pdfFrame" title="식단표 PDF" style="flex:1;min-height:0;width:100%;border:0;background:#fff"></iframe>
 </div>
 <script>
 (function(){
