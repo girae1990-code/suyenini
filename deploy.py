@@ -250,8 +250,10 @@ def build():
                             os.path.join(SITE, "recipes", f))
                 names.append(f"recipes/{f}")
         print("built recipes:", sum(1 for n in names if n.startswith("recipes/")))
-    # clean URLs so /en serves en.html
-    open(f"{SITE}/vercel.json", "w").write(json.dumps({"cleanUrls": True}))
+    # clean URLs + cache headers (2026-12-17): root vercel.json is the live
+    # config; copy it into site/ so builds stay in sync. Do NOT write the
+    # plain {"cleanUrls": true} here — that would drop the cache headers.
+    shutil.copy(os.path.join(BASE, "vercel.json"), os.path.join(SITE, "vercel.json"))
     names.append("vercel.json")
     print(f"total {len(names)} files")
     return names
