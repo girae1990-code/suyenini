@@ -73,14 +73,6 @@ function mgrAllergy(item){
   }catch(e){ return null; }
 }
 
-// 재료 찾기: 전체 63개 펼치기/접기
-document.getElementById('ingMoreBtn').addEventListener('click',function(){
-  var rest=document.getElementById('ingRest');
-  var open=rest.hidden;
-  rest.hidden=!open;
-  this.setAttribute('aria-expanded', open?'true':'false');
-  this.textContent=open?'전체 63개 재료 접기 ▴':'전체 63개 재료 보기 ▾';
-});
 
 // 달력 칸 클릭 -> 세부정보 모달
 var calStage = null, calBlock = 0;
@@ -248,11 +240,6 @@ document.addEventListener('keydown',function(e){
 });
 
 
-
-/* 가이드 카드 펼침 + 쿠팡 클릭 측정 */
-document.querySelectorAll('.guide-card').forEach(function(c){
-  c.addEventListener('toggle',function(){ if(c.open) track('baby_guide_click',{name:c.dataset.guide}); });
-});
 document.addEventListener('click',function(e){
   var cp=e.target.closest('a[data-cp]');
   if(cp){ track('coupang_click',{page:'baby',item:cp.dataset.cp}); }
