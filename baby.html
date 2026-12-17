@@ -984,24 +984,36 @@ document.addEventListener('click',function(e){
     <span id="pdfTitle" style="flex:1;text-align:center;font-size:15px;font-weight:700;color:#333;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">식단표</span>
     <button id="pdfSave" type="button" style="flex:none;font-size:15px;font-weight:700;color:#fff;background:#c2410c;border:0;border-radius:999px;padding:9px 16px;cursor:pointer">저장</button>
   </div>
-  <iframe id="pdfFrame" title="식단표 PDF" style="flex:1;min-height:0;width:100%;border:0;background:#fff"></iframe>
+  <div id="pdfPages" style="flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;background:#fff"></div>
 </div>
 <script>
 (function(){
   var viewer=document.getElementById('pdfViewer');
-  var frame=document.getElementById('pdfFrame');
+  var pages=document.getElementById('pdfPages');
   var title=document.getElementById('pdfTitle');
+  var PDF_PAGES={'baby-early.pdf':1,'baby-mid.pdf':2,'baby-late.pdf':3};
   var current={url:'',filename:''};
   function openPdf(url,name,filename){
     current.url=url; current.filename=filename||(name+'.pdf');
     title.textContent=name;
-    frame.src=url;
+    var file=url.split('?')[0];
+    var base=file.replace('.pdf','');
+    var n=PDF_PAGES[file]||1;
+    pages.innerHTML='';
+    for(var i=1;i<=n;i++){
+      var img=document.createElement('img');
+      img.src='/'+base+'-'+i+'.png';
+      img.alt=name+' '+i+'쪽';
+      img.style.cssText='display:block;width:100%;height:auto;border-bottom:1px solid #eee';
+      pages.appendChild(img);
+    }
+    pages.scrollTop=0;
     viewer.style.display='flex';
     document.body.style.overflow='hidden';
   }
   function closePdf(){
     viewer.style.display='none';
-    frame.src='about:blank';
+    pages.innerHTML='';
     document.body.style.overflow='';
   }
   document.querySelectorAll('a.stage-pdf').forEach(function(a){
