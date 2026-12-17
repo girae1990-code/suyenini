@@ -192,7 +192,7 @@ function calDetailHtml(blk, reel, muk){
   }
   return '<article class="block">'+thumbHtml+'<header><strong>'+blk.from+'~'+blk.to+'일차</strong>'+
     '<span>'+escHtml(blk.ageFrom)+'~'+escHtml(blk.ageTo)+'</span></header>'+rows+ingHtml+howHtml+servHtml+
-    (blk.note ? '<p class="note"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="#c2410c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.8.7 1 1.5 1 2.5h6c0-1 .2-1.8 1-2.5A6 6 0 0 0 12 3z"/></svg> '+escHtml(blk.note)+'</p>' : '')+(function(){var out=[];(muk||[]).slice().sort(function(a,b){return (HUIMINI_DAY[a]||999)-(HUIMINI_DAY[b]||999);}).forEach(function(m){var day=HUIMINI_DAY[m]?' ('+HUIMINI_DAY[m]+'일차)':'';out.push('<a class="mukbang-btn" href="https://www.instagram.com/reel/'+m+'/" target="_blank" rel="noopener" data-reel="'+m+'"><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg> 휴이냠냠'+day+'</a>');});if(reel)out.push('<a class="huimini-reel-btn" href="https://www.instagram.com/reel/'+reel+'/" target="_blank" rel="noopener" data-reel="'+reel+'"><svg viewBox="0 0 24 24" width="15" height="15" fill="#fff" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg> 만드는법 릴스보기</a>');return out.join('');})()+(rows.indexOf('data-alg-goto')!==-1?'<p class="alg-note">‘주의’ 표시가 있는 재료는 알레르기 표시 대상 재료예요. 처음 줄 때 반응을 살펴보고, 걱정되면 소아청소년과에 물어보세요. (주의 표시를 누르면 매니저 반응 기록으로 이동해요.)</p>':'')+(rows.indexOf('data-cp=')!==-1?'<p class="cp-note">이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>':'')+'</article>';
+    (blk.note ? '<p class="note"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="#c2410c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.8.7 1 1.5 1 2.5h6c0-1 .2-1.8 1-2.5A6 6 0 0 0 12 3z"/></svg> '+escHtml(blk.note)+'</p>' : '')+(function(){var out=[];(muk||[]).slice().sort(function(a,b){return (HUIMINI_DAY[a]||999)-(HUIMINI_DAY[b]||999);}).forEach(function(m){var day=HUIMINI_DAY[m]?' ('+HUIMINI_DAY[m]+'일차)':'';out.push('<a class="mukbang-btn" href="https://www.instagram.com/reel/'+m+'/" target="_blank" rel="noopener" data-reel="'+m+'"><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg> 휴이냠냠'+day+'</a>');});if(reel)out.push('<a class="huimini-reel-btn" href="https://www.instagram.com/reel/'+reel+'/" target="_blank" rel="noopener" data-reel="'+reel+'"><svg viewBox="0 0 24 24" width="15" height="15" fill="#fff" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg> 만드는법 릴스보기</a>');return out.join('');})()+(rows.indexOf('data-alg-goto')!==-1?'<p class="alg-note">‘주의’ 표시가 있는 재료는 알레르기 표시 대상 재료예요. 처음 줄 때 반응을 살펴보고, 걱정되면 소아청소년과에 물어보세요.</p>':'')+(rows.indexOf('data-cp=')!==-1?'<p class="cp-note">이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>':'')+'</article>';
 }
 function openCal(stage, block){
   var blk = PLAN[stage][block];
@@ -222,10 +222,6 @@ document.querySelectorAll('.cal-cell').forEach(function(cell){
   });
 });
 document.getElementById('calModalClose').addEventListener('click',closeCal);
-document.getElementById('calModalBody').addEventListener('click',function(e){
-  var g=e.target.closest('[data-alg-goto]');
-  if(g){ location.href='/baby/manager#alg='+encodeURIComponent(g.dataset.algGoto); }
-});
 document.getElementById('calModal').addEventListener('click',function(e){
   if(e.target === this) closeCal();
 });
