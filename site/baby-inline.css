@@ -417,3 +417,62 @@ main{padding:14px max(4vw,16px) 48px}
 .alg-note{margin:14px 0 0;font-size:13.5px;line-height:1.6;color:var(--soft);background:var(--pale);border-radius:12px;padding:10px 12px}
 .after180-cafe{margin:10px 0 0;font-size:14px}
 .after180-cafe a{color:var(--accent);font-weight:700}
+
+/* ===== 이유식 모바일 개편 (2026-12-17): 식단표 먼저, 단계 바로 아래 배치 ===== */
+:root{
+  --bg:#fffaf3;     /* 아이보리 바탕 */
+  --ink:#1f2937;
+  --soft:#6b7280;
+  --card:#fffdf8;
+  --line:#ead9c8;
+}
+body{background:var(--bg)}
+/* 상단 여백부터 덜어내기 (글씨는 줄이지 않음) */
+.top{padding:12px 20px 8px;background:var(--bg)}
+.logo,.ptab{white-space:nowrap}
+.topbar{margin-bottom:2px}
+.ptabs{margin:4px 0 12px}
+.hero{font:700 26px/1.25 "Noto Sans KR",sans-serif;letter-spacing:-.02em;margin:0 0 10px;text-shadow:none}
+.hero-sub{display:none}
+main{padding:10px 20px 40px}
+.tabs{padding:10px 20px 8px;background:var(--bg)}
+.tabs .in.stage-cards{gap:8px;align-items:stretch;grid-template-columns:repeat(3,minmax(0,1fr))}
+.tab.stage-card{min-width:0;overflow:hidden;padding:10px 8px;border-radius:12px;border:1px solid var(--line);background:var(--card);box-shadow:none;min-height:44px}
+.tab.stage-card strong{font-size:18px;font-weight:700;line-height:1.25}
+.tab.stage-card .sc-days,.tab.stage-card .sc-meals{white-space:nowrap}
+.tab.stage-card .sc-days{display:block;font-size:12px;font-weight:700;line-height:1.4;color:var(--soft);font-variant-numeric:tabular-nums}
+.tab.stage-card .sc-meals{display:block;font-size:12px;font-weight:500;line-height:1.4;color:var(--soft);font-variant-numeric:tabular-nums}
+.tab.stage-card.on{border:2px solid var(--accent-solid);background:var(--pale);box-shadow:none}
+.tab.stage-card.on strong{color:var(--accent)}
+.tab.stage-card.on .sc-days,.tab.stage-card.on .sc-meals{color:var(--ink)}
+/* 식단표 제목 줄: 제목 + 재료로 찾기 버튼 */
+.stage-head{margin:12px 0 4px}
+.stage-head h2{margin:0;font-size:20px}
+.stage-sub{margin:0 0 12px;color:var(--soft);font-size:13.5px;font-weight:500}
+.ing-find-btn{flex:none;display:inline-flex;align-items:center;gap:4px;background:var(--accent-solid);color:#fff;font:700 14px "Noto Sans KR",sans-serif;padding:10px 16px;border:0;border-radius:999px;cursor:pointer;white-space:nowrap;box-shadow:0 8px 18px rgba(194,65,12,.25);min-height:44px}
+.ing-find-btn:active{transform:scale(.97)}
+/* 식단 카드: 간격 8px, 사진 높이·메뉴명 시작선 통일 */
+.cal{gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.cal-cell{padding:12px;border-radius:12px;min-height:110px;gap:4px;box-shadow:none;background:var(--card)}
+.cal-thumb{margin:-12px -12px 8px;border:0;border-radius:12px 12px 0 0;aspect-ratio:16/10}
+.cal-thumb-ph{font-size:16px;text-shadow:0 1px 6px rgba(0,0,0,.35)}
+.cal-days{font-size:12.5px;font-weight:700;line-height:1.4;color:#57534e;font-variant-numeric:tabular-nums}
+.cal-age{font-size:12px;line-height:1.4;color:var(--soft);font-variant-numeric:tabular-nums}
+.cal-item{font-size:12.5px;line-height:1.45;color:var(--ink)}
+.cal-item.new{background:var(--pale);color:var(--ink)}
+/* 식단 안내 · PDF (식단표 아래, 접힌 상태) */
+.cal-info-wrap{margin:14px 0 4px}
+.cal-info-btn{display:inline-flex;align-items:center;gap:4px;background:var(--card);border:1.5px solid var(--accent-solid);color:var(--accent);font:700 14px "Noto Sans KR",sans-serif;padding:10px 16px;border-radius:999px;cursor:pointer;min-height:44px}
+.cal-info-btn:active{transform:scale(.97)}
+.cal-info{margin-top:12px;padding:14px 16px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.cal-info .desc{margin:0 0 8px;color:var(--soft);font-size:15px}
+.cal-info .cal-hint{margin:0 0 12px}
+.cal-info .stage-pdf{margin-top:0}
+.cal-info .foot-note{margin:12px 0 0}
+/* 재료 찾기: 버튼으로만 펼침 */
+.ing-hub{margin-top:16px}
+.ing-hub[hidden]{display:none}
+.ing-hub-chip{min-height:44px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.ing-top-chip{background:var(--card)}
+/* 아래쪽 섹션들 여백 */
+.guide-sec{margin-top:28px}

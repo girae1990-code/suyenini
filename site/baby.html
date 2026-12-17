@@ -43,7 +43,7 @@
 <a href="/book" class="ptab">책</a>
 <a href="/#youtube" class="ptab" data-track="youtube_click" data-name="youtube">유튜브</a>
 </nav>
-<h1 class="hero">수연이네 이유식 자료실</h1>
+<h1 class="hero">수연이네 이유식 식단표</h1>
 <p class="hero-sub">만 6개월부터 돌 전까지, 3일마다 만드는 180일 식단표</p>
 </div></header>
 
@@ -51,28 +51,15 @@
 
 
 <main>
-<div id="topToday"></div>
-<div id="after180" hidden></div>
-<section class="month-pick" id="monthPick" aria-label="아기 개월 선택"></section>
-
 <nav class="tabs"><div class="in stage-cards" role="tablist">
-<button class="tab stage-card on" data-panel="early"><strong>초기</strong><span>1~60일차 · 하루 1끼</span></button>
-<button class="tab stage-card" data-panel="mid"><strong>중기</strong><span>61~120일차 · 하루 2끼</span></button>
-<button class="tab stage-card" data-panel="late"><strong>후기</strong><span>121~180일차 · 하루 3끼</span></button>
+<button class="tab stage-card on" data-panel="early"><strong>초기</strong><span class="sc-days">1~60일차</span><span class="sc-meals">하루 1끼</span></button>
+<button class="tab stage-card" data-panel="mid"><strong>중기</strong><span class="sc-days">61~120일차</span><span class="sc-meals">하루 2끼</span></button>
+<button class="tab stage-card" data-panel="late"><strong>후기</strong><span class="sc-days">121~180일차</span><span class="sc-meals">하루 3끼</span></button>
 </div></nav>
 
-<section class="ing-hub" aria-label="재료별 이유식 찾기">
-  <div class="stage-head"><div class="stage-head-txt"><h2>재료별 이유식 찾기</h2><p class="sub">재료를 누르면 그 재료가 들어간 식단표만 모아서 보여줘요 · 총 63개 재료</p></div></div>
-  <div class="ing-top">
-    <a class="ing-top-chip" href="/baby/ingredients/sogogi">소고기 <b>48</b></a><a class="ing-top-chip" href="/baby/ingredients/dalgogi">닭고기 <b>37</b></a><a class="ing-top-chip" href="/baby/ingredients/hyeonmi">현미 <b>13</b></a><a class="ing-top-chip" href="/baby/ingredients/goguma">고구마 <b>11</b></a>
-  </div>
-  <div class="ing-more"><button type="button" class="ing-more-btn" id="ingMoreBtn" aria-expanded="false">전체 63개 재료 보기 ▾</button></div>
-  <div class="ing-hub-list ing-rest" id="ingRest" hidden>
-    <a class="ing-hub-chip" href="/baby/ingredients/baekmi">백미 <b>60</b></a><a class="ing-hub-chip" href="/baby/ingredients/bori">보리 <b>12</b></a><a class="ing-hub-chip" href="/baby/ingredients/danggeun">당근 <b>11</b></a><a class="ing-hub-chip" href="/baby/ingredients/yangpa">양파 <b>11</b></a><a class="ing-hub-chip" href="/baby/ingredients/oteumil">오트밀 <b>11</b></a><a class="ing-hub-chip" href="/baby/ingredients/beurokolri">브로콜리 <b>10</b></a><a class="ing-hub-chip" href="/baby/ingredients/sagwa">사과 <b>10</b></a><a class="ing-hub-chip" href="/baby/ingredients/aehobak">애호박 <b>10</b></a><a class="ing-hub-chip" href="/baby/ingredients/gamja">감자 <b>9</b></a><a class="ing-hub-chip" href="/baby/ingredients/mu">무 <b>9</b></a><a class="ing-hub-chip" href="/baby/ingredients/yangbaechu">양배추 <b>9</b></a><a class="ing-hub-chip" href="/baby/ingredients/danhobak">단호박 <b>8</b></a><a class="ing-hub-chip" href="/baby/ingredients/dubu">두부 <b>8</b></a><a class="ing-hub-chip" href="/baby/ingredients/baechu">배추 <b>8</b></a><a class="ing-hub-chip" href="/baby/ingredients/kongnamul">콩나물 <b>8</b></a><a class="ing-hub-chip" href="/baby/ingredients/tomato">토마토 <b>8</b></a><a class="ing-hub-chip" href="/baby/ingredients/heukmi">흑미 <b>8</b></a><a class="ing-hub-chip" href="/baby/ingredients/gaji">가지 <b>7</b></a><a class="ing-hub-chip" href="/baby/ingredients/bitamin">비타민 <b>7</b></a><a class="ing-hub-chip" href="/baby/ingredients/kolripeulrawo">콜리플라워 <b>7</b></a><a class="ing-hub-chip" href="/baby/ingredients/bae">배 <b>6</b></a><a class="ing-hub-chip" href="/baby/ingredients/papeurika">파프리카 <b>6</b></a><a class="ing-hub-chip" href="/baby/ingredients/daegu">대구 <b>5</b></a><a class="ing-hub-chip" href="/baby/ingredients/deulkkae">들깨 <b>5</b></a><a class="ing-hub-chip" href="/baby/ingredients/banana">바나나 <b>5</b></a><a class="ing-hub-chip" href="/baby/ingredients/sukju">숙주 <b>5</b></a><a class="ing-hub-chip" href="/baby/ingredients/sigeumchi">시금치 <b>5</b></a><a class="ing-hub-chip" href="/baby/ingredients/auk">아욱 <b>5</b></a><a class="ing-hub-chip" href="/baby/ingredients/yangsongibeoseot">양송이버섯 <b>5</b></a><a class="ing-hub-chip" href="/baby/ingredients/yeoneo">연어 <b>5</b></a><a class="ing-hub-chip" href="/baby/ingredients/cheonggyeongchae">청경채 <b>5</b></a><a class="ing-hub-chip" href="/baby/ingredients/miyeok">미역 <b>4</b></a><a class="ing-hub-chip" href="/baby/ingredients/yeondubu">연두부 <b>4</b></a><a class="ing-hub-chip" href="/baby/ingredients/oi">오이 <b>4</b></a><a class="ing-hub-chip" href="/baby/ingredients/gyeran">계란 <b>3</b></a><a class="ing-hub-chip" href="/baby/ingredients/geundae">근대 <b>3</b></a><a class="ing-hub-chip" href="/baby/ingredients/wandukong">완두콩 <b>3</b></a><a class="ing-hub-chip" href="/baby/ingredients/ueong">우엉 <b>3</b></a><a class="ing-hub-chip" href="/baby/ingredients/chijeu">치즈 <b>3</b></a><a class="ing-hub-chip" href="/baby/ingredients/gesal">게살 <b>2</b></a><a class="ing-hub-chip" href="/baby/ingredients/dwaejigogi">돼지고기 <b>2</b></a><a class="ing-hub-chip" href="/baby/ingredients/bunyu">분유 <b>2</b></a><a class="ing-hub-chip" href="/baby/ingredients/biteu">비트 <b>2</b></a><a class="ing-hub-chip" href="/baby/ingredients/saeu">새우 <b>2</b></a><a class="ing-hub-chip" href="/baby/ingredients/yeongeun">연근 <b>2</b></a><a class="ing-hub-chip" href="/baby/ingredients/janmyeolchi">잔멸치 <b>2</b></a><a class="ing-hub-chip" href="/baby/ingredients/pyogobeoseot">표고버섯 <b>2</b></a><a class="ing-hub-chip" href="/baby/ingredients/gajami">가자미 <b>1</b></a><a class="ing-hub-chip" href="/baby/ingredients/gyerannoreunja">계란노른자 <b>1</b></a><a class="ing-hub-chip" href="/baby/ingredients/daepa">대파 <b>1</b></a><a class="ing-hub-chip" href="/baby/ingredients/ttangkong">땅콩 <b>1</b></a><a class="ing-hub-chip" href="/baby/ingredients/milgaru">밀가루 <b>1</b></a><a class="ing-hub-chip" href="/baby/ingredients/beulruberi">블루베리 <b>1</b></a><a class="ing-hub-chip" href="/baby/ingredients/ojingeo">오징어 <b>1</b></a><a class="ing-hub-chip" href="/baby/ingredients/jeokchae">적채 <b>1</b></a><a class="ing-hub-chip" href="/baby/ingredients/jeonbok">전복 <b>1</b></a><a class="ing-hub-chip" href="/baby/ingredients/chamnamul">참나물 <b>1</b></a><a class="ing-hub-chip" href="/baby/ingredients/paengibeoseot">팽이버섯 <b>1</b></a><a class="ing-hub-chip" href="/baby/ingredients/huinja">흰자 <b>1</b></a>
-  </div>
-</section>
 <div class="panel on" id="panel-early"><section class="stage" id="stage-early">
-<div class="stage-head"><div class="stage-head-txt"><h2>초기 이유식 식단표</h2><p class="sub">1~60일차 · 180~239일 · 하루 1끼</p><p class="desc">3일마다 간편하게 만들어요. 쌀미음부터 시작해 3일마다 새 재료를 하나씩 더해요. 간식은 사과·배·바나나·고구마·당근 퓨레 5가지로 조금씩요.</p><p class="cal-hint"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="#c2410c" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></svg> 칸을 누르면 세부 식단이 열려요. <span class="cal-new-sample" aria-hidden="true"></span> 주황 테두리 칸은 새 재료가 시작되는 때예요.</p></div><a class="stage-pdf" href="baby-early.pdf" download="수연이네_초기이유식_식단표.pdf" data-track="baby_download" data-name="초기 식단표">↓ PDF 받기</a></div>
+<div class="stage-head"><div class="stage-head-txt"><h2>초기 식단표</h2></div><button type="button" class="ing-find-btn" data-ing-toggle aria-expanded="false">재료로 찾기 <span class="chev" aria-hidden="true">▾</span></button></div>
+<p class="stage-sub">1~60일차 · 180~239일 · 하루 1끼</p>
 <div class="cal">
 <button type="button" class="cal-cell" data-stage="early" data-block="0" aria-label="1~3일차 세부 식단 보기"><span class="cal-thumb"><span class="cal-thumb-ph">쌀미음</span><img src="/baby-thumbs/baby-thumb-1.jpg" alt="" loading="lazy" onerror="this.remove()"></span><span class="cal-days">1~3일</span><span class="cal-age">180일~</span><span class="cal-item">쌀미음</span></button>
 <button type="button" class="cal-cell has-new" data-stage="early" data-block="1" aria-label="4~6일차 세부 식단 보기"><span class="cal-thumb"><span class="cal-thumb-ph">쌀미음 + 감자</span><img src="/baby-thumbs/baby-thumb-4.jpg" alt="" loading="lazy" onerror="this.remove()"></span><span class="cal-days">4~6일</span><span class="cal-age">183일~</span><span class="cal-item new">감자</span></button>
@@ -95,10 +82,19 @@
 <button type="button" class="cal-cell has-new" data-stage="early" data-block="18" aria-label="55~57일차 세부 식단 보기"><span class="cal-thumb"><span class="cal-thumb-ph">보리미음 + 땅콩</span><img src="/baby-thumbs/baby-thumb-55.jpg" alt="" loading="lazy" onerror="this.remove()"></span><span class="cal-days">55~57일</span><span class="cal-age">234일~</span><span class="cal-item new">땅콩</span><span class="cal-item">고구마퓨레</span><span class="cal-item">당근퓨레</span></button>
 <button type="button" class="cal-cell" data-stage="early" data-block="19" aria-label="58~60일차 세부 식단 보기"><span class="cal-thumb"><span class="cal-thumb-ph">쌀미음</span><img src="/baby-thumbs/baby-thumb-58.jpg" alt="" loading="lazy" onerror="this.remove()"></span><span class="cal-days">58~60일</span><span class="cal-age">237일~</span><span class="cal-item">브로콜리</span><span class="cal-item">당근퓨레</span></button>
 </div>
+<div class="cal-info-wrap">
+<button type="button" class="cal-info-btn" aria-expanded="false">식단 안내 · PDF <span class="chev" aria-hidden="true">▾</span></button>
+<div class="cal-info" hidden>
+<p class="desc">3일마다 간편하게 만들어요. 쌀미음부터 시작해 3일마다 새 재료를 하나씩 더해요. 간식은 사과·배·바나나·고구마·당근 퓨레 5가지로 조금씩요.</p>
+<p class="cal-hint"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="#c2410c" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></svg> 칸을 누르면 세부 식단이 열려요. <span class="cal-new-sample" aria-hidden="true"></span> 주황 테두리 칸은 새 재료가 시작되는 때예요.</p>
+<a class="stage-pdf" href="baby-early.pdf" download="수연이네_초기이유식_식단표.pdf" data-track="baby_download" data-name="초기 식단표">↓ PDF 받기</a>
 <p class="foot-note">WHO지침을 최대한 따라가면서 작성했어요. 그런데 초기에 생선은 알러지의 위험, 비린내, 수은, 완벽한 익힘과 뼈제거 등의 고민이 되더라고요. 그래서 중기에 생선을 주기로 결정했어요.</p>
+</div>
+</div>
 </section></div>
 <div class="panel" id="panel-mid"><section class="stage" id="stage-mid">
-<div class="stage-head"><div class="stage-head-txt"><h2>중기 이유식 식단표</h2><p class="sub">61~120일차 · 240~299일 · 하루 2끼</p><p class="desc">찜기 2개를 활용해 3일마다 만들어요. 오전·오후 두 끼로 늘어나요.</p><p class="cal-hint"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="#c2410c" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></svg> 칸을 누르면 세부 식단이 열려요. <span class="cal-new-sample" aria-hidden="true"></span> 주황 테두리 칸은 새 재료가 시작되는 때예요.</p></div><a class="stage-pdf" href="baby-mid.pdf" download="수연이네_중기이유식_식단표.pdf" data-track="baby_download" data-name="중기 식단표">↓ PDF 받기</a></div>
+<div class="stage-head"><div class="stage-head-txt"><h2>중기 식단표</h2></div><button type="button" class="ing-find-btn" data-ing-toggle aria-expanded="false">재료로 찾기 <span class="chev" aria-hidden="true">▾</span></button></div>
+<p class="stage-sub">61~120일차 · 240~299일 · 하루 2끼</p>
 <div class="cal">
 <button type="button" class="cal-cell has-new" data-stage="mid" data-block="0" aria-label="61~63일차 세부 식단 보기"><span class="cal-thumb"><span class="cal-thumb-ph">쌀죽 + 배추</span><img src="/baby-thumbs/baby-thumb-61.jpg" alt="" loading="lazy" onerror="this.remove()"></span><span class="cal-days">61~63일</span><span class="cal-age">240일~</span><span class="cal-item new">배추</span><span class="cal-item new">바나나</span><span class="cal-item">브로콜리</span><span class="cal-item">닭고기</span></button>
 <button type="button" class="cal-cell has-new" data-stage="mid" data-block="1" aria-label="64~66일차 세부 식단 보기"><span class="cal-thumb"><span class="cal-thumb-ph">쌀죽 + 콩나물</span><img src="/baby-thumbs/baby-thumb-64.jpg" alt="" loading="lazy" onerror="this.remove()"></span><span class="cal-days">64~66일</span><span class="cal-age">243일~</span><span class="cal-item new">콩나물</span><span class="cal-item new">사과</span><span class="cal-item">양배추</span><span class="cal-item">닭고기</span></button>
@@ -121,9 +117,19 @@
 <button type="button" class="cal-cell has-new" data-stage="mid" data-block="18" aria-label="115~117일차 세부 식단 보기"><span class="cal-thumb"><span class="cal-thumb-ph">현미죽 + 완두콩</span><img src="/baby-thumbs/baby-thumb-115.jpg" alt="" loading="lazy" onerror="this.remove()"></span><span class="cal-days">115~117일</span><span class="cal-age">294일~</span><span class="cal-item new">완두콩</span><span class="cal-item">토마토</span><span class="cal-item">닭고기</span><span class="cal-item">파프리카</span></button>
 <button type="button" class="cal-cell has-new" data-stage="mid" data-block="19" aria-label="118~120일차 세부 식단 보기"><span class="cal-thumb"><span class="cal-thumb-ph">보리죽 + 표고버섯</span><img src="/baby-thumbs/baby-thumb-118.jpg" alt="" loading="lazy" onerror="this.remove()"></span><span class="cal-days">118~120일</span><span class="cal-age">297일~</span><span class="cal-item new">표고버섯</span><span class="cal-item">단호박</span><span class="cal-item">연어</span><span class="cal-item">콜리플라워</span></button>
 </div>
+<div class="cal-info-wrap">
+<button type="button" class="cal-info-btn" aria-expanded="false">식단 안내 · PDF <span class="chev" aria-hidden="true">▾</span></button>
+<div class="cal-info" hidden>
+<p class="desc">찜기 2개를 활용해 3일마다 만들어요. 오전·오후 두 끼로 늘어나요.</p>
+<p class="cal-hint"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="#c2410c" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></svg> 칸을 누르면 세부 식단이 열려요. <span class="cal-new-sample" aria-hidden="true"></span> 주황 테두리 칸은 새 재료가 시작되는 때예요.</p>
+<a class="stage-pdf" href="baby-mid.pdf" download="수연이네_중기이유식_식단표.pdf" data-track="baby_download" data-name="중기 식단표">↓ PDF 받기</a>
+
+</div>
+</div>
 </section></div>
 <div class="panel" id="panel-late"><section class="stage" id="stage-late">
-<div class="stage-head"><div class="stage-head-txt"><h2>후기 이유식 식단표</h2><p class="sub">121~180일차 · 300~359일 · 하루 3끼</p><p class="desc">3칸 칸막이로 3일마다 만들어요. 아침·점심·저녁 세 끼 영양진밥이에요.</p><p class="cal-hint"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="#c2410c" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></svg> 칸을 누르면 세부 식단이 열려요. <span class="cal-new-sample" aria-hidden="true"></span> 주황 테두리 칸은 새 재료가 시작되는 때예요.</p></div><a class="stage-pdf" href="baby-late.pdf" download="수연이네_후기이유식_식단표.pdf" data-track="baby_download" data-name="후기 식단표">↓ PDF 받기</a></div>
+<div class="stage-head"><div class="stage-head-txt"><h2>후기 식단표</h2></div><button type="button" class="ing-find-btn" data-ing-toggle aria-expanded="false">재료로 찾기 <span class="chev" aria-hidden="true">▾</span></button></div>
+<p class="stage-sub">121~180일차 · 300~359일 · 하루 3끼</p>
 <div class="cal">
 <button type="button" class="cal-cell has-new" data-stage="late" data-block="0" aria-label="121~123일차 세부 식단 보기"><span class="cal-thumb"><span class="cal-thumb-ph">현미진밥 + 잔멸치</span><img src="/baby-thumbs/baby-thumb-121.jpg" alt="" loading="lazy" onerror="this.remove()"></span><span class="cal-days">121~123일</span><span class="cal-age">300일~</span><span class="cal-item new">잔멸치</span><span class="cal-item">양배추</span><span class="cal-item">숙주</span><span class="cal-item">소고기</span></button>
 <button type="button" class="cal-cell has-new" data-stage="late" data-block="1" aria-label="124~126일차 세부 식단 보기"><span class="cal-thumb"><span class="cal-thumb-ph">보리진밥 + 돼지고기</span><img src="/baby-thumbs/baby-thumb-124.jpg" alt="" loading="lazy" onerror="this.remove()"></span><span class="cal-days">124~126일</span><span class="cal-age">303일~</span><span class="cal-item new">돼지고기</span><span class="cal-item new">시금치</span><span class="cal-item">토마토</span><span class="cal-item">브로콜리</span></button>
@@ -146,7 +152,31 @@
 <button type="button" class="cal-cell has-new" data-stage="late" data-block="18" aria-label="175~177일차 세부 식단 보기"><span class="cal-thumb"><span class="cal-thumb-ph">오트밀진밥 + 대파</span><img src="/baby-thumbs/baby-thumb-175.jpg" alt="" loading="lazy" onerror="this.remove()"></span><span class="cal-days">175~177일</span><span class="cal-age">354일~</span><span class="cal-item new">대파</span><span class="cal-item">분유</span><span class="cal-item">치즈</span><span class="cal-item">게살</span></button>
 <button type="button" class="cal-cell has-new" data-stage="late" data-block="19" aria-label="178~180일차 세부 식단 보기"><span class="cal-thumb"><span class="cal-thumb-ph">흑미진밥 + 오징어</span><img src="/baby-thumbs/baby-thumb-178.jpg" alt="" loading="lazy" onerror="this.remove()"></span><span class="cal-days">178~180일</span><span class="cal-age">357일~</span><span class="cal-item new">오징어</span><span class="cal-item">연두부</span><span class="cal-item">무</span><span class="cal-item">소고기</span></button>
 </div>
+<div class="cal-info-wrap">
+<button type="button" class="cal-info-btn" aria-expanded="false">식단 안내 · PDF <span class="chev" aria-hidden="true">▾</span></button>
+<div class="cal-info" hidden>
+<p class="desc">3칸 칸막이로 3일마다 만들어요. 아침·점심·저녁 세 끼 영양진밥이에요.</p>
+<p class="cal-hint"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="#c2410c" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></svg> 칸을 누르면 세부 식단이 열려요. <span class="cal-new-sample" aria-hidden="true"></span> 주황 테두리 칸은 새 재료가 시작되는 때예요.</p>
+<a class="stage-pdf" href="baby-late.pdf" download="수연이네_후기이유식_식단표.pdf" data-track="baby_download" data-name="후기 식단표">↓ PDF 받기</a>
+
+</div>
+</div>
 </section></div>
+
+<section class="ing-hub" id="ingHub" aria-label="재료별 이유식 찾기" hidden>
+  <div class="stage-head"><div class="stage-head-txt"><h2>재료별 이유식 찾기</h2><p class="sub">재료를 누르면 그 재료가 들어간 식단표만 모아서 보여줘요 · 총 63개 재료</p></div></div>
+  <div class="ing-top">
+    <a class="ing-top-chip" href="/baby/ingredients/sogogi">소고기 <b>48</b></a><a class="ing-top-chip" href="/baby/ingredients/dalgogi">닭고기 <b>37</b></a><a class="ing-top-chip" href="/baby/ingredients/hyeonmi">현미 <b>13</b></a><a class="ing-top-chip" href="/baby/ingredients/goguma">고구마 <b>11</b></a>
+  </div>
+  <div class="ing-more"><button type="button" class="ing-more-btn" id="ingMoreBtn" aria-expanded="false">전체 63개 재료 보기 ▾</button></div>
+  <div class="ing-hub-list ing-rest" id="ingRest" hidden>
+    <a class="ing-hub-chip" href="/baby/ingredients/baekmi">백미 <b>60</b></a><a class="ing-hub-chip" href="/baby/ingredients/bori">보리 <b>12</b></a><a class="ing-hub-chip" href="/baby/ingredients/danggeun">당근 <b>11</b></a><a class="ing-hub-chip" href="/baby/ingredients/yangpa">양파 <b>11</b></a><a class="ing-hub-chip" href="/baby/ingredients/oteumil">오트밀 <b>11</b></a><a class="ing-hub-chip" href="/baby/ingredients/beurokolri">브로콜리 <b>10</b></a><a class="ing-hub-chip" href="/baby/ingredients/sagwa">사과 <b>10</b></a><a class="ing-hub-chip" href="/baby/ingredients/aehobak">애호박 <b>10</b></a><a class="ing-hub-chip" href="/baby/ingredients/gamja">감자 <b>9</b></a><a class="ing-hub-chip" href="/baby/ingredients/mu">무 <b>9</b></a><a class="ing-hub-chip" href="/baby/ingredients/yangbaechu">양배추 <b>9</b></a><a class="ing-hub-chip" href="/baby/ingredients/danhobak">단호박 <b>8</b></a><a class="ing-hub-chip" href="/baby/ingredients/dubu">두부 <b>8</b></a><a class="ing-hub-chip" href="/baby/ingredients/baechu">배추 <b>8</b></a><a class="ing-hub-chip" href="/baby/ingredients/kongnamul">콩나물 <b>8</b></a><a class="ing-hub-chip" href="/baby/ingredients/tomato">토마토 <b>8</b></a><a class="ing-hub-chip" href="/baby/ingredients/heukmi">흑미 <b>8</b></a><a class="ing-hub-chip" href="/baby/ingredients/gaji">가지 <b>7</b></a><a class="ing-hub-chip" href="/baby/ingredients/bitamin">비타민 <b>7</b></a><a class="ing-hub-chip" href="/baby/ingredients/kolripeulrawo">콜리플라워 <b>7</b></a><a class="ing-hub-chip" href="/baby/ingredients/bae">배 <b>6</b></a><a class="ing-hub-chip" href="/baby/ingredients/papeurika">파프리카 <b>6</b></a><a class="ing-hub-chip" href="/baby/ingredients/daegu">대구 <b>5</b></a><a class="ing-hub-chip" href="/baby/ingredients/deulkkae">들깨 <b>5</b></a><a class="ing-hub-chip" href="/baby/ingredients/banana">바나나 <b>5</b></a><a class="ing-hub-chip" href="/baby/ingredients/sukju">숙주 <b>5</b></a><a class="ing-hub-chip" href="/baby/ingredients/sigeumchi">시금치 <b>5</b></a><a class="ing-hub-chip" href="/baby/ingredients/auk">아욱 <b>5</b></a><a class="ing-hub-chip" href="/baby/ingredients/yangsongibeoseot">양송이버섯 <b>5</b></a><a class="ing-hub-chip" href="/baby/ingredients/yeoneo">연어 <b>5</b></a><a class="ing-hub-chip" href="/baby/ingredients/cheonggyeongchae">청경채 <b>5</b></a><a class="ing-hub-chip" href="/baby/ingredients/miyeok">미역 <b>4</b></a><a class="ing-hub-chip" href="/baby/ingredients/yeondubu">연두부 <b>4</b></a><a class="ing-hub-chip" href="/baby/ingredients/oi">오이 <b>4</b></a><a class="ing-hub-chip" href="/baby/ingredients/gyeran">계란 <b>3</b></a><a class="ing-hub-chip" href="/baby/ingredients/geundae">근대 <b>3</b></a><a class="ing-hub-chip" href="/baby/ingredients/wandukong">완두콩 <b>3</b></a><a class="ing-hub-chip" href="/baby/ingredients/ueong">우엉 <b>3</b></a><a class="ing-hub-chip" href="/baby/ingredients/chijeu">치즈 <b>3</b></a><a class="ing-hub-chip" href="/baby/ingredients/gesal">게살 <b>2</b></a><a class="ing-hub-chip" href="/baby/ingredients/dwaejigogi">돼지고기 <b>2</b></a><a class="ing-hub-chip" href="/baby/ingredients/bunyu">분유 <b>2</b></a><a class="ing-hub-chip" href="/baby/ingredients/biteu">비트 <b>2</b></a><a class="ing-hub-chip" href="/baby/ingredients/saeu">새우 <b>2</b></a><a class="ing-hub-chip" href="/baby/ingredients/yeongeun">연근 <b>2</b></a><a class="ing-hub-chip" href="/baby/ingredients/janmyeolchi">잔멸치 <b>2</b></a><a class="ing-hub-chip" href="/baby/ingredients/pyogobeoseot">표고버섯 <b>2</b></a><a class="ing-hub-chip" href="/baby/ingredients/gajami">가자미 <b>1</b></a><a class="ing-hub-chip" href="/baby/ingredients/gyerannoreunja">계란노른자 <b>1</b></a><a class="ing-hub-chip" href="/baby/ingredients/daepa">대파 <b>1</b></a><a class="ing-hub-chip" href="/baby/ingredients/ttangkong">땅콩 <b>1</b></a><a class="ing-hub-chip" href="/baby/ingredients/milgaru">밀가루 <b>1</b></a><a class="ing-hub-chip" href="/baby/ingredients/beulruberi">블루베리 <b>1</b></a><a class="ing-hub-chip" href="/baby/ingredients/ojingeo">오징어 <b>1</b></a><a class="ing-hub-chip" href="/baby/ingredients/jeokchae">적채 <b>1</b></a><a class="ing-hub-chip" href="/baby/ingredients/jeonbok">전복 <b>1</b></a><a class="ing-hub-chip" href="/baby/ingredients/chamnamul">참나물 <b>1</b></a><a class="ing-hub-chip" href="/baby/ingredients/paengibeoseot">팽이버섯 <b>1</b></a><a class="ing-hub-chip" href="/baby/ingredients/huinja">흰자 <b>1</b></a>
+  </div>
+</section>
+
+<div id="topToday"></div>
+<section class="month-pick" id="monthPick" aria-label="아기 개월 선택"></section>
+<div id="after180" hidden></div>
 
 <section class="guide-sec" aria-label="상황별 가이드">
   <div class="stage-head"><div class="stage-head-txt"><h2>상황별 가이드</h2>
@@ -324,5 +354,35 @@
 </div>
 
 <script src="baby-inline1.js"></script>
+
+<script>
+/* 이유식 개편: 재료로 찾기 + 식단 안내 토글 */
+(function(){
+  document.querySelectorAll('[data-ing-toggle]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var hub = document.getElementById('ingHub');
+      if(!hub) return;
+      var open = hub.hidden;
+      hub.hidden = !open;
+      document.querySelectorAll('[data-ing-toggle]').forEach(function(b){
+        b.setAttribute('aria-expanded', open ? 'true' : 'false');
+        var ch = b.querySelector('.chev'); if(ch) ch.textContent = open ? '▴' : '▾';
+      });
+      if(open) hub.scrollIntoView({behavior:'smooth', block:'start'});
+    });
+  });
+  document.querySelectorAll('.cal-info-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var info = btn.parentElement.querySelector('.cal-info');
+      if(!info) return;
+      var open = info.hidden;
+      info.hidden = !open;
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      var ch = btn.querySelector('.chev'); if(ch) ch.textContent = open ? '▴' : '▾';
+    });
+  });
+})();
+</script>
+
 </body>
 </html>
