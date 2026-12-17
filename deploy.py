@@ -133,8 +133,15 @@ def build():
     if os.path.exists(f"{BASE}/baby.html") and os.path.isdir(baby_src):
         copy_page(f"{BASE}/baby.html", "baby.html", names)
         # baby manager page: baby-manager.html -> /baby/manager (2026-12-17 분리)
+        # cleanUrls는 /baby/manager를 site/baby/manager.html로 찾으므로 중첩 경로로 빌드한다.
         if os.path.exists(f"{BASE}/baby-manager.html"):
-            copy_page(f"{BASE}/baby-manager.html", "baby-manager.html", names)
+            os.makedirs(os.path.join(SITE, "baby"), exist_ok=True)
+            copy_page(f"{BASE}/baby-manager.html", "baby/manager.html", names)
+            # 중첩 경로에서는 상대 src/href가 /baby/ 기준으로 풀려 404가 되니 절대 경로로 고친다.
+            _mgr = os.path.join(SITE, "baby", "manager.html")
+            _t = open(_mgr, encoding='utf-8').read()
+            _t = _t.replace('"baby/manager-inline', '"/baby/manager-inline')
+            open(_mgr, 'w', encoding='utf-8').write(_t)
         for f in sorted(os.listdir(baby_src)):
             if f.lower().endswith((".pdf", ".jpg", ".png")):
                 shutil.copy(os.path.join(baby_src, f), os.path.join(SITE, f))
