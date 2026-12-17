@@ -476,3 +476,13 @@ main{padding:10px 20px 40px}
 .ing-top-chip{background:var(--card)}
 /* 아래쪽 섹션들 여백 */
 .guide-sec{margin-top:28px}
+
+/* 매니저 이동 카드: /baby에서 매니저가 빠진 자리 */
+.mgr-move{margin-top:28px;background:var(--pale);border:1px solid var(--line);border-radius:20px;padding:24px 20px;text-align:center}
+.mgr-move h2{margin:0 0 8px;font-size:21px}
+.mgr-move p{margin:0 0 16px;color:var(--soft);font-size:15px;line-height:1.6}
+.mgr-move-btns{display:flex;flex-direction:column;gap:10px}
+.mgr-move-btns a{display:flex;justify-content:center;align-items:center;min-height:52px;padding:13px 26px;border-radius:999px;font-size:16px;font-weight:700;text-decoration:none}
+.mgr-move-go{background:#ea580c;color:#fff;box-shadow:0 12px 28px rgba(234,88,12,.32)}
+.mgr-move-cafe{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.mgr-move .mgr-move-note{margin:14px 0 0;font-size:13.5px}

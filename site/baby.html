@@ -174,10 +174,6 @@
   </div>
 </section>
 
-<div id="topToday"></div>
-<section class="month-pick" id="monthPick" aria-label="아기 개월 선택"></section>
-<div id="after180" hidden></div>
-
 <section class="guide-sec" aria-label="상황별 가이드">
   <div class="stage-head"><div class="stage-head-txt"><h2>상황별 가이드</h2>
   <p class="sub">막힐 때 바로 보는 수연이네 경험</p></div></div>
@@ -228,80 +224,21 @@
   <details class="qa"><summary><span class="qmark">Q</span>아기가 잘 먹어서 양을 늘리고 싶어요</summary><div class="qa-body"><p>물이나 곡류만 늘리면 영양 밀도가 떨어져요. 곡류 4 : 채소 3 : 단백질 2 비율로 모든 재료를 함께 늘려주세요. 단백질은 중기 하루 40g 이하로 지켜요.</p></div></details>
 </div>
 
-
-</div>
-
-<div class="panel" id="panel-manager">
-  <div class="stage-head"><div class="stage-head-txt"><h2>이유식 매니저</h2>
-  <p class="sub">아기 정보를 등록하면 오늘의 식단과 진행률을 한눈에 볼 수 있어요</p>
-  <p class="desc">모든 기록은 이 폰 브라우저에만 저장돼요. 다른 기기에서는 보이지 않아요.</p></div></div>
-
-  <div class="mgr-today" id="mgrToday"></div>
-  <div class="mgr-progress" id="mgrProgress"></div>
-
-  <section class="mgr-sec" aria-label="아기 정보">
-    <h3>아기 정보</h3>
-    <div class="mgr-form">
-      <label>생년월일<input type="date" id="mgrBirth"></label>
-      <label>이유식 시작일<input type="date" id="mgrStart"></label>
-      <button class="primary" id="mgrSaveBaby" type="button">저장하기</button>
-      <span class="saved-msg" id="mgrBabyMsg"></span>
-    </div>
-  </section>
-
-  <section class="mgr-sec" aria-label="식단 완료 체크">
-    <h3>식단 완료 체크</h3>
-    <p class="mgr-hint">끝낸 3일 블록에 체크하면 진행률이 올라가요. 블록 하나가 3일이에요.</p>
-    <div id="mgrDone"></div>
-  </section>
-
-  <section class="mgr-sec" aria-label="먹어본 재료">
-    <h3>먹어본 재료 체크</h3>
-    <p class="mgr-hint" id="mgrTriedCnt"></p>
-    <div class="mgr-tried" id="mgrTried"></div>
-  </section>
-
-  <section class="mgr-sec" aria-label="일주일 장보기 목록">
-    <h3>일주일 장보기 목록</h3>
-    <p class="mgr-hint" id="mgrShopHint"></p>
-    <div class="mgr-shop" id="mgrShop"></div>
-    <button class="mgr-copy" id="mgrShopCopy" type="button">장보기 목록 복사하기</button>
-    <span class="saved-msg" id="mgrShopMsg"></span>
-  </section>
-
-  <section class="mgr-sec plan-sec" aria-label="내 식단표 짜기">
-    <h3>내 식단표 짜기</h3>
-    <p class="mgr-hint">수연이네 식단표를 불러와 내 아기에게 맞게 고쳐보세요. 재료 옆 ×를 눌러 빼고, 빈칸에 적어 더할 수 있어요. 고친 내용은 이 폰 브라우저에 저장되어 다시 와도 그대로예요.</p>
-    <p class="print-title" id="printTitle" hidden>내 이유식 식단표</p>
-    <div class="plan-stage" id="planStage">
-      <button data-stage="early" class="on">초기</button>
-      <button data-stage="mid">중기</button>
-      <button data-stage="late">후기</button>
-    </div>
-    <div class="plan-tools">
-      <button class="primary" id="planShare">공유하기</button>
-      <button id="planCopy">복사하기</button>
-      <button id="planReset">처음 식단표로</button>
-      <button id="planPrint">인쇄하기</button>
-    </div>
-    <p class="saved-msg" id="savedMsg"></p>
-    <div class="blocks" id="planBlocks"></div>
-  </section>
-
-  <section class="mgr-sec" aria-label="기록 백업">
-    <h3>기록 백업</h3>
-    <p class="mgr-hint">기록 링크 복사는 잠시 중단했어요. 폰에 저장된 기록은 그대로 있어요.</p>
-    <button class="mgr-copy" id="mgrBackupCopy" type="button" hidden>기록 링크 복사하기</button>
-    <span class="saved-msg" id="mgrBackupMsg"></span>
-  </section>
-</div>
+<section class="mgr-move" aria-label="이유식 매니저로 이동">
+  <h2>이유식 매니저는 따로 있어요</h2>
+  <p>오늘의 이유식, 아기 기록, 내 식단표 짜기는<br>매니저 페이지에서 이어서 볼 수 있어요.</p>
+  <div class="mgr-move-btns">
+    <a href="/baby/manager" class="mgr-move-go" data-track="manager_click" data-name="매니저 페이지">매니저 페이지로 가기</a>
+    <a href="https://m.cafe.naver.com/suyenini.cafe" target="_blank" rel="noopener" class="mgr-move-cafe" data-track="cafe_click" data-name="네이버 카페">네이버 카페 가입하기</a>
+  </div>
+  <p class="mgr-move-note">카페에서는 같은 시기 엄마들과 이유식 고민을 나눠요</p>
+</section>
 
 
 
 <nav class="tabs tabs2" aria-label="이유식 더 보기"><div class="in" role="tablist">
 <button class="tab" data-panel="note">노트·포인트</button>
 <button class="tab" data-panel="qa">Q&amp;A</button>
-<button class="tab" data-panel="manager">매니저</button>
 </div></nav>
 
 <section class="book-cta" aria-label="수연이네 이유식 책">

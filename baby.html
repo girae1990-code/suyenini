@@ -501,6 +501,16 @@ main{padding:10px 20px 40px}
 .ing-top-chip{background:var(--card)}
 /* 아래쪽 섹션들 여백 */
 .guide-sec{margin-top:28px}
+
+/* 매니저 이동 카드: /baby에서 매니저가 빠진 자리 */
+.mgr-move{margin-top:28px;background:var(--pale);border:1px solid var(--line);border-radius:20px;padding:24px 20px;text-align:center}
+.mgr-move h2{margin:0 0 8px;font-size:21px}
+.mgr-move p{margin:0 0 16px;color:var(--soft);font-size:15px;line-height:1.6}
+.mgr-move-btns{display:flex;flex-direction:column;gap:10px}
+.mgr-move-btns a{display:flex;justify-content:center;align-items:center;min-height:52px;padding:13px 26px;border-radius:999px;font-size:16px;font-weight:700;text-decoration:none}
+.mgr-move-go{background:#ea580c;color:#fff;box-shadow:0 12px 28px rgba(234,88,12,.32)}
+.mgr-move-cafe{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.mgr-move .mgr-move-note{margin:14px 0 0;font-size:13.5px}
 </style>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "WebSite", "name": "수연이네 이유식 자료실", "url": "https://suyenini.co.kr/baby", "inLanguage": "ko"}
@@ -652,10 +662,6 @@ main{padding:10px 20px 40px}
   </div>
 </section>
 
-<div id="topToday"></div>
-<section class="month-pick" id="monthPick" aria-label="아기 개월 선택"></section>
-<div id="after180" hidden></div>
-
 <section class="guide-sec" aria-label="상황별 가이드">
   <div class="stage-head"><div class="stage-head-txt"><h2>상황별 가이드</h2>
   <p class="sub">막힐 때 바로 보는 수연이네 경험</p></div></div>
@@ -706,80 +712,21 @@ main{padding:10px 20px 40px}
   <details class="qa"><summary><span class="qmark">Q</span>아기가 잘 먹어서 양을 늘리고 싶어요</summary><div class="qa-body"><p>물이나 곡류만 늘리면 영양 밀도가 떨어져요. 곡류 4 : 채소 3 : 단백질 2 비율로 모든 재료를 함께 늘려주세요. 단백질은 중기 하루 40g 이하로 지켜요.</p></div></details>
 </div>
 
-
-</div>
-
-<div class="panel" id="panel-manager">
-  <div class="stage-head"><div class="stage-head-txt"><h2>이유식 매니저</h2>
-  <p class="sub">아기 정보를 등록하면 오늘의 식단과 진행률을 한눈에 볼 수 있어요</p>
-  <p class="desc">모든 기록은 이 폰 브라우저에만 저장돼요. 다른 기기에서는 보이지 않아요.</p></div></div>
-
-  <div class="mgr-today" id="mgrToday"></div>
-  <div class="mgr-progress" id="mgrProgress"></div>
-
-  <section class="mgr-sec" aria-label="아기 정보">
-    <h3>아기 정보</h3>
-    <div class="mgr-form">
-      <label>생년월일<input type="date" id="mgrBirth"></label>
-      <label>이유식 시작일<input type="date" id="mgrStart"></label>
-      <button class="primary" id="mgrSaveBaby" type="button">저장하기</button>
-      <span class="saved-msg" id="mgrBabyMsg"></span>
-    </div>
-  </section>
-
-  <section class="mgr-sec" aria-label="식단 완료 체크">
-    <h3>식단 완료 체크</h3>
-    <p class="mgr-hint">끝낸 3일 블록에 체크하면 진행률이 올라가요. 블록 하나가 3일이에요.</p>
-    <div id="mgrDone"></div>
-  </section>
-
-  <section class="mgr-sec" aria-label="먹어본 재료">
-    <h3>먹어본 재료 체크</h3>
-    <p class="mgr-hint" id="mgrTriedCnt"></p>
-    <div class="mgr-tried" id="mgrTried"></div>
-  </section>
-
-  <section class="mgr-sec" aria-label="일주일 장보기 목록">
-    <h3>일주일 장보기 목록</h3>
-    <p class="mgr-hint" id="mgrShopHint"></p>
-    <div class="mgr-shop" id="mgrShop"></div>
-    <button class="mgr-copy" id="mgrShopCopy" type="button">장보기 목록 복사하기</button>
-    <span class="saved-msg" id="mgrShopMsg"></span>
-  </section>
-
-  <section class="mgr-sec plan-sec" aria-label="내 식단표 짜기">
-    <h3>내 식단표 짜기</h3>
-    <p class="mgr-hint">수연이네 식단표를 불러와 내 아기에게 맞게 고쳐보세요. 재료 옆 ×를 눌러 빼고, 빈칸에 적어 더할 수 있어요. 고친 내용은 이 폰 브라우저에 저장되어 다시 와도 그대로예요.</p>
-    <p class="print-title" id="printTitle" hidden>내 이유식 식단표</p>
-    <div class="plan-stage" id="planStage">
-      <button data-stage="early" class="on">초기</button>
-      <button data-stage="mid">중기</button>
-      <button data-stage="late">후기</button>
-    </div>
-    <div class="plan-tools">
-      <button class="primary" id="planShare">공유하기</button>
-      <button id="planCopy">복사하기</button>
-      <button id="planReset">처음 식단표로</button>
-      <button id="planPrint">인쇄하기</button>
-    </div>
-    <p class="saved-msg" id="savedMsg"></p>
-    <div class="blocks" id="planBlocks"></div>
-  </section>
-
-  <section class="mgr-sec" aria-label="기록 백업">
-    <h3>기록 백업</h3>
-    <p class="mgr-hint">기록 링크 복사는 잠시 중단했어요. 폰에 저장된 기록은 그대로 있어요.</p>
-    <button class="mgr-copy" id="mgrBackupCopy" type="button" hidden>기록 링크 복사하기</button>
-    <span class="saved-msg" id="mgrBackupMsg"></span>
-  </section>
-</div>
+<section class="mgr-move" aria-label="이유식 매니저로 이동">
+  <h2>이유식 매니저는 따로 있어요</h2>
+  <p>오늘의 이유식, 아기 기록, 내 식단표 짜기는<br>매니저 페이지에서 이어서 볼 수 있어요.</p>
+  <div class="mgr-move-btns">
+    <a href="/baby/manager" class="mgr-move-go" data-track="manager_click" data-name="매니저 페이지">매니저 페이지로 가기</a>
+    <a href="https://m.cafe.naver.com/suyenini.cafe" target="_blank" rel="noopener" class="mgr-move-cafe" data-track="cafe_click" data-name="네이버 카페">네이버 카페 가입하기</a>
+  </div>
+  <p class="mgr-move-note">카페에서는 같은 시기 엄마들과 이유식 고민을 나눠요</p>
+</section>
 
 
 
 <nav class="tabs tabs2" aria-label="이유식 더 보기"><div class="in" role="tablist">
 <button class="tab" data-panel="note">노트·포인트</button>
 <button class="tab" data-panel="qa">Q&amp;A</button>
-<button class="tab" data-panel="manager">매니저</button>
 </div></nav>
 
 <section class="book-cta" aria-label="수연이네 이유식 책">
@@ -892,6 +839,19 @@ document.querySelectorAll('.tab').forEach(function(t){
     window.scrollTo({top:0,behavior:'smooth'});
   });
 });
+
+function escHtml(s){
+  return String(s).replace(/[&<>"']/g,function(c){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+  });
+}
+/* 매니저는 /baby/manager로 moved. 달력의 알레르기 '!' 표시는 매니저 저장 기록에서만 읽는다. */
+function mgrAllergy(item){
+  try{
+    var s=JSON.parse(localStorage.getItem('suyenini-baby-manager-v1')||'{}');
+    return (s.allergy||{})[item]||null;
+  }catch(e){ return null; }
+}
 
 // 재료 찾기: 전체 63개 펼치기/접기
 document.getElementById('ingMoreBtn').addEventListener('click',function(){
@@ -1049,7 +1009,7 @@ document.querySelectorAll('.cal-cell').forEach(function(cell){
 document.getElementById('calModalClose').addEventListener('click',closeCal);
 document.getElementById('calModalBody').addEventListener('click',function(e){
   var g=e.target.closest('[data-alg-goto]');
-  if(g){ closeCal(); openManagerAllergy(g.dataset.algGoto); }
+  if(g){ location.href='/baby/manager#alg='+encodeURIComponent(g.dataset.algGoto); }
 });
 document.getElementById('calModal').addEventListener('click',function(e){
   if(e.target === this) closeCal();
@@ -1064,589 +1024,7 @@ document.addEventListener('keydown',function(e){
   if(e.key === 'Escape') closeCal();
 });
 
-// 내 식단표
-var LS_KEY = 'suyenini-baby-plan-v1';
-var planStage = 'early';
-var myPlan = loadPlan();
 
-function defaultPlan(){
-  var out = {};
-  Object.keys(PLAN).forEach(function(stage){
-    out[stage] = PLAN[stage].map(function(blk){
-      return {from:blk.from, to:blk.to, ageFrom:blk.ageFrom, ageTo:blk.ageTo,
-        rows: blk.rows.map(function(row){
-          var items = row.items ? row.items.slice()
-            : row.perDay.reduce(function(acc,p){ return acc.concat(p.items); },[]);
-          // 중복 제거 (순서 유지)
-          items = items.filter(function(v,i){ return items.indexOf(v)===i; });
-          return {label:row.label, items:items};
-        })};
-    });
-  });
-  return out;
-}
-function loadPlan(){
-  try{
-    var saved = JSON.parse(localStorage.getItem(LS_KEY) || 'null');
-    if(saved && saved.early && saved.mid && saved.late) return saved;
-  }catch(e){}
-  return defaultPlan();
-}
-function savePlan(msg){
-  try{ localStorage.setItem(LS_KEY, JSON.stringify(myPlan)); }catch(e){}
-  var el = document.getElementById('savedMsg');
-  el.textContent = msg || '저장됐어요 ✓';
-  clearTimeout(savePlan._t);
-  savePlan._t = setTimeout(function(){ el.textContent=''; }, 2000);
-}
-function escHtml(s){
-  return String(s).replace(/[&<>"']/g,function(c){
-    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
-  });
-}
-function renderPlan(){
-  var wrap = document.getElementById('planBlocks');
-  wrap.innerHTML = myPlan[planStage].map(function(blk,bi){
-    var rows = blk.rows.map(function(row,ri){
-      var chips = row.items.map(function(it,ii){
-        return '<span class="edit-chip">'+escHtml(it)+
-          '<button aria-label="빼기" data-act="del" data-b="'+bi+'" data-r="'+ri+'" data-i="'+ii+'">×</button></span>';
-      }).join('');
-      return '<div class="row"><span class="rlab">'+escHtml(row.label)+'</span><div class="chips">'+chips+
-        '<span class="add-row"><input placeholder="재료 추가" data-b="'+bi+'" data-r="'+ri+'" maxlength="20">'+
-        '<button data-act="add" data-b="'+bi+'" data-r="'+ri+'">추가</button></span>'+
-        '</div></div>';
-    }).join('');
-    return '<article class="block"><header><strong>'+blk.from+'~'+blk.to+'일차</strong>'+
-      '<span>'+escHtml(blk.ageFrom)+'~'+escHtml(blk.ageTo)+'</span></header>'+rows+'</article>';
-  }).join('');
-}
-document.getElementById('planStage').addEventListener('click',function(e){
-  var btn = e.target.closest('button[data-stage]');
-  if(!btn) return;
-  planStage = btn.dataset.stage;
-  document.querySelectorAll('#planStage button').forEach(function(b){
-    b.classList.toggle('on', b===btn);
-  });
-  renderPlan();
-});
-document.getElementById('planBlocks').addEventListener('click',function(e){
-  var btn = e.target.closest('button[data-act]');
-  if(!btn) return;
-  var b = +btn.dataset.b, r = +btn.dataset.r;
-  if(btn.dataset.act==='del'){
-    myPlan[planStage][b].rows[r].items.splice(+btn.dataset.i,1);
-    savePlan(); renderPlan();
-    track('plan_edit',{stage:planStage, action:'remove'});
-  } else if(btn.dataset.act==='add'){
-    var input = btn.parentElement.querySelector('input');
-    addItem(b,r,input);
-  }
-});
-document.getElementById('planBlocks').addEventListener('keydown',function(e){
-  if(e.key==='Enter' && e.target.tagName==='INPUT'){
-    e.preventDefault();
-    addItem(+e.target.dataset.b, +e.target.dataset.r, e.target);
-  }
-});
-function addItem(b,r,input){
-  var v = input.value.trim();
-  if(!v) return;
-  myPlan[planStage][b].rows[r].items.push(v);
-  savePlan(); renderPlan();
-  track('plan_edit',{stage:planStage, action:'add'});
-}
-function planText(){
-  var lines = ['[수연이네 이유식] 내 '+STAGE_NAMES[planStage]+' 식단표',''];
-  myPlan[planStage].forEach(function(blk){
-    lines.push(blk.from+'~'+blk.to+'일차 ('+blk.ageFrom+'~'+blk.ageTo+')');
-    blk.rows.forEach(function(row){
-      lines.push('· '+row.label+': '+(row.items.join(', ')||'없음'));
-    });
-    lines.push('');
-  });
-  lines.push('suyenini.vercel.app/baby');
-  return lines.join('\n');
-}
-document.getElementById('planShare').addEventListener('click',function(){
-  var text = planText();
-  track('plan_share',{stage:planStage});
-  if(navigator.share){
-    navigator.share({title:'내 이유식 식단표', text:text}).catch(function(){});
-  } else {
-    copyText(text);
-  }
-});
-document.getElementById('planCopy').addEventListener('click',function(){
-  copyText(planText());
-  track('plan_share',{stage:planStage, method:'copy'});
-});
-function copyText(text){
-  function done(){ savePlan('복사됐어요 ✓'); }
-  if(navigator.clipboard && navigator.clipboard.writeText){
-    navigator.clipboard.writeText(text).then(done).catch(function(){ fallback(); });
-  } else fallback();
-  function fallback(){
-    var ta = document.createElement('textarea');
-    ta.value = text; document.body.appendChild(ta);
-    ta.select(); try{ document.execCommand('copy'); }catch(e){}
-    ta.remove(); done();
-  }
-}
-document.getElementById('planReset').addEventListener('click',function(){
-  if(!confirm(STAGE_NAMES[planStage]+' 식단표를 처음 수연이네 식단표로 되돌릴까요?')) return;
-  myPlan[planStage] = defaultPlan()[planStage];
-  savePlan('처음 식단표로 되돌렸어요 ✓');
-  renderPlan();
-  track('plan_reset',{stage:planStage});
-});
-document.getElementById('planPrint').addEventListener('click',function(){
-  track('plan_share',{stage:planStage, method:'print'});
-  window.print();
-});
-window.addEventListener('beforeprint',function(){
-  var t=document.getElementById('printTitle');
-  if(t) t.textContent='[수연이네 이유식] 내 '+STAGE_NAMES[planStage]+' 식단표';
-});
-renderPlan();
-
-// 이유식 매니저 (localStorage만 사용, 로그인·서버 없음)
-var MGR_KEY = 'suyenini-baby-manager-v1';
-var mgrState = mgrLoad();
-function mgrLoad(){
-  try{
-    var sv = JSON.parse(localStorage.getItem(MGR_KEY) || 'null');
-    if(sv && typeof sv === 'object') return {baby: sv.baby||{birth:'',start:''}, tried: sv.tried||{}, allergy: sv.allergy||{}, done: sv.done||{}};
-  }catch(e){}
-  return {baby:{birth:'',start:''}, tried:{}, allergy:{}, done:{}};
-}
-function mgrSave(){
-  try{ localStorage.setItem(MGR_KEY, JSON.stringify(mgrState)); }catch(e){}
-}
-function mgrParseDate(str){
-  if(!str) return null;
-  var p = String(str).split('-');
-  if(p.length !== 3) return null;
-  var d = new Date(+p[0], +p[1]-1, +p[2]);
-  return isNaN(d.getTime()) ? null : d;
-}
-function mgrDayNum(d){ return Math.floor(new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime()/86400000); }
-function mgrTodayISO(){
-  var n = new Date();
-  return n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0');
-}
-function mgrNums(){
-  var today = mgrDayNum(new Date());
-  var start = mgrParseDate(mgrState.baby.start);
-  var birth = mgrParseDate(mgrState.baby.birth);
-  var age = birth ? (today - mgrDayNum(birth)) : null;
-  if(age !== null && age < 0) age = null;
-  return {day: start ? (today - mgrDayNum(start) + 1) : null, age: age};
-}
-function mgrBlockForDay(day){
-  if(!day || day < 1 || day > 180) return null;
-  var stages = ['early','mid','late'];
-  for(var i=0;i<stages.length;i++){
-    var arr = PLAN[stages[i]];
-    for(var j=0;j<arr.length;j++){
-      if(day >= arr[j].from && day <= arr[j].to) return {stage:stages[i], index:j, blk:arr[j]};
-    }
-  }
-  return null;
-}
-function mgrAllNew(){
-  var out = [];
-  ['early','mid','late'].forEach(function(st){
-    PLAN[st].forEach(function(blk){
-      (blk.new||[]).forEach(function(n){
-        var item = n.split('|').slice(1).join('|');
-        if(item && out.indexOf(item) < 0) out.push(item);
-      });
-    });
-  });
-  return out;
-}
-function mgrAllergy(item){
-  try{
-    if(typeof mgrState === 'undefined' || !mgrState || !mgrState.allergy) return null;
-    return mgrState.allergy[item] || null;
-  }catch(e){ return null; }
-}
-function openManagerAllergy(item){
-  switchPanel('manager');
-  setTimeout(function(){
-    var tried=document.getElementById('mgrTried');
-    if(!tried)return;
-    var btns=tried.querySelectorAll('[data-mgr-alg]');
-    for(var i=0;i<btns.length;i++){
-      if(btns[i].dataset.mgrAlg===item){
-        btns[i].scrollIntoView({behavior:'smooth',block:'center'});
-        btns[i].click();
-        return;
-      }
-    }
-  },120);
-}
-function mgrBlockItems(blk){
-  var out = [];
-  blk.rows.forEach(function(row){
-    var items = row.items ? row.items.slice() : row.perDay.reduce(function(a,p){ return a.concat(p.items); },[]);
-    items.forEach(function(it){ if(out.indexOf(it) < 0) out.push(it); });
-  });
-  return out;
-}
-function mgrWeekItems(){
-  var nums = mgrNums();
-  if(nums.day === null) return null;
-  var startDay = nums.day < 1 ? 1 : nums.day;
-  var endDay = nums.day < 1 ? 7 : Math.min(180, nums.day + 6);
-  if(nums.day > 180) return {startDay:0, endDay:0, items:[]};
-  var items = [];
-  for(var d = startDay; d <= endDay; d++){
-    var b = mgrBlockForDay(d);
-    if(!b) continue;
-    mgrBlockItems(b.blk).forEach(function(it){ if(items.indexOf(it) < 0) items.push(it); });
-  }
-  return {startDay:startDay, endDay:endDay, items:items};
-}
-function mgrRenderToday(){
-  var el = document.getElementById('mgrToday');
-  if(!el) return;
-  var nums = mgrNums();
-  if(nums.day === null){
-    el.innerHTML = '<p class="big">오늘의 식단을 보려면 시작일을 등록해주세요</p>'+
-      '<p class="sub2">아래 아기 정보에서 이유식 시작일을 넣으면 오늘 몇 일차인지, 오늘 뭘 먹는지 바로 보여줘요.</p>';
-    return;
-  }
-  if(nums.day < 1){
-    el.innerHTML = '<p class="big">이유식 시작까지 D-'+(1-nums.day)+'일</p>'+
-      '<p class="sub2">시작일 '+escHtml(mgrState.baby.start)+(nums.age!==null?' · '+nums.age+'일':'')+'</p>';
-    return;
-  }
-  if(nums.day > 180){
-    el.innerHTML = '<p class="big">180일 식단을 모두 마쳤어요</p>'+
-      '<p class="sub2">오늘은 이유식 '+nums.day+'일차'+(nums.age!==null?' · '+nums.age+'일':'')+' · 완주를 축하해요!</p>'+
-      '<p class="sub2">이제 가족 밥상으로 — <a href="/?q=솥밥">솥밥 보기</a> · <a href="/?type=국·찌개">국·찌개 보기</a> · <a href="https://cafe.naver.com/f-e/cafes/31753628/articles/2019" target="_blank" rel="noopener">카페 글: 유아식은 어떻게 해야할까?</a></p>';
-    return;
-  }
-  var b = mgrBlockForDay(nums.day);
-  var rows = b.blk.rows.map(function(row){
-    var items = row.items ? row.items.slice() : row.perDay.reduce(function(a,p){ return a.concat(p.items); },[]);
-    items = items.filter(function(v,i){ return items.indexOf(v)===i; });
-    return '<div><b>'+escHtml(row.label)+'</b> '+items.map(escHtml).join(', ')+'</div>';
-  }).join('');
-  el.innerHTML = '<p class="big">오늘은 이유식 '+nums.day+'일차'+(nums.age!==null?' ('+nums.age+'일)':'')+'</p>'+
-    '<p class="sub2">'+STAGE_NAMES[b.stage]+' · '+b.blk.from+'~'+b.blk.to+'일차 · '+escHtml(b.blk.ageFrom)+'~'+escHtml(b.blk.ageTo)+'</p>'+
-    '<div class="rows">'+rows+'</div>'+
-    '<button type="button" class="cta" data-mgr-open="'+b.stage+':'+b.index+'">세부 식단 보기</button>';
-}
-/* ---- 이유식 탭 개선 1차 (2026-12-17): 개월 선택 + 오늘의 이유식 카드 ---- */
-var MONTH_KEY='suyenini-baby-month';
-var MONTH_STAGE={6:'early',7:'early',8:'mid',9:'mid',10:'late',11:'late'};
-function monthStage(m){ return m==='after' ? 'late' : (MONTH_STAGE[+m]||'early'); }
-function monthLabel(m){ return m==='after' ? '돌 이후' : (+m)+'개월'; }
-function ageStage(age){
-  if(age===null||age<240)return 'early';
-  if(age<300)return 'mid';
-  return 'late';
-}
-function renderMonthPick(){
-  var wrap=document.getElementById('monthPick');
-  if(!wrap)return;
-  var nums=mgrNums();
-  if(mgrState.baby.birth && nums.age!==null){
-    wrap.hidden=true;
-    switchPanel(ageStage(nums.age));
-    if(nums.age>=360)showAfter180();
-    return;
-  }
-  wrap.hidden=false;
-  var saved=null;
-  try{ saved=localStorage.getItem(MONTH_KEY); }catch(e){}
-  if(saved){
-    var st=monthStage(saved);
-    wrap.innerHTML='<div class="month-saved">'+escHtml(monthLabel(saved))+' · '+STAGE_NAMES[st]+' <button type="button" id="monthChange">바꾸기</button></div>';
-    switchPanel(st);
-    if(saved==='after')showAfter180();
-    document.getElementById('monthChange').addEventListener('click',function(){
-      try{ localStorage.removeItem(MONTH_KEY); }catch(e){}
-      renderMonthPick();
-    });
-    return;
-  }
-  var months=[6,7,8,9,10,11,'after'];
-  wrap.innerHTML='<p class="month-q">우리 아기 지금 몇 개월이에요?</p><div class="month-btns">'+
-    months.map(function(m){ return '<button type="button" class="month-btn" data-m="'+m+'">'+monthLabel(m)+'</button>'; }).join('')+'</div>';
-  wrap.querySelectorAll('.month-btn').forEach(function(b){
-    b.addEventListener('click',function(){
-      var m=b.dataset.m;
-      try{ localStorage.setItem(MONTH_KEY, m); }catch(e){}
-      track('baby_month_pick',{month: m==='after'?'after':+m});
-      renderMonthPick();
-      var inp=document.getElementById('topStartInput');
-      if(inp){
-        inp.classList.add('hl');
-        setTimeout(function(){ inp.classList.remove('hl'); }, 3000);
-      }
-    });
-  });
-}
-function mgrRenderTopToday(){
-  var el=document.getElementById('topToday');
-  if(!el)return;
-  var nums=mgrNums();
-  if(nums.day===null){
-    el.innerHTML='<div class="top-today"><p class="big">이유식 시작일을 넣으면 오늘 뭘 먹을지 알려드려요</p>'+
-      '<div class="top-start-row"><input type="date" id="topStartInput" aria-label="이유식 시작일"><button type="button" class="cta" id="topStartSave">저장</button></div>'+
-      '<p class="sub2">시작일만 넣으면 돼요. 생년월일은 매니저에서 나중에 넣어도 돼요.</p></div>';
-    document.getElementById('topStartSave').addEventListener('click',function(){
-      var v=document.getElementById('topStartInput').value;
-      if(!v){ document.getElementById('topStartInput').focus(); return; }
-      mgrState.baby.start=v;
-      mgrSave(); mgrRenderAll();
-      track('manager_save',{what:'start_top'});
-    });
-    return;
-  }
-  if(nums.day<1){
-    el.innerHTML='<div class="top-today"><p class="big">이유식 시작까지 D-'+(1-nums.day)+'일</p>'+
-      '<p class="sub2">시작일 '+escHtml(mgrState.baby.start)+(nums.age!==null?' · '+nums.age+'일':'')+'</p></div>';
-    return;
-  }
-  if(nums.day>180){
-    el.innerHTML='<div class="top-today"><p class="big">180일 식단을 모두 마쳤어요</p>'+
-      '<p class="sub2">오늘은 이유식 '+nums.day+'일차'+(nums.age!==null?' · '+nums.age+'일':'')+' · 완주를 축하해요!</p></div>';
-    showAfter180();
-    return;
-  }
-  var b=mgrBlockForDay(nums.day);
-  if(!b){ el.innerHTML=''; return; }
-  var base=b.blk.rows[0];
-  var baseItems=base ? (base.items ? base.items.slice() : base.perDay.reduce(function(a,p){ return a.concat(p.items); },[])) : [];
-  baseItems=baseItems.filter(function(v,i){ return baseItems.indexOf(v)===i; });
-  var muk=((HUIMINI_MUKBANG[b.stage]||[])[b.index]||[]);
-  var mukToday=null;
-  for(var i=0;i<muk.length;i++){ if(HUIMINI_DAY[muk[i]]===nums.day){ mukToday=muk[i]; break; } }
-  if(!mukToday&&muk.length)mukToday=muk[0];
-  var mukBtn=mukToday?'<a class="mukbang-btn" href="https://www.instagram.com/reel/'+mukToday+'/" target="_blank" rel="noopener" data-muk="'+mukToday+'">휴이 먹는 릴스</a>':'';
-  el.innerHTML='<div class="top-today"><p class="big">오늘은 이유식 '+nums.day+'일차'+(baseItems.length?' · '+escHtml(baseItems.join('+')):'')+'</p>'+
-    '<p class="sub2">'+STAGE_NAMES[b.stage]+' · '+b.blk.from+'~'+b.blk.to+'일차 · '+escHtml(b.blk.ageFrom)+'~'+escHtml(b.blk.ageTo)+'</p>'+
-    '<div class="top-today-btns"><button type="button" class="cta" data-top-open="'+b.stage+':'+b.index+'">세부 식단 보기</button>'+mukBtn+'</div></div>';
-  var ob=el.querySelector('[data-top-open]');
-  if(ob)ob.addEventListener('click',function(){
-    var p=ob.dataset.topOpen.split(':');
-    track('baby_today_open',{stage:p[0], block:p[1]});
-    openCal(p[0], +p[1]);
-  });
-  var mb=el.querySelector('[data-muk]');
-  if(mb)mb.addEventListener('click',function(){ track('huimini_mukbang_click',{reel:mb.dataset.muk}); });
-}
-/* ---- 이유식 탭 개선 2차 (2026-12-17): 180일 이후 가족 밥상 ---- */
-function showAfter180(){
-  var el=document.getElementById('after180');
-  if(!el)return;
-  el.hidden=false;
-  el.innerHTML='<div class="top-today"><p class="big">이제 가족 밥상으로</p>'+
-    '<p class="sub2">수연이네가 아이들이랑 같이 먹는 레시피예요.</p>'+
-    '<div class="top-today-btns"><a class="cta" href="/?q=솥밥">솥밥 보기</a>'+
-    '<a class="cta ghost" href="/?type=국·찌개">국·찌개 보기</a></div>'+
-    '<p class="after180-cafe"><a href="https://cafe.naver.com/f-e/cafes/31753628/articles/2019" target="_blank" rel="noopener">카페 글: 유아식은 어떻게 해야할까?</a></p></div>';
-}
-function mgrRenderProgress(){
-  var el = document.getElementById('mgrProgress');
-  if(!el) return;
-  var doneBlocks = Object.keys(mgrState.done).filter(function(k){ return mgrState.done[k]; }).length;
-  var doneDays = doneBlocks * 3;
-  var pct = Math.round(doneDays/180*100);
-  el.innerHTML = '<p class="txt">식단 진행률 '+doneDays+'/180일 · '+pct+'%</p>'+
-    '<div class="mgr-bar"><div class="mgr-bar-fill" style="width:'+pct+'%"></div></div>';
-}
-function mgrRenderDone(){
-  var el = document.getElementById('mgrDone');
-  if(!el) return;
-  el.innerHTML = ['early','mid','late'].map(function(st){
-    var rows = PLAN[st].map(function(blk, i){
-      var key = st+':'+i;
-      var label = (blk.new||[]).map(function(n){ return n.split('|').slice(1).join('|'); })
-        .filter(function(v,i,a){ return a.indexOf(v)===i; }).join(', ') || mgrBlockItems(blk)[0] || '';
-      var done = !!mgrState.done[key];
-      return '<label class="mgr-done-row'+(done?' done':'')+'"><input type="checkbox" data-mgr-done="'+key+'"'+(done?' checked':'')+'><span class="d">'+blk.from+'~'+blk.to+'일</span><span class="it">'+escHtml(label)+'</span></label>';
-    }).join('');
-    return '<p class="mgr-done-stage">'+STAGE_NAMES[st]+' ('+PLAN[st][0].from+'~'+PLAN[st][PLAN[st].length-1].to+'일차)</p><div class="mgr-done-grid">'+rows+'</div>';
-  }).join('');
-}
-function mgrRenderTried(){
-  var el = document.getElementById('mgrTried');
-  if(!el) return;
-  var items = mgrAllNew();
-  var triedCnt = items.filter(function(it){ return mgrState.tried[it]; }).length;
-  var cntEl = document.getElementById('mgrTriedCnt');
-  if(cntEl) cntEl.textContent = '먹어본 재료 '+triedCnt+'/'+items.length+'개 · 반응이 있는 재료는 빨간 표시가 떠요.';
-  el.innerHTML = items.map(function(it){
-    var alg = mgrAllergy(it);
-    return '<div class="mgr-tried-row'+(mgrState.tried[it]?' tried':'')+'">'+
-      '<input type="checkbox" data-mgr-tried="'+escHtml(it)+'"'+(mgrState.tried[it]?' checked':'')+' aria-label="'+escHtml(it)+' 먹어봄">'+
-      '<span class="nm">'+escHtml(it)+'</span>'+
-      (alg ? '<span class="mgr-alg-badge" title="'+escHtml(alg.note+' · '+alg.date)+'">반응 있음</span>' : '')+
-      '<button type="button" class="mgr-alg-btn" data-mgr-alg="'+escHtml(it)+'">'+(alg?'반응 보기':'반응 기록')+'</button>'+
-      '</div>';
-  }).join('');
-}
-function mgrRenderShop(){
-  var el = document.getElementById('mgrShop');
-  var hint = document.getElementById('mgrShopHint');
-  if(!el) return;
-  var nums = mgrNums();
-  if(nums.day === null){
-    if(hint) hint.textContent = '이유식 시작일을 등록하면 오늘부터 7일 동안 필요한 재료가 나와요.';
-    el.innerHTML = '';
-    return;
-  }
-  if(nums.day > 180){
-    if(hint) hint.textContent = '180일 식단을 마쳤어요. 장보기 목록이 없어요.';
-    el.innerHTML = '';
-    return;
-  }
-  var w = mgrWeekItems();
-  if(hint) hint.textContent = '오늘('+nums.day+'일차)부터 '+w.endDay+'일차까지 · 재료 '+w.items.length+'가지';
-  el.innerHTML = w.items.map(function(it){
-    var alg = mgrAllergy(it);
-    return '<label><input type="checkbox" data-mgr-shop="'+escHtml(it)+'"><span class="nm">'+escHtml(it)+'</span>'+(alg?'<b class="algbadge" title="'+escHtml(alg.note+' · '+alg.date)+'">!</b>':'')+babyCoupangBtn(it)+'</label>';
-  }).join('');
-}
-function mgrRenderAll(){
-  mgrRenderToday(); mgrRenderTopToday(); mgrRenderProgress(); mgrRenderDone(); mgrRenderTried(); mgrRenderShop();
-  var b = document.getElementById('mgrBirth'), s = document.getElementById('mgrStart');
-  if(b) b.value = mgrState.baby.birth || '';
-  if(s) s.value = mgrState.baby.start || '';
-}
-function mgrAlgFormHTML(it){
-  var alg = mgrAllergy(it);
-  return '<div class="mgr-alg-form" data-alg-form="'+escHtml(it)+'">'+
-    '<input type="text" maxlength="60" placeholder="예: 입 주변 발진, 설사" value="'+escHtml(alg?alg.note:'')+'">'+
-    '<div class="row"><button type="button" class="save" data-alg-act="save">저장</button>'+
-    '<button type="button" data-alg-act="cancel">취소</button>'+
-    (alg ? '<button type="button" data-alg-act="del">기록 삭제</button>' : '')+'</div>'+
-    (alg ? '<p class="note">기록됨: '+escHtml(alg.date)+'</p>' : '<p class="note">날짜는 오늘('+mgrTodayISO()+')로 자동 기록돼요.</p>')+
-    '</div>';
-}
-document.getElementById('mgrSaveBaby').addEventListener('click',function(){
-  var b = document.getElementById('mgrBirth').value;
-  var s = document.getElementById('mgrStart').value;
-  if(!s){ document.getElementById('mgrBabyMsg').textContent = '이유식 시작일을 먼저 넣어주세요.'; return; }
-  mgrState.baby = {birth:b||'', start:s};
-  mgrSave(); mgrRenderAll();
-  document.getElementById('mgrBabyMsg').textContent = '저장됐어요 ✓';
-  setTimeout(function(){ var m=document.getElementById('mgrBabyMsg'); if(m) m.textContent=''; }, 2000);
-  track('manager_save',{what:'baby'});
-});
-/* ---- 기록 백업 (2026-12-17): 링크로 기록 옮기기, 서버·로그인 없음 ---- */
-function mgrBackupUrl(){
-  var data={v:1, mgr:mgrState, plan:myPlan};
-  var json=JSON.stringify(data);
-  var b64=btoa(unescape(encodeURIComponent(json))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
-  return location.origin+'/baby#restore='+b64;
-}
-document.getElementById('mgrBackupCopy').addEventListener('click',function(){
-  var url=mgrBackupUrl();
-  var msg=document.getElementById('mgrBackupMsg');
-  var done=function(){ if(msg){ msg.textContent='복사됐어요 ✓'; setTimeout(function(){ msg.textContent=''; },2000); } };
-  var fallback=function(){
-    var ta=document.createElement('textarea'); ta.value=url; document.body.appendChild(ta);
-    ta.select(); try{ document.execCommand('copy'); }catch(e){} ta.remove(); done();
-  };
-  if(navigator.clipboard&&navigator.clipboard.writeText){
-    navigator.clipboard.writeText(url).then(function(){ done(); track('manager_save',{what:'backup_link'}); }).catch(function(){ fallback(); track('manager_save',{what:'backup_link'}); });
-  }else{ fallback(); track('manager_save',{what:'backup_link'}); }
-});
-document.getElementById('panel-manager').addEventListener('click',function(e){
-  var open = e.target.closest('[data-mgr-open]');
-  if(open){
-    var p = open.dataset.mgrOpen.split(':');
-    openCal(p[0], +p[1]);
-    return;
-  }
-  var ab = e.target.closest('[data-mgr-alg]');
-  if(ab){
-    var it = ab.dataset.mgrAlg;
-    var tried = document.getElementById('mgrTried');
-    var old = tried.querySelector('.mgr-alg-form');
-    if(old && old.dataset.algForm === it){ old.remove(); return; }
-    if(old) old.remove();
-    var row = ab.closest('.mgr-tried-row');
-    var wrap = document.createElement('div');
-    wrap.innerHTML = mgrAlgFormHTML(it);
-    row.parentNode.insertBefore(wrap.firstChild, row.nextSibling);
-    var inp = tried.querySelector('.mgr-alg-form input');
-    if(inp) inp.focus();
-    return;
-  }
-  var act = e.target.closest('[data-alg-act]');
-  if(act){
-    var form = act.closest('.mgr-alg-form');
-    var it2 = form.dataset.algForm;
-    if(act.dataset.algAct === 'save'){
-      var v = form.querySelector('input').value.trim();
-      if(!v){ form.querySelector('input').focus(); return; }
-      mgrState.allergy[it2] = {note:v, date:mgrTodayISO()};
-      mgrSave(); mgrRenderTried(); mgrRenderShop();
-      track('manager_save',{what:'allergy'});
-    } else if(act.dataset.algAct === 'del'){
-      delete mgrState.allergy[it2];
-      mgrSave(); mgrRenderTried(); mgrRenderShop();
-    }
-    form.remove();
-    return;
-  }
-  if(e.target.id === 'mgrShopCopy'){
-    var w = mgrWeekItems();
-    if(!w || !w.items.length) return;
-    var lines = ['[수연이네 이유식] 장보기 ('+w.startDay+'~'+w.endDay+'일차)',''];
-    w.items.forEach(function(it){ lines.push('· '+it); });
-    lines.push(''); lines.push('suyenini.co.kr/baby');
-    var text = lines.join('\n');
-    var msg = document.getElementById('mgrShopMsg');
-    var done = function(){ if(msg){ msg.textContent='복사됐어요 ✓'; setTimeout(function(){ msg.textContent=''; }, 2000); } };
-    if(navigator.clipboard && navigator.clipboard.writeText){
-      navigator.clipboard.writeText(text).then(done).catch(function(){
-        var ta=document.createElement('textarea'); ta.value=text; document.body.appendChild(ta);
-        ta.select(); try{ document.execCommand('copy'); }catch(err){} ta.remove(); done();
-      });
-    } else {
-      var ta=document.createElement('textarea'); ta.value=text; document.body.appendChild(ta);
-      ta.select(); try{ document.execCommand('copy'); }catch(err){} ta.remove(); done();
-    }
-    track('manager_save',{what:'shoplist_copy'});
-    return;
-  }
-});
-document.getElementById('panel-manager').addEventListener('change',function(e){
-  var t = e.target;
-  if(t.dataset.mgrDone !== undefined){
-    var key = t.dataset.mgrDone;
-    if(t.checked) mgrState.done[key] = true; else delete mgrState.done[key];
-    mgrSave(); mgrRenderProgress();
-    t.closest('.mgr-done-row').classList.toggle('done', t.checked);
-    return;
-  }
-  if(t.dataset.mgrTried !== undefined){
-    var it = t.dataset.mgrTried;
-    if(t.checked) mgrState.tried[it] = true; else delete mgrState.tried[it];
-    mgrSave();
-    t.closest('.mgr-tried-row').classList.toggle('tried', t.checked);
-    var items = mgrAllNew();
-    var cnt = items.filter(function(x){ return mgrState.tried[x]; }).length;
-    var cntEl = document.getElementById('mgrTriedCnt');
-    if(cntEl) cntEl.textContent = '먹어본 재료 '+cnt+'/'+items.length+'개 · 반응이 있는 재료는 빨간 표시가 떠요.';
-    return;
-  }
-  if(t.dataset.mgrShop !== undefined){
-    t.closest('label').classList.toggle('checked', t.checked);
-    return;
-  }
-});
-mgrRenderAll();
-renderMonthPick();
 
 /* 가이드 카드 펼침 + 쿠팡 클릭 측정 */
 document.querySelectorAll('.guide-card').forEach(function(c){
@@ -1671,31 +1049,11 @@ document.addEventListener('click',function(e){
   openCal(st, bi);
 })();
 
-/* 기록 백업 링크로 들어온 경우: /baby#restore=... */
+/* 기록 백업 링크는 매니저 페이지에서 불러옵니다: /baby#restore=... -> /baby/manager#restore=... */
 (function(){
-  var m=window.location.hash.match(/^#restore=([A-Za-z0-9\-_]+)$/);
+  var m=location.hash.match(/^#restore=(.+)$/);
   if(!m)return;
-  var data=null;
-  try{
-    var json=decodeURIComponent(escape(atob(m[1].replace(/-/g,'+').replace(/_/g,'/'))));
-    data=JSON.parse(json);
-  }catch(e){ return; }
-  if(!data||!data.mgr)return;
-  if(!confirm('이 기록을 불러올까요? 이 폰에 저장된 이유식 기록이 새 기록으로 바뀝니다.')){
-    history.replaceState(null,'',location.pathname);
-    return;
-  }
-  mgrState={baby:(data.mgr.baby||{birth:'',start:''}), tried:(data.mgr.tried||{}), allergy:(data.mgr.allergy||{}), done:(data.mgr.done||{})};
-  mgrSave();
-  if(data.plan&&data.plan.early&&data.plan.mid&&data.plan.late){
-    myPlan=data.plan;
-    savePlan();
-    renderPlan();
-  }
-  mgrRenderAll();
-  renderMonthPick();
-  history.replaceState(null,'',location.pathname);
-  alert('기록을 불러왔어요 ✓');
+  location.replace('/baby/manager#restore='+m[1]);
 })();
 
 </script>

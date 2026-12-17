@@ -236,6 +236,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://suyenini.co.kr/baby/manager</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://suyenini.co.kr/book</loc>
     <lastmod>2026-12-16</lastmod>
     <changefreq>weekly</changefreq>

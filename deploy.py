@@ -132,6 +132,9 @@ def build():
     baby_src = f"{BASE}/baby"
     if os.path.exists(f"{BASE}/baby.html") and os.path.isdir(baby_src):
         copy_page(f"{BASE}/baby.html", "baby.html", names)
+        # baby manager page: baby-manager.html -> /baby/manager (2026-12-17 분리)
+        if os.path.exists(f"{BASE}/baby-manager.html"):
+            copy_page(f"{BASE}/baby-manager.html", "baby-manager.html", names)
         for f in sorted(os.listdir(baby_src)):
             if f.lower().endswith((".pdf", ".jpg", ".png")):
                 shutil.copy(os.path.join(baby_src, f), os.path.join(SITE, f))
