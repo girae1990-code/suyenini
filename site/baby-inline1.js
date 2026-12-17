@@ -142,7 +142,10 @@ function babyCoupangUrl(item){
     +'&brand=&offerCondition=&rating=0&isChannel=false'
     +'&lptag='+BABY_CP_PID+'&subchannel='+BABY_CP_PID;
 }
+/* 2026-12-17 이유식 쿠팡 링크 제거: 클릭이 저조해 /baby에서 버튼을 안 보이게 함.
+   다시 켜려면 아래 return '' 한 줄을 지우면 됨. */
 function babyCoupangBtn(item){
+  return '';
   var u=babyCoupangUrl(item);
   if(!u)return '';
   return ' <a class="cp-link" href="'+u+'" target="_blank" rel="noopener sponsored" data-cp="'+escHtml(item)+'">쿠팡 ↗</a>';
