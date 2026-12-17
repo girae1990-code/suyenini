@@ -370,6 +370,7 @@ var COUPANG_OFFICIAL_PRODUCTS={
   "가지":"https://link.coupang.com/a/jsO15U7sNE",
   "감자":"https://link.coupang.com/a/jsOELj6yaa",
   "깻잎":"https://link.coupang.com/a/jsO2LRc8gC",
+  "굴소스":"https://link.coupang.com/a/jx0DgdzA4G",
   "당근":"https://link.coupang.com/a/jsOGimPxL2",
   "대파":"https://link.coupang.com/a/jsODilKTAW",
   "맛술":"https://link.coupang.com/a/jsO5E3Fjl6",
