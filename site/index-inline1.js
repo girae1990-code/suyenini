@@ -1668,7 +1668,7 @@ $('fabSearch').addEventListener('click',function(){
   applyView();
 })();
 /* 유튜브 섹션: 채널 @su_ye_nini, 2026-12-15 확인 데이터 */
-var YT={"latest":[{"id":"tJi8kj7QAs4","title":"아내에게 사랑받는 법? 생각보다 간단합니다😉 | 남편용 초간단 레시피","views":"3.1만","date":"3일 전"},{"id":"Jd9wCAtGzUo","title":"생후 2주 신생아 현실 육아.. 여섯째를 낳아달라고?💦 | 맘마존•수유꿀템•오남매 육아","views":"6.6만","date":"10일 전"}],"popular":[{"id":"iHnWRk0D-HI","title":"벽난로에 다락방까지! 오남매 육아에 최적화 된 단독 주택🏡 | 수연이네 집들이","views":"77만","date":"1개월 전"},{"id":"4tPhsF3Dewo","title":"아들 셋 키우며 처음 겪는 일들😅 딸과의 젠더리빌💙🩷 | 다섯째 젠더리빌","views":"21만","date":"5개월 전"}],"educational":[{"id":"rkcAzkFFvLc","title":"1살 아기에게도 필요한 성교육? 영유아 성고민 전부 물어보고 왔습니다!👶🏻","views":"8.2만","date":"8개월 전"},{"id":"dDVX9exhgGg","title":"아이를 위한 필수 영상‼️ 소아질병 예방부터 대처법까지! | 유치 관리•포경수술•성조숙증•응급실 가는 기준","views":"3.7만","date":"6개월 전"}]};
+var YT={"latest":[{"id":"ANwO-LwMu8k","title":"오남매 월동 준비 완료! 귀여운 겨울옷 가득 쇼핑했어요🤗🛒","views":"160","date":"오늘"},{"id":"tJi8kj7QAs4","title":"아내에게 사랑받는 법? 생각보다 간단합니다😉 | 남편용 초간단 레시피","views":"3.4만","date":"7일 전"}],"popular":[{"id":"iHnWRk0D-HI","title":"벽난로에 다락방까지! 오남매 육아에 최적화 된 단독 주택🏡 | 수연이네 집들이","views":"77만","date":"1개월 전"},{"id":"4tPhsF3Dewo","title":"아들 셋 키우며 처음 겪는 일들😅 딸과의 젠더리빌💙🩷 | 다섯째 젠더리빌","views":"21만","date":"5개월 전"}],"educational":[{"id":"rkcAzkFFvLc","title":"1살 아기에게도 필요한 성교육? 영유아 성고민 전부 물어보고 왔습니다!👶🏻","views":"8.2만","date":"8개월 전"},{"id":"dDVX9exhgGg","title":"아이를 위한 필수 영상‼️ 소아질병 예방부터 대처법까지! | 유치 관리•포경수술•성조숙증•응급실 가는 기준","views":"3.7만","date":"6개월 전"}]};
 var YT_ROWS=[["latest","최신 영상"],["popular","조회수 높은 영상"],["educational","전문가 Q&A"]];
 var YT_META={pre:"조회수 ",post:""};
 function ytCard(v){
