@@ -685,9 +685,7 @@ function scaleVal(v,unit,f){
 }
 var SCALE_PRE='スプーン|スプーン|カップ|お玉';
 var SCALE_SUF='人分|個|枚|羽|尾|本|玉|株|丁|かけ|袋|缶|房|束|切れ|パック|つかみ|kg|ml|L|l|g';
-function scaleItem(text,serv){
-if(!serv||serv===6)return text;
-var f=serv/6;
+function scaleItem(text,serv,base){base=base||6;if(!serv||serv===base)return text;var f=serv/base;
 var done=[];
 function keep(str){done.push(str);return ''+(done.length-1)+'';}
 var out=String(text);
@@ -713,9 +711,7 @@ return out.replace(/(\d+)/g,function(m,i){return done[+i];});
 }
 // 作り方の手順内の分量調整：時間（分・時間・秒）、温度（度）、人分の基準、等分は変えない
 var STEP_SUF='個|枚|羽|尾|本|玉|株|丁|かけ|袋|缶|房|束|パック|つかみ|kg|ml|L|l|g';
-function scaleStep(text,serv){
-if(!serv||serv===6)return text;
-var f=serv/6;
+function scaleStep(text,serv,base){base=base||6;if(!serv||serv===base)return text;var f=serv/base;
 var done=[];
 function keep(str){done.push(str);return '\uE000'+(done.length-1)+'\uE001';}
 var out=String(text);
@@ -741,15 +737,28 @@ out=out.replace(new RegExp('(約\\s*)?(\\d+(?:\\.\\d+)?)\\s*('+STEP_SUF+')','g')
 function(m,approx,v,u){return keep('約'+scaleVal(parseFloat(v),u,f));});
 return out.replace(/\uE000(\d+)\uE001/g,function(m,i){return done[+i];});
 }
-function servUI(){
-var opts=[2,3,4,6];
+
+function baseServ(r){
+  var m=String((r&&r.servings)||'').match(/(\d+)\s*(?:servings?|인분)/);
+  if(m)return parseInt(m[1],10);
+  var items=[];
+  ((r&&r.groups)||[]).forEach(function(g){items=items.concat(g.items||[]);});
+  for(var i=0;i<items.length;i++){
+    var t=String(items[i].text||items[i]).trim();
+    var mm=t.match(/^\(?\s*(?:for|based on|para|pour|für|untuk|cho|สำหรับ)?\s*(\d+)\s*(?:인분\s*기준|인분|人分|servings?|portions?|porciones|porções|porsi|份|เสิร์ฟ|khẩu phần)\s*\)?$/i);
+    if(mm)return parseInt(mm[1],10);
+  }
+  return 6;
+}
+function servUI(base){
+base=base||6;var opts=[2,3,4,6];if(opts.indexOf(base)<0)opts.push(base);opts.sort(function(a,b){return a-b;});
 var btns=opts.map(function(n){
 return '<button type="button" data-serv="'+n+'" aria-pressed="'+(S.serv===n)+'">'
-+n+'人分'+(n===6?'（元の量）':'')+'</button>';
++n+'人分'+(n===base?'（元の量）':'')+'</button>';
 }).join('');
 return '<div class="serv"><p class="serv-label">人数に合わせて調整</p>'
 +'<div class="serv-btns" role="group" aria-label="人数を選ぶ">'+btns+'</div>'
-+'<p class="serv-note">元の分量は6人家族の量です。2・3・4人分は6人分の材料と作り方の分量を単純に割った量なので目安としてください。味付けはお好みで調整を。スプーン1は15mlです。</p></div>';
++'<p class="serv-note">元の分量は'+base+'人分です。他の人数は'+base+'人分の材料と作り方の分量を単純に割った量なので目安としてください。味付けはお好みで調整を。スプーン1は15mlです。</p></div>';
 }
 // Shopping: Japanese edition is the Qoo10 exception; other languages default
 // to Amazon (Korean uses Coupang). See LANGUAGES/SHOP_DEFAULT near the end.
@@ -850,9 +859,9 @@ function card(i){
   var meta=[fmtDate(r.date,true),servings,time].filter(Boolean).join(' · ');
   var badge='<span class="issue">'+r.year+'年</span>';
   var groups=r.groups.map(function(g){
-    return '<h4>'+esc(g.label)+'</h4><ul>'+g.items.map(function(t){return '<li>'+hl(scaleItem(t,S.serv))+'</li>';}).join('')+'</ul>';
+    return '<h4>'+esc(g.label)+'</h4><ul>'+g.items.map(function(t){return '<li>'+hl(scaleItem(t,S.serv,baseServ(r)))+'</li>';}).join('')+'</ul>';
   }).join('');
-  if(groups)groups=servUI()+groups;
+  if(groups)groups=servUI(baseServ(r))+groups;
   var st=splitTips(r.steps);
   var steps=st.steps.map(function(s){return '<li>'+hl(scaleStep(s.replace(/^-\s*/,''),S.serv))+'</li>';}).join('');
   var allTips=(r.tip||[]).concat(st.tips);
@@ -1032,7 +1041,7 @@ document.addEventListener('click',function(e){
   if(row){
     S.sel=parseInt(row.getAttribute('data-i'),10);
     S.pin=true;
-    S.serv=6;
+    S.serv=baseServ(R[S.sel]);
     S.detailOpen=true;
     var rows=document.querySelectorAll('.rcard');
     rows.forEach(function(x){x.setAttribute('aria-current',String(x===row));});
@@ -1048,11 +1057,11 @@ document.addEventListener('click',function(e){
     if(!r)return;
     track('copy_click',{recipe:r.name.slice(0,80),what:r.groups.length?'ingredients':'steps'});
     if(r.groups.length){
-      copyText(r.name+'（'+S.serv+'人分'+(S.serv===6?'、元の量':'、6人分を割った目安です。スプーン1は15ml')+'）\n'+r.groups.map(function(g){return '\n'+g.items.map(function(t){return scaleItem(t,S.serv);}).join('\n');}).join('\n'),'材料');
+      copyText(r.name+'（'+S.serv+'人分'+(S.serv===baseServ(r)?'、元の量':'、6人分を割った目安です。スプーン1は15ml')+'）\n'+r.groups.map(function(g){return '\n'+g.items.map(function(t){return scaleItem(t,S.serv,baseServ(r));}).join('\n');}).join('\n'),'材料');
     }else{
       var st2=splitTips(r.steps);
       var tipTxt=st2.tips.length?('\n\n💡 TIP\n'+st2.tips.join('\n')):'';
-      copyText(r.name+'（'+S.serv+'人分）\n'+st2.steps.map(function(s){return scaleStep(s,S.serv);}).join('\n')+tipTxt,'作り方');
+      copyText(r.name+'（'+S.serv+'人分）\n'+st2.steps.map(function(s){return scaleStep(s,S.serv,baseServ(r));}).join('\n')+tipTxt,'作り方');
     }
   }
 });
@@ -1065,7 +1074,7 @@ if(mq.addEventListener)mq.addEventListener('change',place);
 var hCode=window.location.hash.replace(/^#/,'');
 if(hCode){
   for(var hi=0;hi<R.length;hi++){
-    if(R[hi].code===hCode){S.sel=hi;S.pin=true;S.detailOpen=true;break;}
+    if(R[hi].code===hCode){S.sel=hi;S.pin=true;S.serv=baseServ(R[hi]);S.detailOpen=true;break;}
   }
 }
 
@@ -1128,7 +1137,7 @@ function spinRandom(){
   $('slotClose').addEventListener('click',closeModal);
   $('slotGo').addEventListener('click',function(){
     closeModal();
-    S.sel=slotPick;S.pin=true;S.serv=6;S.detailOpen=true;
+    S.sel=slotPick;S.pin=true;S.serv=baseServ(R[slotPick]);S.detailOpen=true;
     draw();
   });
 }

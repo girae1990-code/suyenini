@@ -146,9 +146,11 @@ function scaleVal(v,unit,f){
   return fmtNum(x)+((unit==='kg'||unit==='g'||unit==='ml'||unit==='L')?'':' ')+unit;
 }
 var SCALE_UNITS='Portionen|Handvoll|Blätter|Stangen|Packung|Wurzeln|Blätter|Flasche|Stücke|Tasse|Kelle|Stück|Block|Zehen|Kopf|ganz|Dose|Bund|Löffel|kg|ml|L|l|g';
-function scaleItem(text,serv){
-  if(!serv||serv===6)return text;
-  var f=serv/6;
+function scaleItem(text,serv,base){
+  base=base||6;
+  if(!serv||serv===base)return text;
+  if(/^\(?\s*(?:for|based on|para|pour|für|untuk|cho|สำหรับ)?\s*\d+\s*(?:인분\s*기준|인분|人分|servings?|portions?|porciones|porções|porsi|份|เสิร์ฟ|khẩu phần)\s*\)?$/i.test(String(text).trim()))return text;
+  var f=serv/base;
   var done=[];
   function keep(str){done.push(str);return '\uE000'+(done.length-1)+'\uE001';}
   var out=String(text);
@@ -169,9 +171,10 @@ function scaleItem(text,serv){
 // Scale amounts inside instruction steps. Time (minutes/hours/seconds),
 // temperature (degrees), servings statements and "cut into N pieces" are left alone.
 var STEP_UNITS='Portionen|Handvoll|Packung|Stangen|Blätter|Flasche|Wurzeln|Stücke|onions|Stück|Block|Kelle|Zehen|Tasse|eggs|ganz|Dose|Bund|Kopf|Löffel|kg|ml|L|l|g';
-function scaleStep(text,serv){
-  if(!serv||serv===6)return text;
-  var f=serv/6;
+function scaleStep(text,serv,base){
+  base=base||6;
+  if(!serv||serv===base)return text;
+  var f=serv/base;
   var done=[];
   function keep(str){done.push(str);return '\uE000'+(done.length-1)+'\uE001';}
   var out=String(text);
@@ -187,15 +190,28 @@ function scaleStep(text,serv){
     function(m,approx,v,u){return keep('ca. '+scaleVal(parseFloat(v),u,f));});
   return out.replace(/\uE000(\d+)\uE001/g,function(m,i){return done[+i];});
 }
-function servUI(){
-  var opts=[2,3,4,6];
+
+function baseServ(r){
+  var m=String((r&&r.servings)||'').match(/(\d+)\s*(?:servings?|인분)/);
+  if(m)return parseInt(m[1],10);
+  var items=[];
+  ((r&&r.groups)||[]).forEach(function(g){items=items.concat(g.items||[]);});
+  for(var i=0;i<items.length;i++){
+    var t=String(items[i].text||items[i]).trim();
+    var mm=t.match(/^\(?\s*(?:for|based on|para|pour|für|untuk|cho|สำหรับ)?\s*(\d+)\s*(?:인분\s*기준|인분|人分|servings?|portions?|porciones|porções|porsi|份|เสิร์ฟ|khẩu phần)\s*\)?$/i);
+    if(mm)return parseInt(mm[1],10);
+  }
+  return 6;
+}
+function servUI(base){
+  base=base||6;var opts=[2,3,4,6];if(opts.indexOf(base)<0)opts.push(base);opts.sort(function(a,b){return a-b;});
   var btns=opts.map(function(n){
     return '<button type="button" data-serv="'+n+'" aria-pressed="'+(S.serv===n)+'">'
-      +n+' Portionen'+(n===6?' (Original)':'')+'</button>';
+      +n+' Portionen'+(n===base?' (Original)':'')+'</button>';
   }).join('');
   return '<div class="serv"><p class="serv-label">Portionsgröße</p>'
     +'<div class="serv-btns" role="group" aria-label="Portionen wählen">'+btns+'</div>'
-    +'<p class="serv-note">Die originalen Mengen sind für unsere sechsköpfige Familie. Zutaten- und Anleitungsmengen für 2, 3 oder 4 Portionen sind einfach vom Original geteilt, nutze sie als Orientierung und würze nach Geschmack. 1 Löffel = 15 ml.</p></div>';
+    +'<p class="serv-note">Die originalen Mengen sind für '+base+' Portionen. Zutaten- und Anleitungsmengen für 2, 3 oder 4 Portionen sind einfach vom Original geteilt, nutze sie als Orientierung und würze nach Geschmack. 1 Löffel = 15 ml.</p></div>';
 }
 // Shopping: Amazon is the default for languages other than Korean (Coupang)
 // and Japanese (Qoo10). See LANGUAGES/SHOP_DEFAULT near the end of this file.
@@ -294,9 +310,9 @@ function card(i){
   var meta=[fmtDate(r.date,true),servings,time].filter(Boolean).join(' · ');
   var badge='<span class="issue">'+r.year+'</span>';
   var groups=r.groups.map(function(g){
-    return '<h4>'+esc(g.label)+'</h4><ul>'+g.items.map(function(t){return '<li>'+hl(scaleItem(t,S.serv))+'</li>';}).join('')+'</ul>';
+    return '<h4>'+esc(g.label)+'</h4><ul>'+g.items.map(function(t){return '<li>'+hl(scaleItem(t,S.serv,baseServ(r)))+'</li>';}).join('')+'</ul>';
   }).join('');
-  if(groups)groups=servUI()+groups;
+  if(groups)groups=servUI(baseServ(r))+groups;
   var st=splitTips(r.steps);
   var steps=st.steps.map(function(s){return '<li>'+hl(scaleStep(s.replace(/^-\s*/,''),S.serv))+'</li>';}).join('');
   var allTips=(r.tip||[]).concat(st.tips);
@@ -476,7 +492,7 @@ document.addEventListener('click',function(e){
   if(row){
     S.sel=parseInt(row.getAttribute('data-i'),10);
     S.pin=true;
-    S.serv=6;
+    S.serv=baseServ(R[S.sel]);
     S.detailOpen=true;
     var rows=document.querySelectorAll('.rcard');
     rows.forEach(function(x){x.setAttribute('aria-current',String(x===row));});
@@ -492,11 +508,11 @@ document.addEventListener('click',function(e){
     if(!r)return;
     track('copy_click',{recipe:r.name.slice(0,80),what:r.groups.length?'ingredients':'steps'});
     if(r.groups.length){
-      copyText(r.name+' ('+S.serv+' Portionen'+(S.serv===6?', Original':', als Orientierung vom 6-Portionen-Original geteilt. 1 Löffel = 15 ml')+')\n'+r.groups.map(function(g){return '['+g.label+']\n'+g.items.map(function(t){return scaleItem(t,S.serv);}).join('\n');}).join('\n'),'Zutaten');
+      copyText(r.name+' ('+S.serv+' Portionen'+(S.serv===baseServ(r)?', Original':', als Orientierung vom 6-Portionen-Original geteilt. 1 Löffel = 15 ml')+')\n'+r.groups.map(function(g){return '['+g.label+']\n'+g.items.map(function(t){return scaleItem(t,S.serv,baseServ(r));}).join('\n');}).join('\n'),'Zutaten');
     }else{
       var st2=splitTips(r.steps);
       var tipTxt=st2.tips.length?('\n\n💡 TIP\n'+st2.tips.join('\n')):'';
-      copyText(r.name+' ('+S.serv+' servings)\n'+st2.steps.map(function(s){return scaleStep(s,S.serv);}).join('\n')+tipTxt,'Anleitung');
+      copyText(r.name+' ('+S.serv+' servings)\n'+st2.steps.map(function(s){return scaleStep(s,S.serv,baseServ(r));}).join('\n')+tipTxt,'Anleitung');
     }
   }
 });
@@ -509,7 +525,7 @@ if(mq.addEventListener)mq.addEventListener('change',place);
 var hCode=window.location.hash.replace(/^#/,'');
 if(hCode){
   for(var hi=0;hi<R.length;hi++){
-    if(R[hi].code===hCode){S.sel=hi;S.pin=true;S.detailOpen=true;break;}
+    if(R[hi].code===hCode){S.sel=hi;S.pin=true;S.serv=baseServ(R[hi]);S.detailOpen=true;break;}
   }
 }
 
@@ -572,7 +588,7 @@ function spinRandom(){
   $('slotClose').addEventListener('click',closeModal);
   $('slotGo').addEventListener('click',function(){
     closeModal();
-    S.sel=slotPick;S.pin=true;S.serv=6;S.detailOpen=true;
+    S.sel=slotPick;S.pin=true;S.serv=baseServ(R[slotPick]);S.detailOpen=true;
     draw();
   });
 }

@@ -443,7 +443,7 @@ PAGE_TEMPLATE = """<!DOCTYPE html>
 <script>
 %%SCALE_JS%%
 var RD=JSON.parse(document.getElementById('recipe-data').textContent);
-var SERV=6;
+var SERV=RD.base||6;
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 function store(k,f){try{var v=localStorage.getItem(k);return v?JSON.parse(v):f;}catch(e){return f;}}
 function save(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
@@ -457,17 +457,17 @@ function updateFavBtn(){
 function renderServ(){
   var ing=document.getElementById('ingBox');
   var html='<div class="serv"><p class="serv-label">인분 조절</p><div class="serv-btns" role="group" aria-label="인분 고르기">'
-    +[2,3,4,6].map(function(n){return '<button type="button" data-serv="'+n+'" aria-pressed="'+(SERV===n)+'">'+n+'인분'+(n===6?' (원본)':'')+'</button>';}).join('')
-    +'</div><p class="serv-note">원본은 6식구가 먹는 양이에요. 2·3·4인분은 6인분 기준 재료와 만드는 법 분량을 단순히 나눈 양이라 참고만 하세요. 양념은 입맛에 따라 조절해 주세요. 1스푼은 15ml예요.</p></div>';
+    +[2,3,4,6,RD.base||6].filter(function(n,i,a){return a.indexOf(n)===i;}).sort(function(a,b){return a-b;}).map(function(n){return '<button type="button" data-serv="'+n+'" aria-pressed="'+(SERV===n)+'">'+n+'인분'+(n===(RD.base||6)?' (원본)':'')+'</button>';}).join('')
+    +'</div><p class="serv-note">원본은 '+(RD.base||6)+'인분 양이에요. 다른 인분은 '+(RD.base||6)+'인분 기준 재료와 만드는 법 분량을 단순히 나눈 양이라 참고만 하세요. 양념은 입맛에 따라 조절해 주세요. 1스푼은 15ml예요.</p></div>';
   RD.groups.forEach(function(g){
     html+='<h4>'+esc(g.label)+'</h4><ul>'+g.items.map(function(t){
-      return '<li><span>'+esc(scaleItem(t.text,SERV))+'</span>'+(t.cp||'')+'</li>';
+      return '<li><span>'+esc(scaleItem(t.text,SERV,RD.base||6))+'</span>'+(t.cp||'')+'</li>';
     }).join('')+'</ul>';
   });
   ing.innerHTML=html;
   var st=splitTips(RD.steps);
   var how='<h4>만드는 법</h4><ol>'+st.steps.map(function(s){
-    return '<li>'+esc(scaleStep(String(s).replace(/^-\\s*/,''),SERV))+'</li>';
+    return '<li>'+esc(scaleStep(String(s).replace(/^-\\s*/,''),SERV,RD.base||6))+'</li>';
   }).join('')+'</ol>';
   var allTips=(RD.tip||[]).concat(st.tips);
   if(allTips.length)how+='<div class="tips"><b>TIP</b><ul>'+allTips.map(function(t){return '<li>'+esc(String(t).replace(/^-\\s*/,''))+'</li>';}).join('')+'</ul></div>';
@@ -497,11 +497,11 @@ document.addEventListener('click',function(e){
   }
   if(e.target.closest&&e.target.closest('#copy')){
     if(RD.groups.length){
-      copyText(RD.name+' ('+SERV+'인분'+(SERV===6?', 원본':', 6인분 기준을 단순히 나눈 양이라 참고만 하세요. 1스푼은 15ml예요')+')\\n'+RD.groups.map(function(g){return '['+g.label+']\\n'+g.items.map(function(t){return scaleItem(t.text,SERV);}).join('\\n');}).join('\\n'),'재료');
+      copyText(RD.name+' ('+SERV+'인분'+(SERV===(RD.base||6)?', 원본':', '+(RD.base||6)+'인분 기준을 단순히 나눈 양이라 참고만 하세요. 1스푼은 15ml예요')+')\\n'+RD.groups.map(function(g){return '['+g.label+']\\n'+g.items.map(function(t){return scaleItem(t.text,SERV,RD.base||6);}).join('\\n');}).join('\\n'),'재료');
     }else{
       var st2=splitTips(RD.steps);
       var tipTxt=st2.tips.length?('\\n\\n💡 TIP\\n'+st2.tips.join('\\n')):'';
-      copyText(RD.name+' ('+SERV+'인분)\\n'+st2.steps.map(function(s){return scaleStep(s,SERV);}).join('\\n')+tipTxt,'만드는 법');
+      copyText(RD.name+' ('+SERV+'인분)\\n'+st2.steps.map(function(s){return scaleStep(s,SERV,RD.base||6);}).join('\\n')+tipTxt,'만드는 법');
     }
     return;
   }
@@ -519,14 +519,32 @@ SERV_NOTE = ("원본은 6식구가 먹는 양이에요. 2·3·4인분은 6인분
              "1스푼은 15ml예요.")
 
 
-def render_serv_html(serv=6):
+def base_servings(recipe):
+    m = re.search(r"(\d+)\s*(?:servings?|인분)", str(recipe.get('v') or ''))
+    if m:
+        return int(m.group(1))
+    for _label, items in recipe.get('g') or []:
+        for it in items:
+            mm = re.fullmatch(r"\(?\s*(\d+)\s*(?:인분\s*기준|인분)\s*\)?", str(it).strip())
+            if mm:
+                return int(mm.group(1))
+    return 6
+
+
+def serv_note(base):
+    return (f"원본은 {base}인분 양이에요. 다른 인분은 {base}인분 기준 재료와 만드는 법 "
+            "분량을 단순히 나눈 양이라 참고만 하세요. 양념은 입맛에 따라 조절해 주세요. "
+            "1스푼은 15ml예요.")
+
+
+def render_serv_html(serv=6, base=6):
     btns = ''.join(
         f'<button type="button" data-serv="{n}" aria-pressed="{str(serv == n).lower()}">'
-        f'{n}인분{" (원본)" if n == 6 else ""}</button>'
-        for n in [2, 3, 4, 6])
+        f'{n}인분{" (원본)" if n == base else ""}</button>'
+        for n in sorted({2, 3, 4, 6, base}))
     return ('<div class="serv"><p class="serv-label">인분 조절</p>'
             f'<div class="serv-btns" role="group" aria-label="인분 고르기">{btns}</div>'
-            f'<p class="serv-note">{SERV_NOTE}</p></div>')
+            f'<p class="serv-note">{serv_note(base)}</p></div>')
 
 
 def cp_link_html(name):
@@ -547,8 +565,8 @@ def build_groups_data(groups):
     return out
 
 
-def render_ing_html(groups_data):
-    html = render_serv_html(6)
+def render_ing_html(groups_data, base=6):
+    html = render_serv_html(base, base)
     for g in groups_data:
         html += f'<h4>{esc(g["label"])}</h4><ul>'
         for it in g['items']:
@@ -601,7 +619,7 @@ def build_jsonld(recipe, desc, canonical, code):
                    'url': SITE_URL + '/'},
         'description': desc,
         'inLanguage': 'ko',
-        'recipeYield': '6인분',
+        'recipeYield': f"{base_servings(recipe)}인분",
         'recipeIngredient': ingredients,
         'recipeInstructions': instructions,
         'url': canonical,
@@ -641,7 +659,8 @@ def build_page(recipe, idx):
     meta_parts = []
     if recipe.get('d'):
         meta_parts.append(fmt_date_long(recipe['d']))
-    meta_parts.append('6인분')
+    base = base_servings(recipe)
+    meta_parts.append(f'{base}인분')
     if recipe.get('tm'):
         meta_parts.append(str(recipe['tm']).replace('minutes', '분').replace('minute', '분'))
     copy_btn = ('<button type="button" id="copy">재료 복사</button>' if groups
@@ -649,7 +668,7 @@ def build_page(recipe, idx):
     rd = {
         'name': name, 'code': code, 'url': canonical,
         'link': recipe.get('l') or '', 'groups': groups_data,
-        'steps': [str(s) for s in steps], 'tip': tip, 'note': note,
+        'steps': [str(s) for s in steps], 'tip': tip, 'note': note, 'base': base,
     }
     data_json = json.dumps(rd, ensure_ascii=False, separators=(',', ':'))
     data_json = data_json.replace('</', '<\\/')
@@ -673,7 +692,7 @@ def build_page(recipe, idx):
     html = html.replace('%%FAV_PRESSED%%', 'false')
     html = html.replace('%%FAV_LABEL%%', '♡ 찜')
     html = html.replace('%%COPYBTN%%', copy_btn)
-    html = html.replace('%%ING%%', render_ing_html(groups_data))
+    html = html.replace('%%ING%%', render_ing_html(groups_data, base))
     html = html.replace('%%HOW%%', render_how_html(steps, tip, note))
     html = html.replace('%%COUPANGBTN%%', coupang_btn)
     html = html.replace('%%DATA_JSON%%', data_json)
