@@ -139,6 +139,11 @@ h1{font:700 clamp(21px,5vw,26px)/1.3 "Noto Sans KR",sans-serif;margin:0;letter-s
 .acts a,.acts button{min-height:44px;padding:9px 18px;border-radius:999px;border:1.5px solid #ffd9bd;background:#fff;color:#9a3412;font:500 14.5px "Noto Sans KR",sans-serif;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
 .acts a.ig-btn{display:inline-flex;align-items:center;gap:7px;background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);border-color:transparent;color:#fff;font-weight:700;box-shadow:0 6px 18px rgba(220,39,67,.35)}
 .acts button[aria-pressed="true"]{color:#dc2626}
+/* 공유 버튼까지 4개 한 줄 고정 (2026-12-21) */
+.acts{flex-wrap:nowrap;gap:6px}
+.acts a,.acts button{flex:1 1 0;min-width:0;padding:6px 4px;font-size:13.5px;line-height:1.25;text-align:center;white-space:normal;word-break:keep-all}
+.acts a.ig-btn{gap:4px;flex:1.3 1 0}.acts a.ig-btn svg{width:16px;height:16px}.acts #favToggle{flex:.8 1 0}.acts #copy{flex:1.1 1 0}.acts #shareBtn{flex:.8 1 0}
+@media(min-width:560px){.acts{gap:8px}.acts a,.acts button{flex:0 1 auto;padding:9px 18px;font-size:14.5px}.acts a.ig-btn,.acts #favToggle,.acts #copy,.acts #shareBtn{flex:0 1 auto}}
 .detail-img-link{display:block}
 .detail-img{display:block;width:100%;aspect-ratio:8/5;object-fit:cover;border-radius:16px;background:#fff1e6;margin-bottom:16px}
 .serv{margin:0 0 14px;padding-bottom:13px;border-bottom:1px solid #ffd9bd}
@@ -357,7 +362,7 @@ document.addEventListener('click',function(e){
   }
   if(e.target.closest&&e.target.closest('#shareBtn')){
     var url=RD.url, st=RD.name+' - '+url;
-    if(navigator.share){navigator.share({title:RD.name,text:st,url:url}).catch(function(){});}
+    if(navigator.share){navigator.share({title:RD.name,url:url}).catch(function(){});}
     else{copyText(st,'레시피');}
     return;
   }

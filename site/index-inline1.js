@@ -1229,12 +1229,12 @@ function card(i){
   var coupangBtn=groups?'<div class="coupang-row"><a class="coupang-btn" href="'+esc(coupangUrl(mainIngredient(r)))+'" target="_blank" rel="noopener sponsored">🛒 쿠팡에서 재료 사러가기</a></div>':'';
   var img=r.code?'<a class="detail-img-link" href="'+esc(r.link)+'" target="_blank" rel="noopener"><img class="detail-img" src="/thumbs-lg/'+r.code+'.jpg" alt="" loading="lazy" onerror="this.parentNode.remove()"></a>':'';
   return '<div class="card" id="detail">'
-    +'<div class="dhead"><button type="button" id="detailClose" aria-label="상세 닫기">✕</button><button type="button" id="shareBtn">공유</button></div>'
+    +'<div class="dhead"><button type="button" id="detailClose" aria-label="상세 닫기">✕</button></div>'
     +'<div class="dbody">'+img+'<div class="chead"><h3>'+esc(r.name)+'</h3>'+badge+'</div>'
     +'<p class="aff-note">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>'
     +(r.sub?'<p class="csub">'+esc(r.sub)+'</p>':'')
     +(meta?'<p class="meta">'+esc(meta)+'</p>':'')
-    +'<div class="acts">'+link+favBtn+copyBtn+'</div>'
+    +'<div class="acts">'+link+favBtn+copyBtn+'<button type="button" id="shareBtn">공유</button></div>'
     +body+coupangBtn+'</div></div>';
 }
 function place(){
@@ -1622,7 +1622,7 @@ document.addEventListener('click',function(e){
     var r3=R[S.sel];if(!r3)return;
     var rlink=r3.code?('https://suyenini.co.kr/recipes/'+slugify(r3.name)+'-'+r3.code):'https://suyenini.co.kr/';
     var st=r3.name+' - '+rlink;
-    if(navigator.share){navigator.share({title:r3.name,text:st,url:rlink}).catch(function(){});}
+    if(navigator.share){navigator.share({title:r3.name,url:rlink}).catch(function(){});}
     else{copyText(st,'레시피');}
     return;
   }

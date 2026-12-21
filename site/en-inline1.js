@@ -322,11 +322,11 @@ function card(i){
     +'<p class="coupang-note">As an Amazon Associate, we earn from qualifying purchases.</p></div>':'';
   var img=r.code?'<a class="detail-img-link" href="'+esc(r.link)+'" target="_blank" rel="noopener"><img class="detail-img" src="/thumbs-lg/'+r.code+'.jpg" alt="" loading="lazy" onerror="this.parentNode.remove()"></a>':'';
   return '<div class="card" id="detail">'
-    +'<div class="dhead"><button type="button" id="detailClose" aria-label="Close detail">✕</button><button type="button" id="shareBtn">Share</button></div>'
+    +'<div class="dhead"><button type="button" id="detailClose" aria-label="Close detail">✕</button></div>'
     +'<div class="dbody">'+img+'<div class="chead"><h3>'+esc(r.name)+'</h3>'+badge+'</div>'
     +(r.sub?'<p class="csub">'+esc(r.sub)+'</p>':'')
     +(meta?'<p class="meta">'+esc(meta)+'</p>':'')
-    +'<div class="acts">'+link+favBtn+copyBtn+'</div>'
+    +'<div class="acts">'+link+favBtn+copyBtn+'<button type="button" id="shareBtn">Share</button></div>'
     +body+coupangBtn+'</div></div>';
 }
 function place(){
@@ -603,7 +603,7 @@ document.addEventListener('click',function(e){
     var r3=R[S.sel];if(!r3)return;
     var rlink='https://suyenini.co.kr/'+(r3.code?'#'+r3.code:'');
     var st=r3.name+' - '+rlink;
-    if(navigator.share){navigator.share({title:r3.name,text:st,url:rlink}).catch(function(){});}
+    if(navigator.share){navigator.share({title:r3.name,url:rlink}).catch(function(){});}
     else{copyText(st,'Recipe');}
     return;
   }
