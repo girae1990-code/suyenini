@@ -1,0 +1,1 @@
+(window.__parts_frdata=window.__parts_frdata||[]).push("uile de sésame\"]]],\"t\":[\"Couper la courgette coréenne en deux et retirer les graines\",\"Couper la courgette coréenne finement\",\"Huiler une poêle, ajouter la courgette coréenne et les petites crevettes, assaisonner avec du sel et faire sauter\",\"Enfin, arroser d'huile de sésame pour terminer\"]}]");
