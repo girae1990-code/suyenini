@@ -149,7 +149,7 @@ var SCALE_UNITS='汤匙|汤匙|杯|勺|份|个|张|根|颗|块|只|瓣|包|罐|�
 function scaleItem(text,serv,base){
   base=base||6;
   if(!serv||serv===base)return text;
-  if(/^\(?\s*(?:for|based on|para|pour|für|untuk|cho|สำหรับ)?\s*\d+\s*(?:인분\s*기준|인분|人分|servings?|portions?|porciones|porções|porsi|份|เสิร์ฟ|khẩu phần)\s*\)?$/i.test(String(text).trim()))return text;
+  if(/^[\(（]?\s*(?:for|based on|para|pour|für|untuk|cho|สำหรับ|auf basis von|según|verser|com base em|อิงจาก|tính theo|以)?\s*\d+\s*(?:인분\s*기준|인분|人分|servings?|Portionen|portions?|porciones|porções|porsi|份|เสิร์ฟ|khẩu phần)\s*(?:の分量|為準|为准)?\s*[\)）]?$/i.test(String(text).trim()))return text;
   var f=serv/base;
   var done=[];
   function keep(str){done.push(str);return '\uE000'+(done.length-1)+'\uE001';}
@@ -192,13 +192,13 @@ function scaleStep(text,serv,base){
 }
 
 function baseServ(r){
-  var m=String((r&&r.servings)||'').match(/(\d+)\s*(?:servings?|인분)/);
+  var m=String((r&&r.servings)||'').match(/(\d+)\s*(?:인분\s*기준|인분|人分|servings?|Portionen|portions?|porciones|porções|porsi|份|เสิร์ฟ|khẩu phần)/i);
   if(m)return parseInt(m[1],10);
   var items=[];
   ((r&&r.groups)||[]).forEach(function(g){items=items.concat(g.items||[]);});
   for(var i=0;i<items.length;i++){
     var t=String(items[i].text||items[i]).trim();
-    var mm=t.match(/^\(?\s*(?:for|based on|para|pour|für|untuk|cho|สำหรับ)?\s*(\d+)\s*(?:인분\s*기준|인분|人分|servings?|portions?|porciones|porções|porsi|份|เสิร์ฟ|khẩu phần)\s*\)?$/i);
+    var mm=t.match(/^[\(（]?\s*(?:for|based on|para|pour|für|untuk|cho|สำหรับ|auf basis von|según|verser|com base em|อิงจาก|tính theo|以)?\s*(\d+)\s*(?:인분\s*기준|인분|人分|servings?|Portionen|portions?|porciones|porções|porsi|份|เสิร์ฟ|khẩu phần)\s*(?:の分量|為準|为准)?\s*[\)）]?$/i);
     if(mm)return parseInt(mm[1],10);
   }
   return 6;
@@ -314,9 +314,9 @@ function card(i){
   }).join('');
   if(groups)groups=servUI(baseServ(r))+groups;
   var st=splitTips(r.steps);
-  var steps=st.steps.map(function(s){return '<li>'+hl(scaleStep(s.replace(/^-\s*/,''),S.serv))+'</li>';}).join('');
+  var steps=st.steps.map(function(s){return '<li>'+hl(scaleStep(s.replace(/^-\s*/,''),S.serv,baseServ(r)))+'</li>';}).join('');
   var allTips=(r.tip||[]).concat(st.tips);
-  var tips=allTips.length?'<div class="tips"><b>TIP</b><ul>'+allTips.map(function(t){return '<li>'+esc(String(t).replace(/^-\s*/,''))+'</li>';}).join('')+'</ul></div>':'';
+  var tips=allTips.length?'<div class="tips"><b>TIP</b><ul>'+allTips.map(function(t){return '<li>'+esc(scaleStep(String(t).replace(/^-\s*/,''),S.serv,baseServ(r)))+'</li>';}).join('')+'</ul></div>':'';
   var link=/^https:\/\/www\.instagram\.com\/(reel|p)\/[\w-]+\/$/.test(r.link)
     ?'<a class="ig-btn" href="'+esc(r.link)+'" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1.2" fill="#fff" stroke="none"/></svg>看短视频</a>':'';
   var copyBtn=groups?'<button type="button" id="copy">复制食材</button>'
@@ -397,7 +397,7 @@ function draw(){
       +img
       +'<span class="rcard-main"><span class="rcard-text"><span class="rn">'+esc(r.name)+'</span>'
       +'<span class="rcard-ing">'+esc(keyIng(i))+'</span>'
-      +'<span class="rcard-meta"><span class="rcard-serv">6 份</span><span class="rcard-date">'+fmtDate(r.date)+'</span></span></span>'
+      +'<span class="rcard-meta"><span class="rcard-serv">'+baseServ(r)+' 份</span><span class="rcard-date">'+fmtDate(r.date)+'</span></span></span>'
       +'<button type="button" class="rcard-fav" data-i="'+i+'" aria-pressed="'+fav+'" aria-label="'+(fav?'取消收藏':'收藏')+'">'+(fav?'♥':'♡')+'</button></span>'
       +'</div></li>';
   }).join('');
@@ -508,10 +508,10 @@ document.addEventListener('click',function(e){
     if(!r)return;
     track('copy_click',{recipe:r.name.slice(0,80),what:r.groups.length?'ingredients':'steps'});
     if(r.groups.length){
-      copyText(r.name+' ('+S.serv+' 份'+(S.serv===baseServ(r)?', 原版':'，由 6 份原版除算，仅供参考。1 汤匙 = 15 毫升')+')\n'+r.groups.map(function(g){return '['+g.label+']\n'+g.items.map(function(t){return scaleItem(t,S.serv,baseServ(r));}).join('\n');}).join('\n'),'食材');
+      copyText(r.name+' ('+S.serv+' 份'+(S.serv===baseServ(r)?', 原版':'，由 '+baseServ(r)+' 份原版除算，仅供参考。1 汤匙 = 15 毫升')+')\n'+r.groups.map(function(g){return '['+g.label+']\n'+g.items.map(function(t){return scaleItem(t,S.serv,baseServ(r));}).join('\n');}).join('\n'),'食材');
     }else{
       var st2=splitTips(r.steps);
-      var tipTxt=st2.tips.length?('\n\n💡 TIP\n'+st2.tips.join('\n')):'';
+      var tipTxt=st2.tips.length?('\n\n💡 TIP\n'+st2.tips.map(function(t){return scaleStep(t,S.serv,baseServ(r));}).join('\n')):'';
       copyText(r.name+' ('+S.serv+' servings)\n'+st2.steps.map(function(s){return scaleStep(s,S.serv,baseServ(r));}).join('\n')+tipTxt,'做法');
     }
   }
@@ -594,7 +594,7 @@ function spinRandom(){
 }
 $('randomBtn').addEventListener('click',spinRandom);
 $('favBtn').addEventListener('click',function(){
-  if(document.body.classList.contains('yt-mode'))showRecipes();
+  if(document.body.classList.contains('yt-mode')||document.body.classList.contains('xmas-mode'))showRecipes();
   S.favOnly=!S.favOnly;
   drawCounts();refilter();
   if(S.favOnly&&!FAVS.length)toast('还没有收藏的食谱');
@@ -686,6 +686,8 @@ function drawYT(){
   }).join('');
 }
 window.showYT=function(){
+  document.body.classList.remove('xmas-mode');
+  var x0=$('xmasTab');if(x0){x0.classList.remove('active');x0.removeAttribute('aria-current');}
   document.body.classList.add('yt-mode');
   var r=$('recipeTab'),y=$('ytTab');
   if(r){r.classList.remove('active');r.removeAttribute('aria-current');}
@@ -695,12 +697,51 @@ window.showYT=function(){
 };
 window.showRecipes=function(){
   document.body.classList.remove('yt-mode');
+  document.body.classList.remove('xmas-mode');
+  var x1=$('xmasTab');if(x1){x1.classList.remove('active');x1.removeAttribute('aria-current');}
   var r=$('recipeTab'),y=$('ytTab');
   if(y){y.classList.remove('active');y.removeAttribute('aria-current');}
   if(r){r.classList.add('active');r.setAttribute('aria-current','page');}
   window.scrollTo(0,0);
 };
+
+/* 크리스마스 탭 (2026-12-24): 시즌 지나면 CHRISTMAS_TAB을 false로 바꾸면 탭과 화면이 모두 숨겨진다 */
+var CHRISTMAS_TAB=true;
+var XMAS_CODES=["DbPGuXjhs7A", "Dfa5fnDBcm9", "De5ZJ_shhiM", "DDgCyafPJJF", "DHHm-z6hmKk", "C4WxaayPfzH", "DaeKwXBhy61", "DdSZsrgBOC9", "DIFaVU8BtvS", "DatogAXBdKs"];
+var XMAS_VIEW="看食谱";
+function drawChristmas(){
+  var el=$('xmasGrid');if(!el||el.dataset.done)return;el.dataset.done='1';
+  el.innerHTML=XMAS_CODES.map(function(code){
+    var idx=-1;for(var i=0;i<R.length;i++){if(R[i].code===code){idx=i;break;}}
+    if(idx<0)return '';
+    var r=R[idx];
+    return '<button type="button" class="xmas-card" data-i="'+idx+'">'
+      +'<img src="/thumbs-lg/'+code+'.jpg" alt="" loading="lazy" onerror="this.style.display=\'none\'">'
+      +'<span style="margin:0"><b>'+esc(r.name)+'</b><span>'+esc(XMAS_VIEW)+' &rsaquo;</span></span></button>';
+  }).join('');
+  el.addEventListener('click',function(e){
+    var card=e.target.closest?e.target.closest('.xmas-card'):null;if(!card)return;
+    var idx=parseInt(card.getAttribute('data-i'),10);if(isNaN(idx)||!R[idx])return;
+    S.sel=idx;S.pin=true;S.serv=baseServ(R[idx]);S.detailOpen=true;
+    if(window.track)track('recipe_view',{recipe:R[idx].name.slice(0,80)});
+    place();
+    try{if(R[idx].code)history.replaceState(null,'','#'+R[idx].code);}catch(err){}
+  });
+}
+window.showChristmas=function(){
+  if(!CHRISTMAS_TAB)return;
+  document.body.classList.remove('yt-mode');
+  document.body.classList.add('xmas-mode');
+  var r=$('recipeTab'),y=$('ytTab'),x=$('xmasTab');
+  if(r){r.classList.remove('active');r.removeAttribute('aria-current');}
+  if(y){y.classList.remove('active');y.removeAttribute('aria-current');}
+  if(x){x.classList.add('active');x.setAttribute('aria-current','page');}
+  drawChristmas();
+  window.scrollTo(0,0);
+};
+if(CHRISTMAS_TAB){var _xt=$('xmasTab');if(_xt)_xt.hidden=false;}
 if(window.location.hash==='#youtube'){window.showYT();}
+if(window.location.hash==='#christmas'){window.showChristmas();}
 drawCounts();
 drawYears();drawChips();draw();
 })();

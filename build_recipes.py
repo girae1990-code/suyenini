@@ -470,7 +470,7 @@ function renderServ(){
     return '<li>'+esc(scaleStep(String(s).replace(/^-\\s*/,''),SERV,RD.base||6))+'</li>';
   }).join('')+'</ol>';
   var allTips=(RD.tip||[]).concat(st.tips);
-  if(allTips.length)how+='<div class="tips"><b>TIP</b><ul>'+allTips.map(function(t){return '<li>'+esc(String(t).replace(/^-\\s*/,''))+'</li>';}).join('')+'</ul></div>';
+  if(allTips.length)how+='<div class="tips"><b>TIP</b><ul>'+allTips.map(function(t){return '<li>'+esc(scaleStep(String(t).replace(/^-\\s*/,''),SERV,RD.base||6))+'</li>';}).join('')+'</ul></div>';
   if(RD.note)how+='<p class="note">'+esc(RD.note)+'</p>';
   document.getElementById('howBox').innerHTML=how;
   updateFavBtn();
@@ -500,7 +500,7 @@ document.addEventListener('click',function(e){
       copyText(RD.name+' ('+SERV+'인분'+(SERV===(RD.base||6)?', 원본':', '+(RD.base||6)+'인분 기준을 단순히 나눈 양이라 참고만 하세요. 1스푼은 15ml예요')+')\\n'+RD.groups.map(function(g){return '['+g.label+']\\n'+g.items.map(function(t){return scaleItem(t.text,SERV,RD.base||6);}).join('\\n');}).join('\\n'),'재료');
     }else{
       var st2=splitTips(RD.steps);
-      var tipTxt=st2.tips.length?('\\n\\n💡 TIP\\n'+st2.tips.join('\\n')):'';
+      var tipTxt=st2.tips.length?('\\n\\n💡 TIP\\n'+st2.tips.map(function(t){return scaleStep(t,SERV,RD.base||6);}).join('\\n')):'';
       copyText(RD.name+' ('+SERV+'인분)\\n'+st2.steps.map(function(s){return scaleStep(s,SERV,RD.base||6);}).join('\\n')+tipTxt,'만드는 법');
     }
     return;
