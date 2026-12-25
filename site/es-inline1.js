@@ -707,7 +707,7 @@ window.showRecipes=function(){
 
 /* 크리스마스 탭 (2026-12-24): 시즌 지나면 CHRISTMAS_TAB을 false로 바꾸면 탭과 화면이 모두 숨겨진다 */
 var CHRISTMAS_TAB=true;
-var XMAS_CODES=["DbPGuXjhs7A", "Dfa5fnDBcm9", "De5ZJ_shhiM", "DDgCyafPJJF", "DHHm-z6hmKk", "C4WxaayPfzH", "DaeKwXBhy61", "DdSZsrgBOC9", "DIFaVU8BtvS", "DatogAXBdKs"];
+var XMAS_CODES=["DhWeKQpsJ8Q", "DbPGuXjhs7A", "Dfa5fnDBcm9", "De5ZJ_shhiM", "DDgCyafPJJF", "DHHm-z6hmKk", "C4WxaayPfzH", "DaeKwXBhy61", "DdSZsrgBOC9", "DIFaVU8BtvS", "DatogAXBdKs"];
 var XMAS_VIEW="Ver receta";
 function drawChristmas(){
   var el=$('xmasGrid');if(!el||el.dataset.done)return;el.dataset.done='1';
