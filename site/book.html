@@ -104,7 +104,7 @@ main{padding:26px max(4vw,16px) 48px;gap:20px}
 .topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:2px}
 .logo{display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink);font:700 24px/1 "Noto Sans KR",sans-serif}
 .logo img{width:34px;height:34px;border-radius:9px;object-fit:cover;display:block}
-.ptabs{display:flex;gap:26px;border-bottom:1.5px solid var(--line);margin:6px 0 18px}
+.ptabs{display:flex;gap:26px;border-bottom:1.5px solid var(--line);margin:6px 0 18px;overflow-x:auto;scrollbar-width:none}.ptabs::-webkit-scrollbar{display:none}.ptab{white-space:nowrap;flex:0 0 auto}
 .ptab{padding:10px 2px 12px;font:700 17px "Noto Sans KR",sans-serif;color:var(--soft);text-decoration:none;border-bottom:3px solid transparent;margin-bottom:-1.5px}
 .ptab.active{color:var(--ink);border-bottom-color:var(--accent)}
 .hero{font:400 clamp(34px,9vw,46px)/1.15 "Black Han Sans",sans-serif;letter-spacing:-.01em;margin:0 0 6px;text-shadow:none}
@@ -124,6 +124,7 @@ main{padding:26px max(4vw,16px) 48px;gap:20px}
 <a href="/baby" class="ptab">이유식</a>
 <a href="/book" class="ptab active" aria-current="page">책</a>
 <a href="/#youtube" class="ptab" onclick="if(window.umami)umami.track('youtube_click',{page:'book'})">유튜브</a>
+<a href="/#christmas" class="ptab" id="xmasPtab" hidden onclick="if(window.umami)umami.track('tab_click',{tab:'christmas',page:'book'})">🎄 크리스마스 ⛄</a>
 </nav>
 <h1 class="hero">수연이네 책</h1>
 <p class="hero-sub">해뜨기 전부터 챙겨먹는 수연이네, 책으로 만나요</p>
@@ -197,6 +198,11 @@ document.querySelectorAll('.store').forEach(function(a){
     if(window.umami)umami.track('book_store_click',{store:a.dataset.store,book:a.dataset.book});
   });
 });
+</script>
+<script>
+/* 크리스마스 탭 토글: 메인 템플릿 index.html의 CHRISTMAS_TAB과 함께 끄면 숨겨진다 */
+var CHRISTMAS_TAB=true;
+if(CHRISTMAS_TAB){var _xp=document.getElementById('xmasPtab');if(_xp)_xp.hidden=false;}
 </script>
 </body>
 </html>

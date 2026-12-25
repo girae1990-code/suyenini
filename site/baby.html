@@ -42,6 +42,7 @@
 <a href="/baby" class="ptab active" aria-current="page">이유식</a>
 <a href="/book" class="ptab">책</a>
 <a href="/#youtube" class="ptab" data-track="youtube_click" data-name="youtube">유튜브</a>
+<a href="/#christmas" class="ptab" id="xmasPtab" hidden onclick="track('tab_click',{tab:'christmas'})">🎄 크리스마스 ⛄</a>
 </nav>
 <h1 class="hero">수연이네 이유식 식단표</h1>
 <p class="hero-sub">만 6개월부터 돌 전까지, 3일마다 만드는 180일 식단표</p>
@@ -284,5 +285,10 @@
 })();
 </script>
 
+<script>
+/* 크리스마스 탭 토글: 메인 템플릿 index.html의 CHRISTMAS_TAB과 함께 끄면 숨겨진다 */
+var CHRISTMAS_TAB=true;
+if(CHRISTMAS_TAB){var _xp=document.getElementById('xmasPtab');if(_xp)_xp.hidden=false;}
+</script>
 </body>
 </html>

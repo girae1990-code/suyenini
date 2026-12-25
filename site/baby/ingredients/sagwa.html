@@ -272,7 +272,7 @@ main{padding:14px max(4vw,16px) 48px}
 .bookmark svg{width:26px;height:26px}
 .bookmark svg path{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linejoin:round}
 .bookmark .cnt{position:absolute;top:2px;right:0;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:var(--accent-solid);color:#fff;font:700 11px/18px "Noto Sans KR",sans-serif;text-align:center}
-.ptabs{display:flex;gap:26px;border-bottom:1.5px solid var(--line);margin:6px 0 18px}
+.ptabs{display:flex;gap:26px;border-bottom:1.5px solid var(--line);margin:6px 0 18px;overflow-x:auto;scrollbar-width:none}.ptabs::-webkit-scrollbar{display:none}.ptab{white-space:nowrap;flex:0 0 auto}
 .ptab{padding:10px 2px 12px;font:700 17px "Noto Sans KR",sans-serif;color:var(--soft);text-decoration:none;border-bottom:3px solid transparent;margin-bottom:-1.5px}
 .ptab.active{color:var(--ink);border-bottom-color:var(--accent)}
 .hero{font:400 clamp(34px,9vw,46px)/1.15 "Black Han Sans",sans-serif;letter-spacing:-.01em;margin:0 0 6px;text-shadow:none}
@@ -450,6 +450,7 @@ main{padding:14px max(4vw,16px) 48px}
 <a href="/baby" class="ptab active" aria-current="page">이유식</a>
 <a href="/book" class="ptab">책</a>
 <a href="/#youtube" class="ptab" data-track="youtube_click" data-name="youtube">유튜브</a>
+<a href="/#christmas" class="ptab" id="xmasPtab" hidden onclick="if(window.umami)umami.track('tab_click',{tab:'christmas',page:'baby-ingredient'})">🎄 크리스마스 ⛄</a>
 </nav>
 <h1 class="hero">수연이네 이유식 자료실</h1>
 <p class="hero-sub">만 6개월부터 돌 전까지, 3일마다 만드는 180일 식단표</p>
@@ -474,5 +475,10 @@ main{padding:14px max(4vw,16px) 48px}
 
 <p class="ing-back"><a href="/baby">← 이유식 자료실로 돌아가기</a></p></main>
 <footer>오늘도 맛있는 음식 드시고 행복한 하루 보내세요</footer>
+<script>
+/* 크리스마스 탭 토글: 메인 템플릿 index.html의 CHRISTMAS_TAB과 함께 끄면 숨겨진다 */
+var CHRISTMAS_TAB=true;
+if(CHRISTMAS_TAB){var _xp=document.getElementById('xmasPtab');if(_xp)_xp.hidden=false;}
+</script>
 </body>
 </html>
