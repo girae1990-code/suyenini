@@ -75,7 +75,7 @@
 <main id="list"><div class="empty">불러오는 중…</div></main>
 <script>
 const DATA_URL = '/comments-data-s59mt5uw.json';
-const PW_HASH = '4605081a5e14d739f3868b5285343b20929ae4d0788503a93c2783b65f222627';
+const PW_HASH = 'd3cf6b77fdeae5ff43871acc766c91e3bca9b7d3b3a6c8c073d1ec0751df786d';
 const PW_KEY = 'suyenini-comments-pw';
 let password = localStorage.getItem(PW_KEY) || '';
 async function sha256hex(t){
@@ -92,6 +92,7 @@ async function decryptData(payload){
   return JSON.parse(new TextDecoder().decode(plain));
 }
 async function tryUnlock(pw){
+  pw = String(pw||'').normalize('NFC').replace(/\s+/g,'');
   if(await sha256hex(pw) !== PW_HASH) return false;
   password = pw;
   localStorage.setItem(PW_KEY, pw);
@@ -100,7 +101,7 @@ async function tryUnlock(pw){
   return true;
 }
 document.getElementById('unlock').onclick = async ()=>{
-  const ok = await tryUnlock(document.getElementById('pw').value.trim());
+  const ok = await tryUnlock(document.getElementById('pw').value.normalize('NFC').replace(/\s+/g,''));
   if(!ok) document.getElementById('pwerr').textContent = '비밀번호가 달라요.';
 };
 document.getElementById('pw').addEventListener('keydown', e=>{
