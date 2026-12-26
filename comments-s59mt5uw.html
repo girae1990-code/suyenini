@@ -45,6 +45,7 @@
   .actions button{border:0;background:none;padding:0;cursor:pointer;font-size:13px;color:#0095f6;font-weight:600}
   .actions button.more{color:#737373;font-weight:400}
   .trans{color:#737373;font-size:13px;margin-top:2px}
+  .ctx{color:#737373;font-size:12px;margin-bottom:2px;word-break:break-word}
   .reply .trans{font-size:12px}
   .notice{margin:8px 0 0;padding:8px 10px;background:#fff4e5;border-radius:10px;color:#8a5a00;font-size:13px;white-space:pre-wrap}
   .empty{color:#737373;text-align:center;padding:48px 0}
@@ -167,6 +168,7 @@ function render(){
     `<button class="tab${i===currentPost?' active':''}" data-i="${i}">${esc(p.title)} ${p.comments.length}</button>`).join('');
   document.querySelectorAll('#tabs .tab').forEach(b=>b.onclick=()=>{currentPost=+b.dataset.i;render();window.scrollTo(0,0)});
   document.querySelectorAll('#sorts button').forEach(b=>{
+    if(b.dataset.sort==='insta') b.textContent=(data.posts[currentPost]&&data.posts[currentPost].kind==='릴스')?'인스타 순서':'기본 순서';
     b.classList.toggle('active',b.dataset.sort===currentSort);
     b.onclick=()=>{currentSort=b.dataset.sort;render()};
   });
@@ -196,7 +198,7 @@ function render(){
       replyHtml=show.map((r,j)=>{
         const ck=key+':'+j;
         const rt=(c.reply_translations||[])[j];
-        return `<div class="reply"><span class="who">su_ye_nini</span><div class="text">${esc(r)}</div>${rt?`<div class="trans">뜻: ${esc(rt)}</div>`:''}
+        return `<div class="reply"><span class="who">${esc(post.kind==='네이버 카페'?'수연이네':post.kind==='유튜브'?'@su_ye_nini':'su_ye_nini')}</span><div class="text">${esc(r)}</div>${rt?`<div class="trans">뜻: ${esc(rt)}</div>`:''}
           <div class="actions"><button data-copy="${esc(key)}" data-text="${esc(r)}">${isDone?'복사됨 ✓':'복사'}</button></div></div>`;
       }).join('');
       if(replies.length>1){
@@ -206,6 +208,7 @@ function render(){
     return `<div class="comment${isDone?' done':''}">
       <div class="avatar">${initial}</div>
       <div class="body">
+        ${c.context?`<div class="ctx">${esc(c.context)}</div>`:''}
         <div class="line"><span class="username">${esc(c.username)}</span>${esc(c.text)}${c.question?'<span class="badge q">질문</span>':''}${isDone?'<span class="badge done">복사함 ✓</span>':''}</div>
         ${c.translation?`<div class="trans">뜻: ${esc(c.translation)}</div>`:''}
         <div class="meta"><span>${esc(fmtDate(c.created))}</span>${c.followers!=null?`<span>${esc(fmtFollowers(c.followers))}</span>`:''}${c.url?`<a href="${esc(c.url)}" target="_blank" rel="noopener">답글 달기</a>`:''}${isDone?`<button data-uncopy="${esc(key)}">복사 표시 지우기</button>`:''}</div>
