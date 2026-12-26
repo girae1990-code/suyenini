@@ -228,6 +228,14 @@ def build():
         shutil.copy(pop_src, os.path.join(SITE, "popular.json"))
         names.append("popular.json")
         print("built popular.json")
+    # 댓글 답장 도우미 (2026-12-26): 수연이 링크용, noindex·사이트맵 제외.
+    # 데이터는 comments-data-s59mt5uw.json만 교체하면 페이지가 최신을 보여준다.
+    for f in ["comments-s59mt5uw.html", "comments-data-s59mt5uw.json"]:
+        src = os.path.join(BASE, f)
+        if os.path.exists(src):
+            shutil.copy(src, os.path.join(SITE, f))
+            names.append(f)
+    print("built comment helper page + data")
     # SEO: sitemap + robots (2026-12-16 검색 노출 기본 세팅)
     for f in ["sitemap.xml", "robots.txt"]:
         src = os.path.join(BASE, f)

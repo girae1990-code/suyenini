@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>수연이네 댓글 답장 도우미</title>
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{margin:0;background:#fff;color:#111;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;font-size:15px;line-height:1.45}
+  header{position:sticky;top:0;background:#fff;z-index:10;border-bottom:1px solid #e5e5e5;padding:12px 16px 8px}
+  .top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  h1{font-size:17px;margin:0;font-weight:700}
+  #refresh{border:0;background:none;font-size:22px;line-height:1;cursor:pointer;padding:4px 6px;color:#111}
+  #refresh.spin{animation:spin .8s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  #updated{color:#737373;font-size:12px;margin-top:2px}
+  #tabs{display:flex;gap:8px;overflow-x:auto;padding:10px 0 4px;scrollbar-width:none}
+  #tabs::-webkit-scrollbar{display:none}
+  .tab{flex:0 0 auto;border:1px solid #dbdbdb;background:#fff;border-radius:999px;padding:6px 12px;font-size:13px;cursor:pointer;color:#111}
+  .tab.active{background:#111;color:#fff;border-color:#111;font-weight:600}
+  #sorts{display:flex;gap:14px;padding:8px 2px 2px;font-size:13px}
+  #sorts button{border:0;background:none;padding:2px 0;cursor:pointer;color:#737373;font-size:13px}
+  #sorts button.active{color:#111;font-weight:700;border-bottom:2px solid #111}
+  main{max-width:640px;margin:0 auto;padding:8px 16px 40px}
+  .comment{display:flex;gap:10px;padding:12px 0;border-bottom:1px solid #f0f0f0}
+  .avatar{flex:0 0 36px;width:36px;height:36px;border-radius:50%;background:#efefef;color:#555;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;text-transform:uppercase}
+  .body{flex:1;min-width:0}
+  .line{word-break:break-word;white-space:pre-wrap}
+  .username{font-weight:700;margin-right:6px}
+  .meta{color:#737373;font-size:12px;margin-top:3px;display:flex;gap:10px;flex-wrap:wrap}
+  .meta a{color:#737373;text-decoration:none}
+  .heart{flex:0 0 auto;color:#c7c7c7;font-size:16px;padding-top:2px}
+  .reply{margin:8px 0 0 0;padding:8px 10px;background:#fafafa;border-radius:10px}
+  .reply .who{font-weight:700;font-size:13px}
+  .reply .text{white-space:pre-wrap;word-break:break-word;margin-top:1px}
+  .actions{display:flex;gap:14px;margin-top:5px}
+  .actions button{border:0;background:none;padding:0;cursor:pointer;font-size:13px;color:#0095f6;font-weight:600}
+  .actions button.more{color:#737373;font-weight:400}
+  .notice{margin:8px 0 0;padding:8px 10px;background:#fff4e5;border-radius:10px;color:#8a5a00;font-size:13px;white-space:pre-wrap}
+  .empty{color:#737373;text-align:center;padding:48px 0}
+  #gate{position:fixed;inset:0;background:#fff;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px}
+  #gate h2{margin:0;font-size:18px}
+  #gate p{margin:0;color:#737373;font-size:13px;text-align:center}
+  #pw{width:min(280px,80vw);padding:12px 14px;border:1px solid #dbdbdb;border-radius:10px;font-size:16px;text-align:center}
+  #unlock{width:min(280px,80vw);padding:12px;border:0;border-radius:10px;background:#111;color:#fff;font-size:15px;font-weight:600;cursor:pointer}
+  #pwerr{color:#c00;font-size:13px;min-height:18px}
+  #err{display:none;margin:12px 16px;padding:10px 12px;background:#ffecec;color:#a00;border-radius:10px;font-size:13px}
+</style>
+</head>
+<body>
+<div id="gate">
+  <h2>댓글 답장 도우미</h2>
+  <p>비밀번호를 입력하면 이 폰에서는 다음부터 바로 열려요.</p>
+  <input id="pw" type="password" autocomplete="current-password" placeholder="비밀번호">
+  <button id="unlock">열기</button>
+  <div id="pwerr"></div>
+</div>
+<header>
+  <div class="top">
+    <div>
+      <h1>댓글 답장 도우미</h1>
+      <div id="updated">불러오는 중…</div>
+    </div>
+    <button id="refresh" aria-label="새로고침" title="새로고침">↻</button>
+  </div>
+  <div id="tabs"></div>
+  <div id="sorts">
+    <button data-sort="insta" class="active">인스타 순서</button>
+    <button data-sort="latest">최신순</button>
+    <button data-sort="followers">팔로워순</button>
+  </div>
+</header>
+<div id="err"></div>
+<main id="list"><div class="empty">불러오는 중…</div></main>
+<script>
+const DATA_URL = '/comments-data-s59mt5uw.json';
+const PW_HASH = '4605081a5e14d739f3868b5285343b20929ae4d0788503a93c2783b65f222627';
+const PW_KEY = 'suyenini-comments-pw';
+let password = localStorage.getItem(PW_KEY) || '';
+async function sha256hex(t){
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t));
+  return [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('');
+}
+function b64(s){ return Uint8Array.from(atob(s), c=>c.charCodeAt(0)); }
+async function decryptData(payload){
+  const keyMaterial = await crypto.subtle.importKey('raw', new TextEncoder().encode(password), 'PBKDF2', false, ['deriveKey']);
+  const key = await crypto.subtle.deriveKey(
+    {name:'PBKDF2', salt:b64(payload.salt), iterations:payload.iter, hash:'SHA-256'},
+    keyMaterial, {name:'AES-GCM', length:256}, false, ['decrypt']);
+  const plain = await crypto.subtle.decrypt({name:'AES-GCM', iv:b64(payload.iv)}, key, b64(payload.data));
+  return JSON.parse(new TextDecoder().decode(plain));
+}
+async function tryUnlock(pw){
+  if(await sha256hex(pw) !== PW_HASH) return false;
+  password = pw;
+  localStorage.setItem(PW_KEY, pw);
+  document.getElementById('gate').style.display = 'none';
+  load();
+  return true;
+}
+document.getElementById('unlock').onclick = async ()=>{
+  const ok = await tryUnlock(document.getElementById('pw').value.trim());
+  if(!ok) document.getElementById('pwerr').textContent = '비밀번호가 달라요.';
+};
+document.getElementById('pw').addEventListener('keydown', e=>{
+  if(e.key==='Enter') document.getElementById('unlock').click();
+});
+let data = null, currentPost = 0, currentSort = 'insta';
+const expanded = new Set(), copied = new Set();
+const $ = s => document.querySelector(s);
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function fmtFollowers(n){
+  if(n==null) return '';
+  if(n>=10000) return '팔로워 '+(Math.round(n/1000)/10)+'만';
+  return '팔로워 '+n.toLocaleString('ko-KR');
+}
+function fmtDate(s){
+  if(!s) return '';
+  const d=new Date(s.replace(' ','T'));
+  if(isNaN(d)) return s;
+  const diff=(Date.now()-d)/1000;
+  if(diff<3600) return Math.max(1,Math.floor(diff/60))+'분 전';
+  if(diff<86400) return Math.floor(diff/3600)+'시간 전';
+  if(diff<86400*7) return Math.floor(diff/86400)+'일 전';
+  return (d.getMonth()+1)+'월 '+d.getDate()+'일';
+}
+function isNotice(c){
+  const r=(c.replies||[])[0]||'';
+  return c.flag==='skip' || r.startsWith('정보 확인 필요') || r.startsWith('답하지 않기');
+}
+function sortedComments(post){
+  const arr=[...post.comments];
+  if(currentSort==='latest') arr.sort((a,b)=>String(b.created).localeCompare(String(a.created)));
+  else if(currentSort==='followers') arr.sort((a,b)=>(b.followers??-1)-(a.followers??-1));
+  else arr.sort((a,b)=>(a.idx??0)-(b.idx??0));
+  return arr;
+}
+function render(){
+  if(!data) return;
+  $('#updated').textContent = data.generated ? data.generated.replace(/^(\d{4})-(\d{2})-(\d{2}) (\d{2}):(\d{2}).*/,(m,y,mo,d,h,mi)=>{
+    const hour=+h, ap=hour<12?'오전':'오후', h12=hour%12||12;
+    return `${+mo}월 ${+d}일 ${ap} ${h12}:${mi} 갱신`;
+  }) : '';
+  $('#tabs').innerHTML = data.posts.map((p,i)=>
+    `<button class="tab${i===currentPost?' active':''}" data-i="${i}">${esc(p.title)} ${p.comments.length}</button>`).join('');
+  document.querySelectorAll('#tabs .tab').forEach(b=>b.onclick=()=>{currentPost=+b.dataset.i;render();window.scrollTo(0,0)});
+  document.querySelectorAll('#sorts button').forEach(b=>{
+    b.classList.toggle('active',b.dataset.sort===currentSort);
+    b.onclick=()=>{currentSort=b.dataset.sort;render()};
+  });
+  const post=data.posts[currentPost];
+  if(!post || !post.comments.length){
+    $('#list').innerHTML='<div class="empty">답 안 달린 댓글이 없어요 🎉</div>';return;
+  }
+  $('#list').innerHTML = sortedComments(post).map(c=>{
+    const key=post.id+':'+c.idx;
+    const initial=esc((c.username||'?').slice(0,1));
+    let replyHtml='';
+    if(isNotice(c)){
+      replyHtml=`<div class="notice">${esc((c.replies||[])[0]||'답하지 않기/숨기기 권장')}</div>`;
+    }else{
+      const replies=c.replies||[];
+      const show=expanded.has(key)?replies:replies.slice(0,1);
+      replyHtml=show.map((r,j)=>{
+        const ck=key+':'+j;
+        return `<div class="reply"><span class="who">su_ye_nini</span><div class="text">${esc(r)}</div>
+          <div class="actions"><button data-copy="${esc(ck)}" data-text="${esc('@'+c.username+' '+r)}">${copied.has(ck)?'복사됨 ✓':'복사'}</button></div></div>`;
+      }).join('');
+      if(replies.length>1){
+        replyHtml+=`<div class="actions"><button class="more" data-expand="${esc(key)}">${expanded.has(key)?'접기':'다른 답장 '+(replies.length-1)+'개 보기'}</button></div>`;
+      }
+    }
+    return `<div class="comment">
+      <div class="avatar">${initial}</div>
+      <div class="body">
+        <div class="line"><span class="username">${esc(c.username)}</span>${esc(c.text)}</div>
+        <div class="meta"><span>${esc(fmtDate(c.created))}</span>${c.followers!=null?`<span>${esc(fmtFollowers(c.followers))}</span>`:''}${c.url?`<a href="${esc(c.url)}" target="_blank" rel="noopener">답글 달기</a>`:''}</div>
+        ${replyHtml}
+      </div>
+      <div class="heart">♡</div>
+    </div>`;
+  }).join('');
+  document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=async()=>{
+    try{ await navigator.clipboard.writeText(b.dataset.text); }
+    catch(e){
+      const ta=document.createElement('textarea');ta.value=b.dataset.text;document.body.appendChild(ta);
+      ta.select();document.execCommand('copy');ta.remove();
+    }
+    copied.add(b.dataset.copy); b.textContent='복사됨 ✓';
+  });
+  document.querySelectorAll('[data-expand]').forEach(b=>b.onclick=()=>{
+    const k=b.dataset.expand;
+    expanded.has(k)?expanded.delete(k):expanded.add(k);
+    render();
+  });
+}
+async function load(){
+  const btn=$('#refresh'); btn.classList.add('spin');
+  try{
+    const res=await fetch(DATA_URL+'?t='+Date.now(),{cache:'no-store'});
+    if(!res.ok) throw new Error(res.status);
+    data=await decryptData(await res.json());
+    if(currentPost>=data.posts.length) currentPost=0;
+    $('#err').style.display='none';
+    render();
+  }catch(e){
+    $('#err').textContent='데이터를 불러오지 못했어요. 잠시 뒤 새로고침을 눌러주세요.';
+    $('#err').style.display='block';
+    if(!data) $('#list').innerHTML='';
+  }finally{ btn.classList.remove('spin'); }
+}
+$('#refresh').onclick=load;
+if(password) tryUnlock(password);
+</script>
+</body>
+</html>
