@@ -131,7 +131,7 @@ COUPANG_EXCLUDED = [
 ]
 PRODUCT_KEYS = ['닭다리살', '닭정육', '시오콘부', '애호박', '양배추', '콩나물',
                 '토마토', '생크림', '쪽파', '대파', '양파', '감자', '당근', '오이',
-                '배추', '가지', '깻잎', '맛술', '쯔유', '버터', '카레', '굴소스']
+                '배추', '가지', '깻잎', '맛술', '쯔유', '버터', '카레', '굴소스', '고추장']
 _QTY_RE = re.compile(
     r'^(.*?)\s*(?:약\s*)?(\d+(?:\.\d+)?)(?:\s*~\s*(\d+(?:\.\d+)?))?\s*'
     r'(kg|ml|L|l|g|스푼|국자|컵|개|장|마리|대|모|통|알|톨|봉지|봉|포기|캔|뿌리|줄기|줄|송이|단|조각|팩|줌|잎|병|인분)$')
@@ -161,6 +161,8 @@ def coupang_product_key(name):
         return None
     if name in COUPANG_PRODUCTS:
         return name
+    if '고추장' in n and '초고추장' not in n:
+        return '고추장'
     if re.search(r'(가루|전분|건조|말린|냉동|즙|알배기|방울토마토|오이고추|열무|무말랭이|땅콩버터)', n):
         return None
     for k in PRODUCT_KEYS:
@@ -196,7 +198,7 @@ def coupang_excluded(name):
     if not n:
         return True
     pk = coupang_product_key(name)
-    if pk in ('맛술', '쯔유', '카레', '굴소스'):
+    if pk in ('맛술', '쯔유', '카레', '굴소스', '고추장'):
         return False
     if n == '물':
         return True

@@ -381,7 +381,10 @@ var COUPANG_PRODUCTS={
   '버터':'https://www.coupang.com/vp/products/169632751?itemId=485448184&vendorItemId=4223289510',
   '카레':'https://www.coupang.com/vp/products/9499099417?itemId=28297775656&vendorItemId=95250577990',
   // 시오콘부: 분센 시오페 점보 시오콘부 47g (사용자 지정, 다시마는 연결 안 함)
-  '시오콘부':'https://www.coupang.com/vp/products/9715393352?itemId=29043136676&vendorItemId=95964290230'
+  '시오콘부':'https://www.coupang.com/vp/products/9715393352?itemId=29043136676&vendorItemId=95964290230',
+  // 고추장: 순창 담가 아삭오이 순한고추장 (사용자 지정 2026-12-26, 조미료 제외의 예외)
+  // 공식 파트너스 링크 생성 전이라 제품명 검색 링크로 연결 (공식 링크 생성 시 COUPANG_OFFICIAL_PRODUCTS에 추가)
+  '고추장':'https://www.coupang.com/np/search?q=%EB%8B%B4%EA%B0%80%20%EC%95%84%EC%82%AD%EC%98%A4%EC%9D%B4%20%EC%88%9C%ED%95%9C%EA%B3%A0%EC%B6%94%EC%9E%A5&sorter=saleCountDesc'
 };
 // 공식 파트너스 링크 (2026-12-14 생성, link.coupang.com): 고정 제품은 이 링크로, 검색 재료는 아래 검색 링크로 엽니다.
 // 닭정육은 공식 검색 링크로 연결됨(2026-12-15). 닭다리살은 파트너스 링크 생성이 제한돼 공식 링크가 없어 기존 방식 유지.
@@ -1076,6 +1079,8 @@ function coupangProductKey(name){
   var n=String(name||'').replace(/\s+/g,'');
   if(!n)return null;
   if(COUPANG_PRODUCTS[name])return name;
+  // 고추장은 지정 제품으로 연결하되 초고추장은 제외 (오이고추장 표기도 고추장으로)
+  if(n.indexOf('고추장')!==-1&&n.indexOf('초고추장')===-1)return '고추장';
   // 가공품·다른 재료와 헷갈리는 경우는 제품 연결 없이 검색으로 둡니다.
   if(/(가루|전분|건조|말린|냉동|즙|알배기|방울토마토|오이고추|열무|무말랭이|땅콩버터)/.test(n))return null;
   // 긴 이름부터 검사해 양배추/배추, 쪽파/대파 같은 구분을 지킵니다.
@@ -1138,7 +1143,7 @@ function coupangExcluded(name){
   if(!n)return true;
   // 맛술·쯔유·카레는 사용자 지정 제품 매핑이 조미료 제외보다 우선합니다.
   var pk=coupangProductKey(name);
-  if(pk==='맛술'||pk==='쯔유'||pk==='카레')return false;
+  if(pk==='맛술'||pk==='쯔유'||pk==='카레'||pk==='고추장')return false;
   if(n==='물')return true;
   // '깨' 단독·복합 표기만 제외하고 깻잎(채소)은 유지
   if(/(^|[\s,·])깨($|[\s,·])/.test(name||''))return true;
