@@ -166,7 +166,7 @@ function render(){
       replyHtml=show.map((r,j)=>{
         const ck=key+':'+j;
         return `<div class="reply"><span class="who">su_ye_nini</span><div class="text">${esc(r)}</div>
-          <div class="actions"><button data-copy="${esc(ck)}" data-text="${esc('@'+c.username+' '+r)}">${copied.has(ck)?'복사됨 ✓':'복사'}</button></div></div>`;
+          <div class="actions"><button data-copy="${esc(ck)}" data-text="${esc(r)}">${copied.has(ck)?'복사됨 ✓':'복사'}</button></div></div>`;
       }).join('');
       if(replies.length>1){
         replyHtml+=`<div class="actions"><button class="more" data-expand="${esc(key)}">${expanded.has(key)?'접기':'다른 답장 '+(replies.length-1)+'개 보기'}</button></div>`;
