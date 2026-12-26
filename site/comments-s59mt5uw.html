@@ -147,7 +147,7 @@ function fmtDate(s){
 }
 function isNotice(c){
   const r=(c.replies||[])[0]||'';
-  return c.flag==='skip' || c.flag==='noneed' || r.startsWith('정보 확인 필요') || r.startsWith('답하지 않기') || r.startsWith('답장 불필요');
+  return c.flag==='done' || c.flag==='skip' || c.flag==='noneed' || r.startsWith('정보 확인 필요') || r.startsWith('답하지 않기') || r.startsWith('답장 불필요');
 }
 function sortedComments(post){
   let arr=[...post.comments];
@@ -165,7 +165,7 @@ function render(){
     return `${+mo}월 ${+d}일 ${ap} ${h12}:${mi} 갱신`;
   }) : '';
   $('#tabs').innerHTML = data.posts.map((p,i)=>
-    `<button class="tab${i===currentPost?' active':''}" data-i="${i}">${esc(p.title)} ${p.comments.length}</button>`).join('');
+    `<button class="tab${i===currentPost?' active':''}" data-i="${i}">${esc(p.title)} ${p.unanswered??p.comments.length}</button>`).join('');
   document.querySelectorAll('#tabs .tab').forEach(b=>b.onclick=()=>{currentPost=+b.dataset.i;render();window.scrollTo(0,0)});
   document.querySelectorAll('#sorts button').forEach(b=>{
     if(b.dataset.sort==='insta') b.textContent=(data.posts[currentPost]&&data.posts[currentPost].kind==='릴스')?'인스타 순서':'기본 순서';
@@ -190,7 +190,9 @@ function render(){
     const isDone=copiedComments.has(key);
     const initial=esc((c.username||'?').slice(0,1));
     let replyHtml='';
-    if(isNotice(c)){
+    if(c.answered || c.flag==='done'){
+      replyHtml=`<div class="notice">답장 완료${c.owner_reply?': '+esc(c.owner_reply):''}</div>`;
+    }else if(isNotice(c)){
       replyHtml=`<div class="notice">${esc((c.replies||[])[0]||'답하지 않기/숨기기 권장')}</div>`;
     }else{
       const replies=c.replies||[];
@@ -209,7 +211,7 @@ function render(){
       <div class="avatar">${initial}</div>
       <div class="body">
         ${c.context?`<div class="ctx">${esc(c.context)}</div>`:''}
-        <div class="line"><span class="username">${esc(c.username)}</span>${esc(c.text)}${c.question?'<span class="badge q">질문</span>':''}${isDone?'<span class="badge done">복사함 ✓</span>':''}</div>
+        <div class="line"><span class="username">${esc(c.username)}</span>${esc(c.text)}${c.question?'<span class="badge q">질문</span>':''}${c.answered?'<span class="badge done">답장 완료</span>':''}${isDone&&!c.answered?'<span class="badge done">복사함 ✓</span>':''}</div>
         ${c.translation?`<div class="trans">뜻: ${esc(c.translation)}</div>`:''}
         <div class="meta"><span>${esc(fmtDate(c.created))}</span>${c.followers!=null?`<span>${esc(fmtFollowers(c.followers))}</span>`:''}${c.url?`<a href="${esc(c.url)}" target="_blank" rel="noopener">답글 달기</a>`:''}${isDone?`<button data-uncopy="${esc(key)}">복사 표시 지우기</button>`:''}</div>
         ${replyHtml}
