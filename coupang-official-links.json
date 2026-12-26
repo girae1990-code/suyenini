@@ -22,7 +22,8 @@
     "버터": "https://link.coupang.com/a/jsO98QZ4MK",
     "카레": "https://link.coupang.com/a/jsPaUfAI6S",
     "시오콘부": "https://link.coupang.com/a/jsPbEwuwKW",
-    "굴소스": "https://link.coupang.com/a/jx0DgdzA4G"
+    "굴소스": "https://link.coupang.com/a/jx0DgdzA4G",
+    "고추장": "https://link.coupang.com/a/jMHjQsSgN2"
   },
   "note": "기존 lptag 직접 붙이기 방식은 쿠팡 실적 집계가 안 되는 것으로 확인됨. 공식 link.coupang.com 링크로 교체 중. 아직 검색기에는 적용/배포하지 않음.",
   "originals": {
